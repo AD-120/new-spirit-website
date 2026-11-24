@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects, type Project } from '../data/projects';
+import { href, nav, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const he = lang === 'he';
+const s = t(lang);
+const crumb = nav.find((n) => n.path === '/projects/')!;
+const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
+---
+<BaseLayout lang={lang} title={p.name[lang]} description={p.summary[lang]}>
+  <PageHero lang={lang} title={p.name[lang]} lead={p.summary[lang]} label={p.years[lang]} crumbs={[{ label: crumb[lang], path: crumb.path }]} />
+
+  <section class="section">
+    <div class="wrap project">
+      <div class="project__main">
+        <figure class="photo project__photo"><Photo name={p.image} alt={p.imageAlt[lang]} sizes="(max-width: 960px) 100vw, 760px" priority /></figure>
+        <div class="prose">{p.body[lang].map((para) => <p>{para}</p>)}</div>
+      </div>
+      <aside class="project__aside" aria-labelledby="facts-title">
+        <h2 id="facts-title" class="label">{he ? 'בקצרה' : 'At a glance'}</h2>
+        <dl class="project__meta">
+          <div><dt>{he ? 'שנים' : 'Years'}</dt><dd>{p.years[lang]}</dd></div>
+          <div><dt>{s.status}</dt><dd>{p.status[lang]}</dd></div>
+        </dl>
+        <ul class="checks">{p.facts[lang].map((f) => <li>{f}</li>)}</ul>
+        <div class="lesson">
+          <h3>{he ? 'מה אפשר ללמוד מכאן' : 'The transferable lesson'}</h3>
+          <p>{p.lesson[lang]}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 id="more-title">{he ? 'עוד מתחמים ופרויקטים' : 'More hubs & projects'}</h2>
+      <div class="grid grid-3">{others.map((o) => <ProjectCard lang={lang} project={o} />)}</div>
+      <p style="margin-top:2rem"><a class="btn btn--ghost" href={href(lang, '/projects/')}>{s.backToProjects}</a></p>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</BaseLayout>
+<style>
+  .project { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  @media (max-width: 960px) { .project { grid-template-columns: 1fr; } }
+  .project__photo { aspect-ratio: 16 / 10; margin-bottom: 2.5rem; }
+  .project__aside { position: sticky; top: calc(var(--header-h) + 1.5rem); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.8rem; }
+  .project__meta { margin: 0 0 1.5rem; display: grid; gap: 0.8rem; }
+  .project__meta dt { font-size: 0.875rem; color: var(--ink-soft); }
+  .project__meta dd { margin: 0; font-weight: 800; }
+  .lesson { margin-top: 1.8rem; background: var(--teal-100); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+  .lesson h3 { font-size: 1rem; color: var(--teal-700); margin-bottom: 0.3rem; }
+  .lesson p { margin: 0; font-weight: 700; }
+</style>

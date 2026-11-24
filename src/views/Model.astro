@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+
+const c = he ? {
+  title: 'המודל',
+  label: 'מרכז תרבות השתתפותי',
+  lead: 'שיטה מוכחת להפוך מבנה ריק לעוגן תרבותי, ויוצרים מקומיים למנוע של קהילה – שאפשר להתאים לכל עיר.',
+  desc: 'מודל מרכז התרבות ההשתתפותי של רוח חדשה: רכיבים, תיאוריית שינוי, מודל מימון ותועלות לשותפים.',
+  whyLabel: 'תיאוריית השינוי',
+  whyTitle: 'עיר משגשגת מתחילה בקהילה יצירתית',
+  why: [
+    'ההשראה שלנו היא תיאוריית "המעמד היצירתי" של פרופ׳ ריצ׳רד פלורידה: ערים מצליחות הן ערים שמושכות אליהן אנשים יצירתיים – אמנים, מעצבים, יזמים, חוקרים ואנשי קהילה – כי הם מייצרים "סצנה", אווירה של חדשנות ופיתוח כלכלי, ומושכים אחריהם אחרים.',
+    'הניסיון שלנו מלמד שהשילוב בין שיפור איכות החיים "מלמעלה" (מדיניות ותשתיות) לבין קהילה יצירתית חזקה שצומחת "מלמטה" הוא המתכון להיפוך מגמות. עבודה נכונה עם כ-5% "מחוללי שינוי" יכולה להשפיע על הסביבה כולה.',
+  ],
+  compLabel: 'רכיבי המודל',
+  compTitle: 'מה הופך מבנה למרכז תרבות השתתפותי',
+  comps: [
+    { t: 'מבנה עוגן בשימוש ביניים', d: 'מבנים היסטוריים, ציבוריים או כאלה שממתינים לפיתוח נמסרים לשימוש זמני. הנכס מתעורר לחיים, היזם והעירייה מרוויחים ערך ונראות – והקהילה מקבלת בית. כך פעלו בית אליאנס ובית רוח חדשה.' },
+    { t: 'קהילת דיירים יוצרת', d: 'אמנים, קולקטיבים, ארגונים ועסקים יצירתיים מקבלים חללי עבודה – ובתמורה הם יצרני התוכן של המקום. "הצעת ערך" ברורה מגדירה מה כל צד נותן ומקבל.' },
+    { t: 'ניהול השתתפותי', d: 'הדיירים והקהל שותפים בהפעלה: באירוח, ביוזמות ובקבלת ההחלטות. צוות מקצועי קטן מחזיק את התשתית, הנהלים והקשר עם השותפים.' },
+    { t: 'תוכנית ציבורית פתוחה ונגישה', d: 'תערוכות, הופעות, שווקי יוצרים, סדנאות, סיורים ואירועי קהילה – עשרות אירועים בשנה, פתוחים לכל הקהלים.' },
+    { t: 'פיתוח מקצועי ופרנסה', d: 'תוכניות האצה (כמו ToolBox), מנטורינג ורשתות מקצועיות שהופכות כישרון מקומי לעסק מקומי – ומשאירות יוצרים בעיר.' },
+    { t: 'שותפות, מדידה והעברה', d: 'מודל מימון ציבורי-פרטי, מעקב שיטתי אחר משתתפים ותוצאות, ותוכנית ברורה להעברת ההפעלה לשותפים מקומיים.' },
+  ],
+  hubLabel: 'כל מרכז ברשת',
+  hubItems: [
+    'מספק מקום ומשאבים ליוצרים וליזמי תרבות מקומיים',
+    'יוצר מרחבים מכלילים ונגישים ליצירה ולמפגש עם הקהל',
+    'מחזק מנהיגות מקומית באמצעות ליווי, שיתוף פעולה ובניית יכולות',
+    'משמש עוגן קהילתי ומקור לחוסן חברתי',
+  ],
+  fundLabel: 'מודל המימון',
+  fundTitle: 'שותפות ציבורית-פרטית (PPP)',
+  fundText: 'לאורך השנים פעלה רוח חדשה במודל מימון מאוזן, שמפזר את הסיכון ומחבר בין המגזרים:',
+  fund: [
+    { v: 45, l: 'ממשלה, רשויות מקומיות וגופי פיתוח', s: '40%–50%' },
+    { v: 45, l: 'פילנתרופיה, קרנות ופדרציות', s: 'כ-50%' },
+    { v: 10, l: 'הכנסות עצמיות', s: 'כ-10%' },
+  ],
+  benefitLabel: 'למי זה טוב',
+  benefits: [
+    { t: 'לרשות המקומית', d: 'מוקד משיכה לצעירים ולמשפחות, חיי תרבות, חיזוק המרכז העירוני ושותף מקצועי מנוסה.' },
+    { t: 'לתושבים', d: 'מקום פתוח ונגיש ליצירה, למפגש ולקהילה – קרוב לבית.' },
+    { t: 'ליוצרים', d: 'חלל עבודה, קהילה מקצועית, קהל וכלים להתפרנס מהיצירה.' },
+    { t: 'לבעלי נכסים ויזמים', d: 'נכס פעיל ושמור, ערך ונראות לפרויקט עוד לפני תחילת הבנייה.' },
+    { t: 'לקרנות ולתורמים', d: 'מודל מוכח עם תוצאות מדידות ואפשרות להרחבה לאומית.' },
+  ],
+  photoAlt: 'אמנים ומבקרים בפתיחת תערוכה במסדרון מקומר',
+} : {
+  title: 'The Model',
+  label: 'A participatory cultural center',
+  lead: 'A proven method for turning an empty building into a cultural anchor, and local creators into a community engine – adaptable to any city.',
+  desc: 'New Spirit’s participatory cultural center model: components, theory of change, funding model and benefits for partners.',
+  whyLabel: 'Theory of change',
+  whyTitle: 'A thriving city starts with a creative community',
+  why: [
+    'Our inspiration is Prof. Richard Florida’s “creative class” theory: successful cities attract creative people – artists, designers, entrepreneurs, researchers and community builders – because they generate a “scene”, an atmosphere of innovation and economic development, and draw others after them.',
+    'Our experience shows that combining “top-down” improvement in quality of life (policy and infrastructure) with a strong creative community growing “bottom-up” is the recipe for reversing trends. Working well with about 5% “change makers” can influence an entire environment.',
+  ],
+  compLabel: 'Model components',
+  compTitle: 'What turns a building into a participatory cultural center',
+  comps: [
+    { t: 'An anchor building in interim use', d: 'Historic or public buildings, or ones awaiting development, are given for temporary use. The property comes alive, the developer and city gain value and visibility – and the community gains a home. This is how Beit Alliance and Beit Ruach Hadasha worked.' },
+    { t: 'A resident creative community', d: 'Artists, collectives, organizations and creative businesses receive workspace – and in return they produce the place’s content. A clear “value proposition” defines what each side gives and receives.' },
+    { t: 'Participatory management', d: 'Residents and the public share in running the place: hosting, initiatives and decision-making. A small professional team holds the infrastructure, procedures and partner relationships.' },
+    { t: 'An open, accessible public program', d: 'Exhibitions, performances, makers’ markets, workshops, tours and community events – dozens of events a year, open to all audiences.' },
+    { t: 'Professional development & livelihood', d: 'Accelerators (like ToolBox), mentoring and professional networks that turn local talent into local business – and keep creators in the city.' },
+    { t: 'Partnership, measurement & handover', d: 'A public-private funding model, systematic tracking of participants and outcomes, and a clear plan to hand operation to local partners.' },
+  ],
+  hubLabel: 'Every hub in the network',
+  hubItems: [
+    'Provides space and resources for local artists and cultural entrepreneurs',
+    'Creates inclusive, accessible venues for artistic production and public engagement',
+    'Strengthens local leadership through mentorship, collaboration and capacity-building',
+    'Serves as a community anchor and a source of social resilience',
+  ],
+  fundLabel: 'Funding model',
+  fundTitle: 'Public-Private Partnership (PPP)',
+  fundText: 'Over the years New Spirit has operated on a balanced funding model that spreads risk and connects sectors:',
+  fund: [
+    { v: 45, l: 'Government, local authorities and development agencies', s: '40%–50%' },
+    { v: 45, l: 'Philanthropy, foundations and federations', s: '~50%' },
+    { v: 10, l: 'Earned income', s: '~10%' },
+  ],
+  benefitLabel: 'Who benefits',
+  benefits: [
+    { t: 'Municipalities', d: 'A magnet for young people and families, cultural life, a stronger city center and an experienced professional partner.' },
+    { t: 'Residents', d: 'An open, accessible place for creativity, meeting and community – close to home.' },
+    { t: 'Creators', d: 'Workspace, a professional community, an audience and tools to make a living from their work.' },
+    { t: 'Property owners & developers', d: 'An active, well-kept property, with value and visibility for the project before construction begins.' },
+    { t: 'Foundations & donors', d: 'A proven model with measurable results and the potential for national scale.' },
+  ],
+  photoAlt: 'Artists and visitors at an exhibition opening in a vaulted corridor',
+};
+const colors = ['var(--teal-700)', 'var(--blue)', 'var(--sun)'];
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc}>
+  <PageHero lang={lang} title={c.title} label={c.label} lead={c.lead} image="exhibition-opening" imageAlt="" />
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <span class="label">{c.whyLabel}</span>
+        <h2 id="why-title">{c.whyTitle}</h2>
+        {c.why.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="photo photo--arch reveal" style="aspect-ratio:4/5;max-width:460px;justify-self:center">
+        <Photo name="corridor-gallery" alt={c.photoAlt} sizes="(max-width: 860px) 90vw, 460px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="comp-title">
+    <div class="wrap">
+      <span class="label">{c.compLabel}</span>
+      <h2 id="comp-title">{c.compTitle}</h2>
+      <ol class="steps comps" role="list">
+        {c.comps.map((x) => (<li class="reveal"><h3>{x.t}</h3><p>{x.d}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="hub-title">
+    <div class="wrap">
+      <h2 id="hub-title" class="label">{c.hubLabel}</h2>
+      <ul class="hub-list" role="list">
+        {c.hubItems.map((x) => <li class="reveal">{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fund-title">
+    <div class="wrap grid grid-2" style="align-items:start">
+      <div>
+        <span class="label">{c.fundLabel}</span>
+        <h2 id="fund-title">{c.fundTitle}</h2>
+        <p class="lead">{c.fundText}</p>
+      </div>
+      <div class="fund reveal">
+        <div class="fund__bar" aria-hidden="true">
+          {c.fund.map((f, i) => <span style={`flex:${f.v};background:${colors[i]}`}></span>)}
+        </div>
+        <ul class="fund__legend" role="list">
+          {c.fund.map((f, i) => (
+            <li><span class="fund__swatch" style={`background:${colors[i]}`} aria-hidden="true"></span><strong>{f.s}</strong> {f.l}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="ben-title">
+    <div class="wrap">
+      <h2 id="ben-title" class="label">{c.benefitLabel}</h2>
+      <ul class="grid grid-3 benefits" role="list">
+        {c.benefits.map((b) => (<li class="reveal"><h3>{b.t}</h3><p>{b.d}</p></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .comps { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .hub-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .hub-list li { font-size: var(--fs-1); font-weight: 700; line-height: 1.45; border-top: 4px solid var(--sun); padding-top: 1rem; }
+  .fund { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 2rem; }
+  .fund__bar { display: flex; height: 56px; border-radius: 12px; overflow: hidden; gap: 3px; margin-bottom: 1.5rem; }
+  .fund__legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+  .fund__legend li { display: flex; gap: 0.6rem; align-items: baseline; }
+  .fund__swatch { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; transform: translateY(2px); }
+  .benefits { list-style: none; padding: 0; margin: 0; }
+  .benefits li { background: var(--white); border-radius: var(--radius-lg); padding: 1.6rem; border: 1px solid var(--line); }
+  .benefits h3 { font-size: var(--fs-1); margin-bottom: 0.3rem; color: var(--teal-700); }
+  .benefits p { margin: 0; }
+</style>

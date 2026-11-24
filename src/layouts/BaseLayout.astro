@@ -1,0 +1,107 @@
+---
+import '@fontsource/heebo/400.css';
+import '@fontsource/heebo/500.css';
+import '@fontsource/heebo/700.css';
+import '@fontsource/heebo/800.css';
+import '@fontsource/heebo/900.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import A11yToolbar from '../components/A11yToolbar.astro';
+import { dir, href, neutralPath, t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+const { lang, title, description, ogImage } = Astro.props;
+const s = t(lang);
+const path = neutralPath(Astro.url.pathname);
+const fullTitle = path === '/' ? `${s.siteName} | ${s.siteTagline}` : `${title} | ${s.siteName}`;
+const canonical = new URL(href(lang, path), Astro.site).href;
+const heUrl = new URL(href('he', path), Astro.site).href;
+const enUrl = new URL(href('en', path), Astro.site).href;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const og = new URL(ogImage ?? `${base}/og-image.jpg`, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: lang === 'he' ? 'רוח חדשה' : 'New Spirit',
+  alternateName: lang === 'he' ? 'New Spirit' : 'Ruach Hadasha',
+  url: new URL(href(lang, '/'), Astro.site).href,
+  logo: new URL(`${base}/icon-512.png`, Astro.site).href,
+  foundingDate: '2003',
+  areaServed: 'IL',
+  email: site.email,
+  sameAs: site.social.map((x) => x.url),
+};
+---
+<!doctype html>
+<html lang={lang} dir={dir(lang)} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="he" href={heUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={heUrl} />
+    <meta name="theme-color" content="#14161a" />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/png" href={`${base}/favicon-32.png`} sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+    <link rel="sitemap" href={`${base}/sitemap.xml`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={s.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- apply saved accessibility settings before paint -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        try {
+          var s = JSON.parse(localStorage.getItem('ns-a11y') || 'null');
+          if (s) {
+            if (s.scale) d.style.setProperty('--text-scale', s.scale);
+            (s.modes || []).forEach(function (m) { d.classList.add('a11y-' + m); });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{s.skip}</a>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <A11yToolbar lang={lang} />
+    <script>
+      // gentle reveal-on-scroll; content is visible without JS and with reduced motion
+      const els = document.querySelectorAll('.reveal');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) els.forEach((e) => e.classList.add('is-visible'));
+      else {
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+        }), { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((e) => io.observe(e));
+      }
+    </script>
+  </body>
+</html>

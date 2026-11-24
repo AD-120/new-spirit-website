@@ -1,0 +1,102 @@
+---
+/**
+ * Lightweight, self-hosted accessibility menu (no third-party overlay).
+ * Settings persist in localStorage and are applied before first paint (see BaseLayout).
+ */
+import { href, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const a = t(lang).a11y;
+---
+<div class="a11y" data-a11y>
+  <button class="a11y__toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-toggle>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M20 8.5c0 .6-.4 1-1 1.1l-4.5.6V13l1.9 7.1a1 1 0 0 1-1.9.6L12.6 15h-1.2l-1.9 5.7a1 1 0 0 1-1.9-.6L9.5 13v-2.8L5 9.6a1 1 0 0 1 .2-2.1c2.2.3 4.5.5 6.8.5s4.6-.2 6.8-.5c.6 0 1.2.4 1.2 1z"/></svg>
+    <span class="visually-hidden">{a.open}</span>
+  </button>
+  <div class="a11y__panel" id="a11y-panel" role="region" aria-labelledby="a11y-title" hidden data-a11y-panel>
+    <div class="a11y__head">
+      <h2 id="a11y-title">{a.title}</h2>
+      <button type="button" class="a11y__close" data-a11y-close><span aria-hidden="true">×</span><span class="visually-hidden">{a.close}</span></button>
+    </div>
+    <div class="a11y__row">
+      <button type="button" data-a11y-action="bigger">A+ <span>{a.bigger}</span></button>
+      <button type="button" data-a11y-action="smaller">A− <span>{a.smaller}</span></button>
+    </div>
+    <button type="button" aria-pressed="false" data-a11y-mode="contrast">{a.contrast}</button>
+    <button type="button" aria-pressed="false" data-a11y-mode="links">{a.links}</button>
+    <button type="button" aria-pressed="false" data-a11y-mode="font">{a.font}</button>
+    <button type="button" aria-pressed="false" data-a11y-mode="motion">{a.motion}</button>
+    <button type="button" class="a11y__reset" data-a11y-action="reset">{a.reset}</button>
+    <a href={href(lang, '/accessibility/')}>{a.statement}</a>
+  </div>
+</div>
+
+<style>
+  .a11y { position: fixed; inset-inline-start: 1rem; bottom: 1rem; z-index: 200; }
+  .a11y__toggle {
+    width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--white); cursor: pointer;
+    background: var(--blue); color: var(--white); display: grid; place-items: center;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  }
+  .a11y__panel {
+    position: absolute; bottom: 68px; inset-inline-start: 0; width: min(300px, calc(100vw - 2rem));
+    background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 16px;
+    padding: 1rem; display: grid; gap: 0.5rem; box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+  }
+  .a11y__panel[hidden] { display: none; }
+  .a11y__head { display: flex; justify-content: space-between; align-items: center; }
+  .a11y__head h2 { font-size: 1.1rem; margin: 0; }
+  .a11y__close { background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--ink); min-width: 44px; min-height: 44px; }
+  .a11y__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .a11y__panel button:not(.a11y__close), .a11y__panel a {
+    font: inherit; font-size: 0.95rem; font-weight: 700; min-height: 44px; text-align: start; cursor: pointer;
+    padding: 0.5rem 0.8rem; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink);
+  }
+  .a11y__row button span { display: block; font-weight: 500; font-size: 0.8rem; }
+  .a11y__panel [aria-pressed='true'] { background: var(--ink) !important; color: var(--white) !important; border-color: var(--ink) !important; }
+  .a11y__panel a { text-align: center; color: var(--teal-700); }
+  .a11y__reset { border-style: dashed !important; }
+</style>
+
+<script>
+  const KEY = 'ns-a11y';
+  const root = document.documentElement;
+  type State = { scale: number; modes: string[] };
+  const load = (): State => { try { return JSON.parse(localStorage.getItem(KEY) || '') as State; } catch { return { scale: 1, modes: [] }; } };
+  let state = load();
+  if (!state || typeof state.scale !== 'number') state = { scale: 1, modes: [] };
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-a11y-toggle]')!;
+  const panel = document.querySelector<HTMLElement>('[data-a11y-panel]')!;
+  const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-a11y-mode]');
+
+  const apply = () => {
+    root.style.setProperty('--text-scale', String(state.scale));
+    ['contrast', 'links', 'font', 'motion'].forEach((m) => root.classList.toggle(`a11y-${m}`, state.modes.includes(m)));
+    modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(state.modes.includes(b.dataset.a11yMode!))));
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  };
+  const open = (o: boolean) => {
+    panel.hidden = !o;
+    toggle.setAttribute('aria-expanded', String(o));
+    if (o) panel.querySelector<HTMLElement>('button, a')?.focus();
+  };
+  toggle.addEventListener('click', () => open(panel.hidden));
+  document.querySelector('[data-a11y-close]')?.addEventListener('click', () => { open(false); toggle.focus(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
+  document.addEventListener('click', (e) => { if (!panel.hidden && !(e.target as HTMLElement).closest('[data-a11y]')) open(false); });
+
+  modeBtns.forEach((b) => b.addEventListener('click', () => {
+    const m = b.dataset.a11yMode!;
+    state.modes = state.modes.includes(m) ? state.modes.filter((x) => x !== m) : [...state.modes, m];
+    apply();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-a11y-action]').forEach((b) => b.addEventListener('click', () => {
+    const act = b.dataset.a11yAction;
+    if (act === 'bigger') state.scale = Math.min(1.6, +(state.scale + 0.1).toFixed(2));
+    if (act === 'smaller') state.scale = Math.max(0.9, +(state.scale - 0.1).toFixed(2));
+    if (act === 'reset') state = { scale: 1, modes: [] };
+    apply();
+  }));
+  apply();
+</script>

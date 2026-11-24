@@ -1,0 +1,128 @@
+---
+import { nav, href, neutralPath, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const current = neutralPath(Astro.url.pathname);
+const other: Lang = lang === 'he' ? 'en' : 'he';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWith(p));
+---
+<header class="site-header" data-header>
+  <div class="wrap site-header__bar">
+    <a href={href(lang, '/')} class="brand">
+      <img src={`${base}/logo-dark.png`} alt={lang === 'he' ? 'רוח חדשה ירושלים – לדף הבית' : 'New Spirit Jerusalem – home'} width="547" height="213" />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-toggle__text" data-open-label={s.menu} data-close-label={s.closeMenu}>{s.menu}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label={s.mainNav} data-nav>
+      <ul class="site-nav__list" role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={href(lang, item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item[lang]}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="site-nav__actions">
+        <a class="lang-switch" href={href(other, current)} lang={other} hreflang={other}>{s.switchLang}<span class="visually-hidden"> – {s.switchLangLabel}</span></a>
+        <a class="btn btn--primary site-nav__cta" href={href(lang, '/partner/')} aria-current={isCurrent('/partner/') ? 'page' : undefined}>{s.partnerCta}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--line);
+  }
+  /* blur lives on a pseudo-element: backdrop-filter on the header itself would trap the fixed mobile menu */
+  .site-header::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: rgb(251 249 245 / 0.96); backdrop-filter: saturate(1.4) blur(8px);
+  }
+  .site-header__bar { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); }
+  .brand { display: block; flex-shrink: 0; padding-block: 0.6rem; }
+  .brand img { height: 48px; width: auto; }
+  .site-nav { display: flex; align-items: center; gap: 1.5rem; flex: 1; justify-content: space-between; }
+  .site-nav__list { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .site-nav__list a {
+    display: block; padding: 0.5rem 0.75rem; color: var(--ink); text-decoration: none; font-weight: 600;
+    border-radius: 8px; position: relative;
+  }
+  .site-nav__list a:hover { background: var(--sand); }
+  .site-nav__list a[aria-current='page'] { font-weight: 800; }
+  .site-nav__list a[aria-current='page']::after {
+    content: ''; position: absolute; inset-inline: 0.75rem; bottom: 0.15rem; height: 3px; border-radius: 3px; background: var(--teal);
+  }
+  .site-nav__actions { display: flex; align-items: center; gap: 0.75rem; }
+  .lang-switch {
+    font-weight: 700; color: var(--ink); text-decoration: none; padding: 0.5rem 0.9rem; min-height: 44px;
+    display: inline-flex; align-items: center; border: 2px solid var(--ink); border-radius: 999px;
+  }
+  .lang-switch:hover { background: var(--ink); color: var(--white); }
+  .site-nav__cta { min-height: 44px; padding-block: 0.5em; }
+
+  .menu-toggle {
+    display: none; margin-inline-start: auto; align-items: center; gap: 0.6rem; min-height: 48px; min-width: 48px;
+    background: var(--ink); color: var(--white); border: 0; border-radius: 999px; padding: 0.5rem 1.1rem;
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .menu-toggle__icon { display: grid; gap: 4px; width: 20px; }
+  .menu-toggle__icon span { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  @media (max-width: 1100px) {
+    .brand img { height: 42px; }
+    .menu-toggle { display: inline-flex; position: relative; z-index: 2; }
+    .site-nav {
+      position: fixed; inset: var(--header-h) 0 0 0; background: var(--paper); flex-direction: column;
+      align-items: stretch; justify-content: flex-start; gap: 2rem; padding: 2rem var(--gutter) 3rem; overflow-y: auto;
+      visibility: hidden; opacity: 0; translate: 0 -12px; transition: opacity 0.2s, translate 0.2s, visibility 0s 0.2s;
+    }
+    .site-nav.is-open { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 0.2s, translate 0.2s; }
+    .site-nav__list { flex-direction: column; gap: 0; }
+    .site-nav__list li { border-bottom: 1px solid var(--line); }
+    .site-nav__list a { font-size: var(--fs-2); font-weight: 800; padding: 0.9rem 0.25rem; }
+    .site-nav__list a[aria-current='page']::after { inset-inline: 0.25rem auto; width: 2.5rem; bottom: 0.4rem; }
+    .site-nav__actions { flex-wrap: wrap; }
+    .site-nav__cta { flex: 1; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const mq = window.matchMedia('(max-width: 1100px)');
+  if (toggle && nav) {
+    const label = toggle.querySelector<HTMLElement>('.menu-toggle__text')!;
+    const outside = () => document.querySelectorAll<HTMLElement>('main, footer, .a11y, .skip-link');
+    const setOpen = (open: boolean, focusBack = true) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      label.textContent = open ? label.dataset.closeLabel! : label.dataset.openLabel!;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      document.documentElement.classList.toggle('menu-open', open);
+      outside().forEach((el) => (open ? el.setAttribute('inert', '') : el.removeAttribute('inert')));
+      if (open) nav.querySelector<HTMLElement>('a')?.focus();
+      else if (focusBack) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
+      // keep focus inside the open mobile menu (menu button + links)
+      if (e.key === 'Tab' && nav.classList.contains('is-open')) {
+        const items = [toggle, ...nav.querySelectorAll<HTMLElement>('a')];
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    mq.addEventListener('change', () => setOpen(false, false));
+  }
+</script>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const co = site.accessibilityCoordinator;
+---
+<BaseLayout lang={lang} title={he ? 'הצהרת נגישות' : 'Accessibility Statement'} description={he ? 'הצהרת הנגישות של אתר עמותת רוח חדשה, לפי תקנות שוויון זכויות לאנשים עם מוגבלות ותקן ישראלי 5568.' : 'Accessibility statement for the New Spirit website, in line with Israeli accessibility regulations and Israeli Standard 5568.'}>
+  <PageHero lang={lang} title={he ? 'הצהרת נגישות' : 'Accessibility Statement'} />
+  <section class="section">
+    <div class="wrap prose statement">
+      {he ? (
+        <Fragment>
+          <p>עמותת רוח חדשה רואה חשיבות רבה במתן שירות שוויוני ונגיש לכלל הציבור, ובכלל זה לאנשים עם מוגבלות. האתר הותאם לדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 המבוסס על הנחיות WCAG 2.1 ברמה AA של ארגון W3C.</p>
+          <h2>התאמות שבוצעו באתר</h2>
+          <ul>
+            <li>האתר בנוי בקוד סמנטי (HTML5) עם מבנה כותרות היררכי ואזורי ניווט מסומנים.</li>
+            <li>ניתן לנווט באתר כולו באמצעות המקלדת, עם סימון פוקוס ברור; קישור "דילוג לתוכן הראשי" בראש כל עמוד.</li>
+            <li>האתר מותאם לקוראי מסך ולתוכנות הגדלה; לכל התמונות התוכניות יש טקסט חלופי, ותמונות עיצוביות מסומנות ככאלה.</li>
+            <li>ניגודיות הצבעים עומדת ביחס הנדרש (4.5:1 לפחות לטקסט רגיל).</li>
+            <li>האתר רספונסיבי ומתאים לצפייה בטלפונים, טאבלטים ומחשבים, ותומך בהגדלת טקסט עד 200% ללא אובדן תוכן.</li>
+            <li>האנימציות מכבדות את הגדרת "הפחתת תנועה" של מערכת ההפעלה, וניתן לעצור אותן גם מתפריט הנגישות.</li>
+            <li>טפסים כוללים תוויות מפורשות, סימון שדות חובה והודעות שגיאה נגישות.</li>
+            <li>שפת כל עמוד מוגדרת (עברית או אנגלית), כולל כיווניות מתאימה.</li>
+            <li>קישורים הנפתחים בלשונית חדשה מסומנים לקוראי מסך.</li>
+          </ul>
+          <h2>תפריט הנגישות</h2>
+          <p>בפינת המסך זמין תפריט נגישות (סמל דמות אדם) המאפשר: הגדלה והקטנה של הטקסט, מצב ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות. ההגדרות נשמרות בדפדפן לביקורים הבאים. התפריט פותח על ידינו ואינו מבוסס על תוסף חיצוני.</p>
+          <h2>דפדפנים וטכנולוגיות מסייעות</h2>
+          <p>האתר תוכנן לעבודה בגרסאות העדכניות של Chrome, Safari, Firefox ו-Edge, ובטכנולוגיות מסייעות נפוצות כגון NVDA ו-VoiceOver.</p>
+          <h2>חריגות ומגבלות ידועות</h2>
+          <p>אנו פועלים להנגיש את כל תכני האתר. ייתכן שקישורים לאתרים חיצוניים (למשל כתבות בתקשורת) מובילים לעמודים שאינם בשליטתנו ואינם נגישים במלואם. אם נתקלתם בבעיה – נשמח לשמוע ולתקן.</p>
+          <h2>נגישות פיזית</h2>
+          <p>מידע על הסדרי הנגישות הפיזית במתחמים ובאירועים יפורסם בעמוד של כל מתחם ואירוע. לבירורים ניתן לפנות לרכז/ת הנגישות.</p>
+          <h2>פנייה בנושא נגישות</h2>
+          <p>נתקלתם בקושי? נשמח לעזור ולתקן. ניתן לפנות לרכז/ת הנגישות של העמותה:</p>
+          <ul>
+            {co.name.he && <li>שם: {co.name.he}</li>}
+            <li>דוא"ל: <a href={`mailto:${co.email}`}>{co.email}</a></li>
+            {co.phone && <li>טלפון: <span dir="ltr">{co.phone}</span></li>}
+          </ul>
+          <p>בפנייה אנא ציינו את כתובת העמוד, תיאור הבעיה וסוג הדפדפן/הטכנולוגיה המסייעת שבה השתמשתם.</p>
+          <p><strong>תאריך עדכון ההצהרה:</strong> {site.accessibilityReviewDate.he}</p>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p>New Spirit is committed to providing equal, accessible service to the entire public, including people with disabilities. This website was built to meet the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568, which is based on the W3C Web Content Accessibility Guidelines (WCAG) 2.1, level AA.</p>
+          <h2>Accessibility features</h2>
+          <ul>
+            <li>Semantic HTML5 code with a hierarchical heading structure and labelled navigation landmarks.</li>
+            <li>The entire site can be navigated by keyboard, with a clear focus indicator and a “Skip to main content” link on every page.</li>
+            <li>Compatible with screen readers and magnifiers; meaningful images have alternative text and decorative images are marked as such.</li>
+            <li>Color contrast meets the required ratio (at least 4.5:1 for normal text).</li>
+            <li>Responsive on phones, tablets and computers, supporting text zoom up to 200% without loss of content.</li>
+            <li>Animations respect the operating system’s “reduce motion” setting and can also be stopped from the accessibility menu.</li>
+            <li>Forms include explicit labels, required-field indication and accessible error messages.</li>
+            <li>Each page declares its language (Hebrew or English) and text direction.</li>
+            <li>Links that open in a new tab are announced to screen readers.</li>
+          </ul>
+          <h2>Accessibility menu</h2>
+          <p>An accessibility menu (person icon) in the corner of the screen lets you increase or decrease text size, switch to high contrast, highlight links, use a readable font and stop animations. Settings are saved in your browser. The menu was developed in-house and is not a third-party overlay.</p>
+          <h2>Browsers and assistive technology</h2>
+          <p>The site is designed to work in current versions of Chrome, Safari, Firefox and Edge, and with common assistive technologies such as NVDA and VoiceOver.</p>
+          <h2>Known limitations</h2>
+          <p>We strive to make all content accessible. Links to external websites (such as press articles) may lead to pages that are outside our control and not fully accessible. If you encounter a problem, please let us know.</p>
+          <h2>Contact our accessibility coordinator</h2>
+          <ul>
+            {co.name.en && <li>Name: {co.name.en}</li>}
+            <li>Email: <a href={`mailto:${co.email}`}>{co.email}</a></li>
+            {co.phone && <li>Phone: <span dir="ltr">{co.phone}</span></li>}
+          </ul>
+          <p>Please include the page address, a description of the problem and the browser / assistive technology you used.</p>
+          <p><strong>Statement last updated:</strong> {site.accessibilityReviewDate.en}</p>
+        </Fragment>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .statement h2 { font-size: var(--fs-2); margin-top: 2.2rem; }
+  .statement li { margin-bottom: 0.4rem; }
+</style>

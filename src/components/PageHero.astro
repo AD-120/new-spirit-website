@@ -1,0 +1,39 @@
+---
+import Photo from './Photo.astro';
+import { href, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  title: string;
+  lead?: string;
+  label?: string;
+  image?: string;
+  imageAlt?: string;
+  crumbs?: { label: string; path?: string }[];
+}
+const { lang, title, lead, label, image, imageAlt = '', crumbs = [] } = Astro.props;
+const home = lang === 'he' ? 'דף הבית' : 'Home';
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label={lang === 'he' ? 'פירורי לחם' : 'Breadcrumbs'}>
+      <ol>
+        <li><a href={href(lang, '/')}>{home}</a></li>
+        {crumbs.map((c) => c.path ? <li><a href={href(lang, c.path)}>{c.label}</a></li> : null)}
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+    <div class="page-hero__inner">
+      <div>
+        {label && <span class="label">{label}</span>}
+        <h1>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+      {image && (
+        <div class="page-hero__media photo photo--arch">
+          <Photo name={image} alt={imageAlt} sizes="360px" widths={[480, 800]} priority />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

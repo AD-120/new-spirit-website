@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { press } from '../data/content';
+import { t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const s = t(lang);
+const c = he ? {
+  title: 'כתבו עלינו',
+  lead: 'רוח חדשה והמתחמים שלה בתקשורת הישראלית.',
+  desc: 'כתבות על עמותת רוח חדשה, בית אליאנס, פרויקט המתמחים וקהילות הצעירים – מהארץ, כלכליסט, TheMarker, ynet, מעריב ועוד.',
+  read: 'לכתבה',
+  media: 'לפניות תקשורת:',
+  note: '',
+} : {
+  title: 'Press',
+  lead: 'New Spirit and its hubs in the Israeli media.',
+  desc: 'Articles about New Spirit, Beit Alliance, the Interns Project and young communities – Haaretz, Calcalist, TheMarker, ynet, Maariv and more.',
+  read: 'Read article',
+  media: 'Media inquiries:',
+  note: 'Articles are in Hebrew.',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc}>
+  <PageHero lang={lang} title={c.title} lead={c.lead} image="ruach-006" imageAlt="" />
+  <section class="section">
+    <div class="wrap">
+      {c.note && <p class="lead">{c.note}</p>}
+      <ul class="press-list" role="list">
+        {press.map((p) => (
+          <li class="reveal">
+            <div class="press-list__meta"><strong>{p.outlet[lang]}</strong>{p.date[lang] && <span>{p.date[lang]}</span>}</div>
+            <h2 lang={p.lang} dir={p.lang === 'he' ? 'rtl' : 'ltr'}><a href={p.url} target="_blank" rel="noopener">{p.title}<span class="visually-hidden"> {s.opensNewTab}</span></a></h2>
+          </li>
+        ))}
+      </ul>
+      <p style="margin-top:3rem">{c.media} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</BaseLayout>
+<style>
+  .press-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+  .press-list li { display: grid; grid-template-columns: 14rem 1fr; gap: 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+  @media (max-width: 700px) { .press-list li { grid-template-columns: 1fr; gap: 0.3rem; } }
+  .press-list__meta { display: grid; color: var(--ink-soft); }
+  .press-list__meta strong { color: var(--teal-700); font-size: var(--fs-1); }
+  .press-list h2 { font-size: var(--fs-2); margin: 0; font-weight: 800; }
+  .press-list h2 a { color: var(--ink); text-decoration: none; }
+  .press-list h2 a:hover { text-decoration: underline; }
+</style>

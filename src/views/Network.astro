@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import NetworkMap from '../components/NetworkMap.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+
+const c = he ? {
+  title: 'הרשת הארצית',
+  label: 'היוזמה הלאומית',
+  lead: 'אנחנו מעתיקים את מה שהצליח בירושלים ומכשירים רשויות, מוסדות וקהילות ברחבי הארץ להקים מרכזי תרבות השתתפותיים משלהם – כדי לבנות יחד אקו-סיסטם תרבותי ארצי.',
+  desc: 'היוזמה הלאומית של רוח חדשה: הרחבת מודל המפעל לערים ברחבי ישראל, החל מאופקים וקריית שמונה. איך מצטרפים, מה מקבלים ואיך נראה התהליך.',
+  whyLabel: 'למה עכשיו',
+  whyTitle: 'תרבות היא תשתית של חוסן',
+  why: [
+    'אחרי יותר משני עשורים בחזית החדשנות התרבותית והאזרחית בירושלים, אנחנו יודעים לבנות מרכזי תרבות שמחזיקים מעמד – ושמשנים את העיר סביבם. הידע הזה לא צריך להישאר בירושלים.',
+    'היוזמה הלאומית מתמקדת באזורים מעוטי משאבים ובאזורים שנפגעו מהמלחמה, שבהם מרכז תרבות קהילתי יכול להיות עוגן של שיקום, חיבור ומנהיגות מקומית. אנחנו לא מגיעים "להפעיל" במקום הקהילה – אנחנו מכשירים אותה להצליח בעצמה.',
+  ],
+  firstLabel: 'הצעדים הראשונים',
+  firstTitle: 'אופקים וקריית שמונה',
+  firstText: 'בשתי הערים רוח חדשה עובדת כבר עכשיו עם שותפים מקומיים על הקמת תשתיות תרבות בנות-קיימא, שמעצימות את הקהילה ומחיות את המרחב העירוני.',
+  cities: [
+    { name: 'קריית שמונה', text: 'עבודה עם שותפים מקומיים בגליל העליון על הקמת תשתית תרבות קהילתית שתשמש עוגן ליוצרים ולתושבים.' },
+    { name: 'אופקים', text: 'עבודה עם שותפים מקומיים בנגב המערבי על הקמת מרחב תרבות השתתפותי שמחזק את הקהילה ואת המרחב העירוני.' },
+  ],
+  procLabel: 'איך זה עובד',
+  procTitle: 'התהליך שאנחנו מציעים לשותפים',
+  steps: [
+    { t: 'היכרות ומיפוי', d: 'מיפוי היוצרים, הקהילות, המבנים והשותפים הפוטנציאליים בעיר – והגדרה משותפת של החזון והצרכים.' },
+    { t: 'תוכנית מותאמת', d: 'בחירת מבנה עוגן, בניית "הצעת ערך" ליוצרים, תוכנית תוכן ציבורית ומודל מימון ושותפויות.' },
+    { t: 'הכשרת צוות מקומי', d: 'העברת תורת ההפעלה של המפעל: שיטות, נהלים, כלים וליווי מקצועי לצוות ולמנהיגות המקומית.' },
+    { t: 'הקמה והפעלה בליווי', d: 'פתיחת המרכז, גיוס קהילת הדיירים והפעלת תוכנית ציבורית – בליווי צמוד ומדידה שוטפת.' },
+    { t: 'עצמאות וחברות ברשת', d: 'הפעלה עצמאית בידי השותפים המקומיים, וחיבור לרשת הארצית ללמידת עמיתים ושיתופי פעולה.' },
+  ],
+  getLabel: 'מה השותפים מקבלים',
+  gets: [
+    'תורת הפעלה מוכחת מהמפעל וממתחמי העוגן שלנו',
+    'ליווי מקצועי בתכנון, בהקמה ובהפעלה',
+    'הכשרה לצוות ולמנהיגות המקומית',
+    'כלים לבניית קהילת יוצרים ותוכנית ציבורית',
+    'סיוע בבניית מודל מימון ושותפויות',
+    'חברות ברשת ארצית של מרכזי תרבות',
+  ],
+  whoLabel: 'את מי אנחנו מחפשים',
+  who: [
+    { t: 'רשויות מקומיות', d: 'ערים ומועצות שרוצות מרכז תרבות שיחזק את הקהילה וימשוך צעירים.' },
+    { t: 'מוסדות תרבות וקהילה', d: 'מתנ"סים, מוזיאונים, בתי ספר לאמנות וארגונים שרוצים לפתוח את שעריהם.' },
+    { t: 'בעלי נכסים ויזמים', d: 'מבנים שממתינים לפיתוח ויכולים להפוך בינתיים לעוגן תרבותי.' },
+    { t: 'קרנות, פדרציות ותורמים', d: 'שותפים שמאמינים בכוחה של תרבות לחזק קהילות ברחבי ישראל.' },
+  ],
+} : {
+  title: 'National Network',
+  label: 'The National Expansion Initiative',
+  lead: 'We are replicating what succeeded in Jerusalem, training municipalities, institutions and communities across Israel to establish participatory cultural centers of their own – building a national cultural ecosystem together.',
+  desc: 'New Spirit’s National Expansion Initiative: bringing the HaMiffal model to cities across Israel, starting with Ofakim and Kiryat Shmona. How to join, what partners receive and what the process looks like.',
+  whyLabel: 'Why now',
+  whyTitle: 'Culture is resilience infrastructure',
+  why: [
+    'After more than two decades at the forefront of cultural and civic innovation in Jerusalem, we know how to build cultural centers that last – and that change the city around them. That knowledge should not stay in Jerusalem.',
+    'The national initiative focuses on under-resourced and conflict-affected areas, where a community cultural center can be an anchor for recovery, connection and local leadership. We don’t come to run things in place of the community – we equip it to succeed on its own.',
+  ],
+  firstLabel: 'First steps',
+  firstTitle: 'Ofakim and Kiryat Shmona',
+  firstText: 'In both cities New Spirit is already working with local stakeholders to establish sustainable cultural infrastructure that empowers the community and revitalizes urban life.',
+  cities: [
+    { name: 'Kiryat Shmona', text: 'Working with local partners in the Upper Galilee to establish community cultural infrastructure that will anchor creators and residents.' },
+    { name: 'Ofakim', text: 'Working with local partners in the western Negev to establish a participatory cultural space that strengthens the community and the urban fabric.' },
+  ],
+  procLabel: 'How it works',
+  procTitle: 'The process we offer partners',
+  steps: [
+    { t: 'Getting to know & mapping', d: 'Mapping the creators, communities, buildings and potential partners in the city – and jointly defining the vision and needs.' },
+    { t: 'A tailored plan', d: 'Choosing an anchor building, building a “value proposition” for creators, a public content program and a funding and partnership model.' },
+    { t: 'Training a local team', d: 'Transferring HaMiffal’s operating doctrine: methods, procedures, tools and professional mentoring for the local team and leadership.' },
+    { t: 'Launch with support', d: 'Opening the center, recruiting the resident community and running a public program – with close support and ongoing measurement.' },
+    { t: 'Independence & network membership', d: 'Independent operation by local partners, and connection to the national network for peer learning and collaboration.' },
+  ],
+  getLabel: 'What partners receive',
+  gets: [
+    'A proven operating doctrine from HaMiffal and our anchor hubs',
+    'Professional guidance in planning, setup and operation',
+    'Training for the local team and leadership',
+    'Tools for building a creative community and a public program',
+    'Help building a funding and partnership model',
+    'Membership in a national network of cultural centers',
+  ],
+  whoLabel: 'Who we are looking for',
+  who: [
+    { t: 'Municipalities', d: 'Cities and councils that want a cultural center to strengthen the community and attract young people.' },
+    { t: 'Cultural & community institutions', d: 'Community centers, museums, art schools and organizations ready to open their doors.' },
+    { t: 'Property owners & developers', d: 'Buildings awaiting development that can become a cultural anchor in the meantime.' },
+    { t: 'Foundations, federations & donors', d: 'Partners who believe in the power of culture to strengthen communities across Israel.' },
+  ],
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc}>
+  <PageHero lang={lang} title={c.title} label={c.label} lead={c.lead} image="kids-mural" imageAlt="">
+    <div class="btn-row"><a class="btn btn--primary" href={href(lang, '/partner/')}>{t(lang).partnerCta} <span class="arrow" aria-hidden="true">→</span></a></div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap grid grid-2" style="align-items:start">
+      <div class="prose">
+        <span class="label">{c.whyLabel}</span>
+        <h2 id="why-title">{c.whyTitle}</h2>
+        {c.why.map((p) => <p>{p}</p>)}
+      </div>
+      <NetworkMap lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="first-title">
+    <div class="wrap">
+      <span class="label">{c.firstLabel}</span>
+      <h2 id="first-title">{c.firstTitle}</h2>
+      <p class="lead">{c.firstText}</p>
+      <div class="grid grid-2 cities">
+        {c.cities.map((ci) => (<article class="reveal"><h3>{ci.name}</h3><p>{ci.text}</p></article>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="proc-title">
+    <div class="wrap">
+      <span class="label">{c.procLabel}</span>
+      <h2 id="proc-title">{c.procTitle}</h2>
+      <ol class="steps" role="list" style="margin-top:2rem">
+        {c.steps.map((s) => (<li class="reveal"><h3>{s.t}</h3><p>{s.d}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="get-title">
+    <div class="wrap grid grid-2" style="align-items:start">
+      <div>
+        <h2 id="get-title" class="label">{c.getLabel}</h2>
+        <ul class="checks">{c.gets.map((g) => <li>{g}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="label">{c.whoLabel}</h2>
+        <dl class="who">
+          {c.who.map((w) => (<div><dt>{w.t}</dt><dd>{w.d}</dd></div>))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .cities { margin-top: 2rem; align-items: stretch; }
+  .cities article { border: 1px solid rgb(255 255 255 / 0.25); border-radius: var(--radius-lg); padding: 2rem; border-top: 6px solid var(--sun); }
+  .cities h3 { font-size: var(--fs-3); }
+  .cities p { margin: 0; font-size: var(--fs-1); }
+  .checks li { font-size: var(--fs-1); }
+  .who { margin: 0; display: grid; gap: 1rem; }
+  .who div { border-inline-start: 4px solid var(--teal); padding-inline-start: 1rem; }
+  .who dt { font-weight: 800; font-size: var(--fs-1); }
+  .who dd { margin: 0; color: var(--ink-soft); }
+</style>

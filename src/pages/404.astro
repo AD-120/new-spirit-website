@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../i18n/ui';
+---
+<BaseLayout lang="he" title="העמוד לא נמצא" description="העמוד שחיפשתם לא נמצא.">
+  <section class="section">
+    <div class="wrap" style="text-align:center;max-width:640px">
+      <p class="label">404</p>
+      <h1>העמוד לא נמצא</h1>
+      <p class="lead" style="margin-inline:auto">ייתכן שהקישור שגוי או שהעמוד הועבר.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn--primary" href={href('he', '/')}>לדף הבית</a>
+        <a class="btn btn--ghost" href={href('en', '/')} lang="en">English home</a>
+      </div>
+      <p lang="en" dir="ltr" style="margin-top:2rem">Page not found. The link may be broken or the page may have moved.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import { href, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; title?: string; text?: string }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const title = Astro.props.title ?? (he ? 'רוצים מרכז תרבות כזה אצלכם?' : 'Want a cultural hub like this in your city?');
+const text = Astro.props.text ?? (he
+  ? 'אנחנו מחפשים רשויות, מוסדות תרבות, קרנות ובעלי נכסים שרוצים להקים מרכז תרבות השתתפותי – ומלווים אותם מהרעיון ועד להפעלה עצמאית.'
+  : 'We are looking for municipalities, cultural institutions, foundations and property owners who want to establish a participatory cultural center – and we guide them from idea to independent operation.');
+---
+<section class="section section--teal cta-band">
+  <div class="wrap cta-band__inner">
+    <div>
+      <h2>{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--sun" href={href(lang, '/partner/')}>{t(lang).partnerCta} <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href={href(lang, '/model/')}>{he ? 'איך זה עובד' : 'How it works'}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band__inner { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; }
+  .cta-band h2 { font-size: var(--fs-3); }
+  .cta-band .btn-row { justify-content: flex-end; margin: 0; }
+  @media (max-width: 860px) { .cta-band__inner { grid-template-columns: 1fr; } .cta-band .btn-row { justify-content: flex-start; } }
+</style>

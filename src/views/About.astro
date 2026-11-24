@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { timeline } from '../data/content';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+
+const c = he ? {
+  title: 'הסיפור שלנו',
+  lead: 'מקבוצת סטודנטים שסירבה לוותר על ירושלים – לארגון שמכשיר ערים ברחבי הארץ לבנות תרבות מקומית.',
+  desc: 'הסיפור של עמותת רוח חדשה: מ-2003 ועד היום – קהילות צעירים, מתחמי עוגן תרבותיים, השפעה על מדיניות והיוזמה הלאומית.',
+  storyLabel: 'איך הכול התחיל',
+  story: [
+    'בשנת 2003 ירושלים הייתה עיר בהלם. שורת פיגועים בשלהי האינתיפאדה השנייה הפכה את מרכז העיר – בתי הקפה, הברים והרחובות ההומים – לשומם. סטודנטים וצעירים הסתגרו בדירות, ברחו מהעיר בכל סוף שבוע ועזבו אותה סופית בתום הלימודים. האווירה הייתה של "האחרון שעוזב יכבה את האור".',
+    'על הרקע הזה קבוצת סטודנטים אידיאליסטים, שהגיעו מכל רחבי הארץ ללמוד באוניברסיטה העברית, החליטה לפעול. הם גייסו לצידם אנשי עסקים ירושלמים שהסכימו לשמש "מבוגרים אחראים" – ובראשם ניר ברקת, שכיהן כיו"ר העמותה מיומה הראשון ועד בחירתו לראשות העיר ב-2008 – והקימו את רוח חדשה: נקודת אור לעתיד העיר.',
+    'בתוך שנה וחצי הצטרפו לעמותה כ-1,000 סטודנטים. מאז עברו דרכה עשרות אלפי צעירים וצעירות, ומאות פרויקטים ותוכניות שהיא יזמה אומצו בהדרגה על ידי המגזר הציבורי והפרטי.',
+  ],
+  quote: 'שינוי אמיתי לא עושים לבד. לשם כך דרושה קהילה.',
+  quoteBy: 'מתוך תיאוריית השינוי של רוח חדשה',
+  wayLabel: 'דרך העבודה שלנו',
+  wayTitle: 'מזהים צורך, מוכיחים הצלחה – ומעבירים הלאה',
+  way: 'רוח חדשה היא ארגון א-פוליטי ללא מטרות רווח. אנחנו מפתחים מענים לצרכים שעולים מהשטח, מוכיחים שהם עובדים, ואז רותמים שותפים – עירייה, ממשלה, קרנות וארגונים – שימשיכו להפעיל אותם לאורך זמן. כך פרויקט המתמחים הפך לתוכנית ארצית, קהילות הצעירים הפכו למדיניות עירונית, ומתחמי העוגן שלנו ממשיכים לפעול בידי שותפים.',
+  timelineLabel: 'ציר הזמן',
+  timelineTitle: 'יותר משני עשורים של עשייה',
+  visionLabel: 'החזון',
+  vision: 'אנחנו מאמינים שתרבות היא כוח חיוני לבניית חוסן, חיבור ושינוי חברתי. החזון שלנו הוא רשת ארצית של מרכזי תרבות נגישים ותוססים – מקומות של יצירה, חיבור וקהילה לדורות הבאים – שבהם קהילות שונות חיות יחד על בסיס יצירה משותפת.',
+  leadLabel: 'הנהגה',
+  leaders: [
+    { role: 'יו"ר העמותה', name: 'עמיר בירם' },
+    { role: 'מנכ"ל', name: 'נטע מייזלס' },
+  ],
+  founders: 'בין מייסדי העמותה: יקיר שגב, רועי פולקמן וניר ברקת.',
+  histAlt1: 'צילום היסטורי בשחור-לבן: בניית בית החולים שערי צדק ברחוב יפו',
+  histAlt2: 'צילום היסטורי: מחלקה בבית החולים שערי צדק',
+  histCap: 'המבנה ההיסטורי של שערי צדק ברחוב יפו – שהפך ב-2021 לבית רוח חדשה.',
+} : {
+  title: 'Our Story',
+  lead: 'From a group of students who refused to give up on Jerusalem – to an organization that equips cities across Israel to build local culture.',
+  desc: 'The story of New Spirit: from 2003 to today – young communities, cultural anchor hubs, policy impact and the national initiative.',
+  storyLabel: 'How it all began',
+  story: [
+    'In 2003 Jerusalem was a city in shock. A wave of attacks at the end of the Second Intifada had emptied downtown – the cafés, bars and busy streets. Students and young people shut themselves in their apartments, fled the city every weekend and left for good after graduating. The mood was: “the last one to leave, turn off the lights.”',
+    'Against this backdrop, a group of idealistic students who had come from all over Israel to study at the Hebrew University decided to act. They recruited Jerusalem businesspeople willing to be the “responsible adults” – led by Nir Barkat, who chaired the organization from its first day until he was elected mayor in 2008 – and founded New Spirit: a point of light for the city’s future.',
+    'Within 18 months, about 1,000 students had joined. Since then tens of thousands of young people have taken part, and hundreds of projects and programs New Spirit initiated have gradually been adopted by the public and private sectors.',
+  ],
+  quote: 'Real change can’t be made alone. It takes a community.',
+  quoteBy: 'From New Spirit’s theory of change',
+  wayLabel: 'How we work',
+  wayTitle: 'Identify a need, prove success – then hand it on',
+  way: 'New Spirit is a non-partisan, non-profit organization. We develop responses to needs that arise on the ground, prove that they work, and then enlist partners – the municipality, government, foundations and organizations – to keep running them for the long term. That is how the Interns Project became a national program, young communities became municipal policy, and our anchor hubs continue to operate in partners’ hands.',
+  timelineLabel: 'Timeline',
+  timelineTitle: 'Over two decades of action',
+  visionLabel: 'Vision',
+  vision: 'We believe culture is a vital force for building resilience, fostering connection and driving social change. Our vision is a national network of accessible, vibrant cultural spaces – places of creativity, connection and community for generations to come – where diverse communities live together through shared creation.',
+  leadLabel: 'Leadership',
+  leaders: [
+    { role: 'Chair', name: 'Amir Biram' },
+    { role: 'CEO', name: 'Neta Meisels' },
+  ],
+  founders: 'Founders include Yakir Segev, Roy Folkman and Nir Barkat.',
+  histAlt1: 'Historic black-and-white photo: construction of the Shaarei Tzedek hospital on Jaffa Street',
+  histAlt2: 'Historic photo: a ward in the Shaarei Tzedek hospital',
+  histCap: 'The historic Shaarei Tzedek building on Jaffa Street – which became Beit Ruach Hadasha in 2021.',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc}>
+  <PageHero lang={lang} title={c.title} lead={c.lead} image="guided-tour" imageAlt="" />
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="wrap grid grid-2 story">
+      <div class="prose">
+        <span class="label" id="story-title">{c.storyLabel}</span>
+        {c.story.map((p) => <p>{p}</p>)}
+      </div>
+      <figure class="story__media reveal">
+        <div class="photo"><Photo name="history-construction" alt={c.histAlt1} sizes="(max-width: 860px) 100vw, 520px" /></div>
+        <div class="photo"><Photo name="history-ward" alt={c.histAlt2} sizes="(max-width: 860px) 100vw, 520px" /></div>
+        <figcaption>{c.histCap}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <figure>
+        <blockquote class="quote"><p>{c.quote}</p></blockquote>
+        <figcaption style="color:inherit;opacity:.85">— {c.quoteBy}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="way-title">
+    <div class="wrap prose">
+      <span class="label">{c.wayLabel}</span>
+      <h2 id="way-title">{c.wayTitle}</h2>
+      <p>{c.way}</p>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="tl-title">
+    <div class="wrap">
+      <span class="label">{c.timelineLabel}</span>
+      <h2 id="tl-title">{c.timelineTitle}</h2>
+      <ol class="timeline" role="list">
+        {timeline.map((item) => (
+          <li class="reveal">
+            <span class="timeline__year">{item.years}</span>
+            <div>
+              <h3>{item.title[lang]}</h3>
+              <p>{item.text[lang]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="vision-title">
+    <div class="wrap grid grid-2">
+      <div>
+        <span class="label" id="vision-title">{c.visionLabel}</span>
+        <p class="lead" style="font-size:var(--fs-2);color:var(--ink)">{c.vision}</p>
+      </div>
+      <div>
+        <h2 class="label" style="font-size:.95rem">{c.leadLabel}</h2>
+        <dl class="leaders">
+          {c.leaders.map((l) => (<div><dt>{l.role}</dt><dd>{l.name}</dd></div>))}
+        </dl>
+        <p>{c.founders}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .story { align-items: start; }
+  .story__media { display: grid; gap: 1rem; }
+  .story__media .photo { aspect-ratio: 16 / 10; }
+  .timeline { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0; position: relative; }
+  .timeline li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  .timeline__year { font-weight: 900; font-size: var(--fs-2); color: var(--teal-700); direction: ltr; unicode-bidi: isolate; text-align: start; }
+  .timeline h3 { font-size: var(--fs-1); margin-bottom: 0.3rem; }
+  .timeline p { margin: 0; color: var(--ink-soft); max-width: 70ch; }
+  @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 0.3rem; } }
+  .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1rem; }
+  .leaders div { background: var(--sand); border-radius: var(--radius); padding: 1rem 1.2rem; }
+  .leaders dt { font-size: 0.9rem; color: var(--ink-soft); }
+  .leaders dd { margin: 0; font-weight: 800; font-size: var(--fs-1); }
+</style>
