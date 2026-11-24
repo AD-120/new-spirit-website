@@ -18,6 +18,13 @@ export interface Project {
   facts: { he: string[]; en: string[] };
   /** What this project proves – the transferable lesson for partners */
   lesson: L;
+  /** Photo credit (required for Creative Commons photos) */
+  credit?: L;
+  secondImage?: string;
+  secondImageAlt?: L;
+  secondCredit?: L;
+  /** Official website of the hub / project */
+  website?: string;
 }
 
 export const projects: Project[] = [
@@ -25,36 +32,46 @@ export const projects: Project[] = [
     slug: 'hamiffal',
     kind: 'hub',
     name: { he: 'המפעל', en: 'HaMiffal' },
-    years: { he: 'היום', en: 'Today' },
+    years: { he: 'מאז 2015', en: 'Since 2015' },
     status: { he: 'פרויקט הדגל – פעיל', en: 'Flagship – active' },
-    image: 'hall-painted-vault',
+    image: 'hamiffal-building',
     imageAlt: {
-      he: 'אולם מקומר שתקרתו וקירותיו מכוסים בציורי קיר צבעוניים',
-      en: 'A vaulted hall whose ceiling and walls are covered with colorful murals',
+      he: 'בית האבן ההיסטורי של המפעל בשכונת מחנה ישראל, ומאחוריו מלון וולדורף אסטוריה',
+      en: 'HaMiffal’s historic stone house in the Mahane Israel neighborhood, with the Waldorf Astoria hotel behind it',
     },
+    credit: { he: 'צילום: שאולה הייטנר, פיקיויקי (CC BY 2.5)', en: 'Photo: Shaula Haitner, PikiWiki (CC BY 2.5)' },
+    secondImage: 'hamiffal-interior',
+    secondImageAlt: {
+      he: 'חלל הכניסה של המפעל: תקרה מקומרת מצוירת, מזרקה במרכז ומבקרים יושבים לאורך הקירות',
+      en: 'HaMiffal’s entrance hall: a painted vaulted ceiling, a fountain in the center and visitors seated along the walls',
+    },
+    secondCredit: { he: 'צילום: אושרה דיין, פיקיויקי (CC BY 2.5)', en: 'Photo: Oshra Dayan, PikiWiki (CC BY 2.5)' },
+    website: 'https://hamiffal.com/',
     summary: {
-      he: 'מרכז תרבות השתתפותי בירושלים – פרויקט הדגל של העמותה והבסיס למודל שאנחנו מעתיקים לרחבי הארץ.',
-      en: 'A participatory cultural center in Jerusalem – our flagship project and the basis of the model we are now bringing to cities across Israel.',
+      he: 'בית אבן מהמאה ה-19 בלב ירושלים שהפך ליצירת אמנות קולקטיבית ולמרכז אמנות, מפגש ותרבות – פרויקט הדגל של רוח חדשה והבסיס למודל שאנחנו מביאים לרחבי הארץ.',
+      en: 'A 19th-century stone house in the heart of Jerusalem that became a collective work of art and a center for art, encounter and culture – New Spirit’s flagship and the basis of the model we are bringing across Israel.',
     },
     body: {
       he: [
-        'המפעל הוא מרכז תרבות השתתפותי: מקום שבו הקהל אינו רק צופה, אלא שותף ביצירה, באירוח ובהפעלה. יוצרים מקומיים, קולקטיבים וקהילות פועלים בו זה לצד זה, מייצרים את התוכן בעצמם ופותחים אותו לציבור.',
-        'המפעל משלב יצירה מקומית, אירוח קהילתי, מעורבות אזרחית וחוסן חברתי – ומוכיח שמבנה אחד, כשהוא מנוהל נכון, יכול להפוך למוקד משיכה עירוני ולעוגן של קהילה שלמה.',
-        'הידע שנצבר במפעל – תורת ההפעלה, השיטות והנהלים – הוא הבסיס ליוזמה הלאומית של רוח חדשה: הקמת רשת של מרכזי תרבות השתתפותיים ברחבי ישראל.',
+        'המפעל שוכן בבית סרפין-לורנצו ברחוב המערביים 3, בשכונת מחנה ישראל – מאחורי מלון פאלאס ההיסטורי (כיום וולדורף אסטוריה). את הבית הקימו בשלהי המאה ה-19 האחים אנטון ופסקל סרפין, בני אחת המשפחות הערביות-נוצריות הבולטות בירושלים, ולאורך השנים גרו ופעלו בו אוכלוסיות שונות – מדיירים ערבים ועד מוסדות חינוך יהודיים. הבית ננטש ונשכח.',
+        'ב-2015 נכנסה למבנה קבוצת אמנים ירושלמים בשם "בית ריק", שיפצה אותו והפכה אותו לגלריה, לבר-קפה, לסדנה פעילה, לחללי עבודה משותפים לבוגרי בתי הספר לאמנות בעיר ולרזידנסי לאמנים מחו"ל. מאז, המקום עצמו הוא יצירת אמנות חיה ומתמשכת: קבוצת המייסדים ומאות יוצרים נוספים ממשיכים להוסיף לו שכבות, והציבור מוזמן לקחת חלק בתהליך – למשל במפגשים הקבועים בימי שלישי.',
+        'היום המפעל כולל גלריה עם תערוכות מתחלפות ותערוכת קבע, בר-קפה Room הפתוח לכולם, חנות עיצוב ואמנות, סטודיו שיתופי וקורסים, מרחבי עבודה ציבוריים, מרכז מבקרים ואירוח קבוצות – לצד הפקות תיאטרון, פרפורמנס, מחול ומוזיקה. המקום פועל בעברית, בערבית ובאנגלית ומחבר בין קהילות מגוונות בעיר.',
+        'המבנה בבעלות עיריית ירושלים. המפעל הוקם בעמותת בר-קיימא לתרבות, אמנות, מוסיקה ושלום, ופועל כיום כחלק מעמותת רוח חדשה, בתמיכת עיריית ירושלים ומשרד התרבות והספורט. הידע שנצבר בו – איך הופכים בית נטוש למרכז תרבות השתתפותי שהקהילה היא שותפה בו – הוא הבסיס ליוזמה הלאומית של רוח חדשה.',
       ],
       en: [
-        'HaMiffal is a participatory cultural center: a place where the audience is not just a spectator but a partner in creating, hosting and running the space. Local artists, collectives and communities work side by side, produce the content themselves and open it to the public.',
-        'HaMiffal combines local creation, community hosting, civic engagement and social resilience – proving that a single building, managed well, can become an urban magnet and an anchor for an entire community.',
-        'The knowledge gathered at HaMiffal – its operating doctrine, methods and procedures – is the foundation of New Spirit’s national initiative: a network of participatory cultural centers across Israel.',
+        'HaMiffal is housed in the Serafin-Lorenzo House at 3 HaMa’aravim Street in the Mahane Israel neighborhood – behind the historic Palace Hotel (today the Waldorf Astoria). The house was built in the late 19th century by brothers Anton and Pascal Serafin, of one of Jerusalem’s prominent Christian-Arab families, and over the years it housed many communities – from Arab residents to Jewish educational institutions. Eventually it was abandoned and forgotten.',
+        'In 2015 a group of Jerusalem artists called “Empty House” (Bayit Reik) entered the building, renovated it and turned it into a gallery, a bar-café, an active workshop, shared workspaces for graduates of the city’s art schools and a residency for artists from abroad. Ever since, the place itself has been a living, evolving artwork: the founding group and hundreds of other creators keep adding layers, and the public is invited to take part – for example at the regular Tuesday sessions.',
+        'Today HaMiffal includes a gallery with changing and permanent exhibitions, the Room bar-café open to all, a design and art shop, a shared studio and courses, public workspaces, a visitor center and group hosting – alongside theater, performance, dance and music. It operates in Hebrew, Arabic and English and connects diverse communities in the city.',
+        'The building is owned by the Jerusalem Municipality. HaMiffal was founded within the Bar-Kayama Association for Culture, Art, Music and Peace, and today operates as part of New Spirit, with the support of the Jerusalem Municipality and the Ministry of Culture and Sport. What was learned here – how to turn an abandoned house into a participatory cultural center in which the community is a partner – is the foundation of New Spirit’s national initiative.',
       ],
     },
     facts: {
-      he: ['מודל השתתפותי: היוצרים הם יצרני התוכן', 'שילוב של יצירה, קהילה ומעורבות אזרחית', 'הבסיס לתורת ההפעלה של הרשת הארצית'],
-      en: ['Participatory model: creators produce the content', 'Combines creation, community and civic engagement', 'The basis for the national network’s operating doctrine'],
+      he: ['רחוב המערביים 3, ירושלים', 'בית היסטורי מהמאה ה-19 בבעלות העירייה', 'גלריה, בר-קפה, חנות, סטודיו ומרחבי עבודה', 'מאות יוצרים שותפים ביצירת המקום', 'פועל בעברית, בערבית ובאנגלית'],
+      en: ['3 HaMa’aravim St., Jerusalem', 'A 19th-century historic house owned by the municipality', 'Gallery, bar-café, shop, studio and workspaces', 'Hundreds of creators share in shaping the place', 'Operates in Hebrew, Arabic and English'],
     },
     lesson: {
-      he: 'כשנותנים ליוצרים מקומיים מקום, אמון וכלים – הם הופכים בעצמם למנוע התרבותי של העיר.',
-      en: 'When local creators are given space, trust and tools, they themselves become the cultural engine of the city.',
+      he: 'בית נטוש בבעלות ציבורית יכול להפוך, בידי קהילת יוצרים ובליווי מקצועי, למרכז תרבות חי שכל העיר שותפה בו.',
+      en: 'An abandoned public building can become – in the hands of a creative community, with professional support – a living cultural center the whole city shares in.',
     },
   },
   {

@@ -71,8 +71,8 @@ export const timeline: { years: string; title: L; text: L }[] = [
     years: '2026',
     title: { he: 'המפעל והיוזמה הלאומית', en: 'HaMiffal & the national initiative' },
     text: {
-      he: 'על בסיס מודל המפעל, רוח חדשה מובילה הקמה של רשת ארצית של מרכזי תרבות השתתפותיים – והצעדים הראשונים כבר מתבצעים באופקים ובקריית שמונה.',
-      en: 'Building on the HaMiffal model, New Spirit is leading the creation of a national network of participatory cultural centers – with first steps already under way in Ofakim and Kiryat Shmona.',
+      he: 'המפעל – בית אמנות שפועל מאז 2015 בבית היסטורי ברחוב המערביים – הוא היום פרויקט הדגל. על בסיס המודל שלו, רוח חדשה מובילה הקמה של רשת ארצית של מרכזי תרבות השתתפותיים – והצעדים הראשונים כבר מתבצעים באופקים ובקריית שמונה.',
+      en: 'HaMiffal – an arts house operating since 2015 in a historic building on HaMa’aravim Street – is now the flagship. Building on its model, New Spirit is leading the creation of a national network of participatory cultural centers – with first steps already under way in Ofakim and Kiryat Shmona.',
     },
   },
 ];
@@ -94,8 +94,11 @@ export interface PressItem {
   url: string;
 }
 
-/** כתבו עלינו – מקור: ויקיפדיה העברית, ערך "רוח חדשה" */
+/** כתבו עלינו – מקור: ויקיפדיה העברית, ערכי "רוח חדשה" ו"המפעל (מרכז אמנות)" */
 export const press: PressItem[] = [
+  { outlet: { he: 'הארץ', en: 'Haaretz' }, date: { he: 'ספטמבר 2026', en: 'September 2026' }, title: 'עשור ל"המפעל" הירושלמי: "אין מצב שמישהו ירצה להופיע בעירום ונגיד לו לא"', lang: 'he', url: 'https://www.haaretz.co.il/000001a0-3ece-d2a0-a3b8-bfdeb0ea0000' },
+  { outlet: { he: 'מגזין מוזיאון ישראל', en: 'Israel Museum Magazine' }, date: { he: '', en: '' }, title: 'בית ריק – המפעל: אמנות כמחוללת ציבוריות (נטע מייזלס)', lang: 'he', url: 'https://museum.imj.org.il/magazine/?p=5196' },
+  { outlet: { he: 'פורטפוליו', en: 'Portfolio' }, date: { he: 'ספטמבר 2017', en: 'September 2017' }, title: 'המפעל: בית ריק מלא בלב ירושלים', lang: 'he', url: 'https://www.prtfl.co.il/archives/97225' },
   { outlet: { he: 'וואלה', en: 'Walla' }, date: { he: 'ינואר 2017', en: 'January 2017' }, title: '"להפוך את ירושלים לעיר בירה שדומה לוושינגטון"', lang: 'he', url: 'https://finance.walla.co.il/item/3029030' },
   { outlet: { he: 'nrg / מקור ראשון', en: 'nrg / Makor Rishon' }, date: { he: 'מאי 2017', en: 'May 2017' }, title: '"בית החולמים" הפך את הקהילות היוצרות בירושלים למציאות', lang: 'he', url: 'https://www.makorrishon.co.il/nrg/online/1/ART2/879/440.html' },
   { outlet: { he: 'הארץ', en: 'Haaretz' }, date: { he: 'מאי 2017', en: 'May 2017' }, title: 'כל אנשי ה"נשיא של כבוד": העמותה שברקת עזב עם היבחרו נשארה קרובה לצלחת', lang: 'he', url: 'https://www.haaretz.co.il/1.4087591' },
@@ -124,4 +127,31 @@ export const funders: L[] = [
   { he: 'ישראל קנדה', en: 'Israel Canada' },
   { he: 'JTLV', en: 'JTLV' },
   { he: 'המרחב החברתי', en: 'Social Space' },
+];
+
+/** ארגונים שותפים – מוצגים עם קישור לאתר (אם יש) בדף הבית ובעמוד הרשת הארצית */
+export const partnerOrgs: { name: L; text: L; url?: string }[] = [
+  {
+    name: { he: 'המפעל', en: 'HaMiffal' },
+    text: {
+      he: 'בית לאמנות, מפגש ויצירה בבית היסטורי מהמאה ה-19 בלב ירושלים – פרויקט הדגל של רוח חדשה.',
+      en: 'A home for art, encounter and creation in a 19th-century historic house in the heart of Jerusalem – New Spirit’s flagship.',
+    },
+    url: 'https://hamiffal.com/',
+  },
+  {
+    name: { he: 'יוזמת סמדר', en: 'Yozmat Smadar' },
+    text: {
+      he: 'יוזמה קהילתית-תרבותית בלב סמדר, רחוב לויד ג׳ורג׳ 4 בירושלים: פסטיבל סמדר, מרחב פתוח ליצירה קהילתית, נוער סמדר, מועדון לילדים וחממה סטודנטיאלית.',
+      en: 'A community cultural initiative at Lev Smadar, 4 Lloyd George St., Jerusalem: the Smadar Festival, an open space for community creation, Smadar Youth, a children’s club and a student incubator.',
+    },
+    url: 'https://www.yozmatsmadar.com/',
+  },
+  {
+    name: { he: 'קואליציית הארגונים הירושלמית', en: 'The Jerusalem Organizations Coalition' },
+    text: {
+      he: 'קואליציה של ארגונים ירושלמיים הפועלים יחד למען העיר. רוח חדשה שותפה בה.',
+      en: 'A coalition of Jerusalem organizations working together for the city, of which New Spirit is a partner.',
+    },
+  },
 ];

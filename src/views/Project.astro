@@ -19,8 +19,17 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
   <section class="section">
     <div class="wrap project">
       <div class="project__main">
-        <figure class="photo project__photo"><Photo name={p.image} alt={p.imageAlt[lang]} sizes="(max-width: 960px) 100vw, 760px" priority /></figure>
+        <figure class="project__figure">
+          <div class="photo project__photo"><Photo name={p.image} alt={p.imageAlt[lang]} sizes="(max-width: 960px) 100vw, 760px" priority /></div>
+          {p.credit && <figcaption>{p.credit[lang]}</figcaption>}
+        </figure>
         <div class="prose">{p.body[lang].map((para) => <p>{para}</p>)}</div>
+        {p.secondImage && (
+          <figure class="project__figure">
+            <div class="photo project__photo"><Photo name={p.secondImage} alt={p.secondImageAlt?.[lang] ?? ''} sizes="(max-width: 960px) 100vw, 760px" /></div>
+            {p.secondCredit && <figcaption>{p.secondCredit[lang]}</figcaption>}
+          </figure>
+        )}
       </div>
       <aside class="project__aside" aria-labelledby="facts-title">
         <h2 id="facts-title" class="label">{he ? 'בקצרה' : 'At a glance'}</h2>
@@ -29,6 +38,9 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
           <div><dt>{s.status}</dt><dd>{p.status[lang]}</dd></div>
         </dl>
         <ul class="checks">{p.facts[lang].map((f) => <li>{f}</li>)}</ul>
+        {p.website && (
+          <p class="project__site"><a class="btn btn--primary" href={p.website} target="_blank" rel="noopener">{he ? `לאתר ${p.name.he}` : `Visit ${p.name.en}`}<span class="visually-hidden"> {s.opensNewTab}</span> <span class="arrow" aria-hidden="true">→</span></a></p>
+        )}
         <div class="lesson">
           <h3>{he ? 'מה אפשר ללמוד מכאן' : 'The transferable lesson'}</h3>
           <p>{p.lesson[lang]}</p>
@@ -49,7 +61,9 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
 <style>
   .project { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
   @media (max-width: 960px) { .project { grid-template-columns: 1fr; } }
-  .project__photo { aspect-ratio: 16 / 10; margin-bottom: 2.5rem; }
+  .project__figure { margin-bottom: 2.5rem; }
+  .project__photo { aspect-ratio: 16 / 10; }
+  .project__site { margin: 1.5rem 0 0; }
   .project__aside { position: sticky; top: calc(var(--header-h) + 1.5rem); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.8rem; }
   .project__meta { margin: 0 0 1.5rem; display: grid; gap: 0.8rem; }
   .project__meta dt { font-size: 0.875rem; color: var(--ink-soft); }

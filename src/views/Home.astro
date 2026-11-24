@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import NetworkMap from '../components/NetworkMap.astro';
+import Partners from '../components/Partners.astro';
 import { href, t, type Lang } from '../i18n/ui';
 import { stats, press } from '../data/content';
 import { projects } from '../data/projects';
@@ -227,6 +228,8 @@ const gallery = [
       </ul>
     </div>
   </section>
+
+  <Partners lang={lang} />
 
   <!-- PRESS -->
   <section class="section section--sand" aria-labelledby="press-title">

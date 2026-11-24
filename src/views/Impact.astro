@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Partners from '../components/Partners.astro';
 import { stats, policyWins, funders } from '../data/content';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -80,6 +81,8 @@ const all = [...stats.map((s) => ({ v: s.value, l: s.label[lang] })), ...c.more]
       </div>
     </div>
   </section>
+  <Partners lang={lang} />
+
   <section class="section section--sand" aria-labelledby="fund-title">
     <div class="wrap">
       <h2 id="fund-title" class="label">{c.funders}</h2>

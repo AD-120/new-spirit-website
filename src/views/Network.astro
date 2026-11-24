@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import NetworkMap from '../components/NetworkMap.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Partners from '../components/Partners.astro';
 import { href, t, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -148,6 +149,8 @@ const c = he ? {
       </div>
     </div>
   </section>
+
+  <div class="section--sand"><Partners lang={lang} /></div>
 
   <CtaBand lang={lang} />
 </BaseLayout>
