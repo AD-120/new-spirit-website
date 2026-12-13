@@ -2,39 +2,34 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { projects } from '../data/projects';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const he = lang === 'he';
 const c = he ? {
-  title: 'מתחמים ופרויקטים',
-  lead: 'מתחמי עוגן, תוכניות ויוזמות שבנינו לאורך יותר משני עשורים – וכל אחד מהם מלמד משהו שאפשר לקחת לעיר אחרת.',
-  desc: 'המתחמים והפרויקטים של רוח חדשה: המפעל, בית רוח חדשה, בית אליאנס, ריסטריט, ToolBox, פרויקט המתמחים, קהילות צעירים ועוד.',
-  hubs: 'מתחמי עוגן תרבותיים', programs: 'תוכניות ויוזמות',
+  title: 'מקרי בוחן ופרויקטים',
+  lead: 'פרויקטי המרחב והמדיניות של רוח חדשה – כל אחד מוצג לפי הכשל העירוני שזיהינו, השותפים, היקף הפעילות והמנגנון שבו הוטמע להפעלת קבע.',
+  desc: 'מקרי הבוחן של רוח חדשה: בית אליאנס, בית רוח חדשה (יפו 161), המפעל, ריסטריט, פרויקט המתמחים וקהילות צעירים / "שכונה צעירה".',
+  anchor: 'מתחמי עוגן ונדל"ן', urban: 'כלכלה עירונית, דמוגרפיה וקהילה', program: 'תוכניות נוספות',
 } : {
-  title: 'Hubs & Projects',
-  lead: 'Anchor hubs, programs and initiatives we have built over more than two decades – each one teaches something that can be taken to another city.',
-  desc: 'New Spirit’s hubs and projects: HaMiffal, Beit Ruach Hadasha, Beit Alliance, RE:STREET, ToolBox, the Interns Project, young communities and more.',
-  hubs: 'Cultural anchor hubs', programs: 'Programs & initiatives',
+  title: 'Case Studies & Projects',
+  lead: 'New Spirit’s spatial and policy projects – each presented by the urban failure we identified, the partners, the scale of activity and the mechanism through which it was embedded for permanent operation.',
+  desc: 'New Spirit case studies: Beit Alliance, Beit Ruach Hadasha (161 Jaffa), HaMiffal, RE:STREET, the Interns Project and young communities / “Young Neighborhood”.',
+  anchor: 'Anchor hubs & real estate', urban: 'Urban economy, demography & community', program: 'Additional programs',
 };
-const hubs = projects.filter((p) => p.kind === 'hub');
-const programs = projects.filter((p) => p.kind === 'program');
+const order = ['beit-alliance', 'beit-ruach-hadasha', 'hamiffal', 'restreet', 'interns', 'young-communities'];
+const sorted = [...projects].sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+const groups = (['anchor', 'urban', 'program'] as const).map((k) => ({ k, items: sorted.filter((p) => p.kind === k) }));
 ---
 <BaseLayout lang={lang} title={c.title} description={c.desc}>
   <PageHero lang={lang} title={c.title} lead={c.lead} image="installation" imageAlt="" />
-  <section class="section" aria-labelledby="hubs-title">
-    <div class="wrap">
-      <h2 id="hubs-title">{c.hubs}</h2>
-      <div class="grid grid-3">{hubs.map((p) => <ProjectCard lang={lang} project={p} />)}</div>
-    </div>
-  </section>
-  <section class="section section--sand" aria-labelledby="prog-title">
-    <div class="wrap">
-      <h2 id="prog-title">{c.programs}</h2>
-      <div class="grid grid-3">{programs.map((p) => <ProjectCard lang={lang} project={p} />)}</div>
-    </div>
-  </section>
-  <CtaBand lang={lang} />
+  {groups.map((g, i) => (
+    <section class:list={['section', { 'section--sand': i % 2 === 1 }]} aria-labelledby={`g-${g.k}`}>
+      <div class="wrap">
+        <h2 id={`g-${g.k}`}>{c[g.k]}</h2>
+        <div class="grid grid-3">{g.items.map((p) => <ProjectCard lang={lang} project={p} />)}</div>
+      </div>
+    </section>
+  ))}
 </BaseLayout>

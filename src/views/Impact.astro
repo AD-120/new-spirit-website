@@ -1,101 +1,118 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
-import Partners from '../components/Partners.astro';
-import { stats, policyWins, funders } from '../data/content';
+import PartnerLogos from '../components/PartnerLogos.astro';
+import { policyWins } from '../data/content';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const he = lang === 'he';
+
+/**
+ * שכבת הדאטה 2015–2026. TODO (העמותה): להשלים סך מ"ר שהושמש בכלל המתחמים, מספר יוצרים ועסקים
+ * פעילים במתחמים ובריסטריט, תנועת מבקרים שנתית ומינוף תקציבי – ולהוסיף כאן פריטים באותו מבנה.
+ */
+const recent = he ? [
+  { v: '3', l: 'נכסי עוגן היסטוריים שהושמשו: בית אליאנס, יפו 161 והמפעל', s: '2015–2026' },
+  { v: '2,500', l: 'מ"ר בבית אליאנס, עם 130 יוצרים ועסקים קבועים ו-7 סטודיואים', s: '2016–2023 · נתוני העמותה' },
+  { v: '~80', l: 'אירועי תרבות בשנה בבית אליאנס', s: '2016–2023 · נתוני העמותה' },
+  { v: '3', l: 'מודלים שהועברו להפעלת קבע: יפו 161 (המרחב החברתי), ריסטריט (קרן ליכטאג), המפעל (מוסד קבע)', s: '2023–2026' },
+] : [
+  { v: '3', l: 'historic anchor properties activated: Beit Alliance, 161 Jaffa and HaMiffal', s: '2015–2026' },
+  { v: '2,500', l: 'm² at Beit Alliance, with 130 resident creators and businesses and 7 studios', s: '2016–2023 · New Spirit data' },
+  { v: '~80', l: 'cultural events a year at Beit Alliance', s: '2016–2023 · New Spirit data' },
+  { v: '3', l: 'models handed over to permanent operation: 161 Jaffa (Social Space), RE:STREET (Leichtag Foundation), HaMiffal (permanent institution)', s: '2023–2026' },
+];
+const early = he ? [
+  { v: '2,000+', l: 'בוגרי פרויקט המתמחים; 65% מהם נשארו בירושלים, לעומת כ-38% מכלל הסטודנטים', s: '2003–2014 · נתוני העמותה' },
+  { v: '~50', l: 'קהילות וקבוצות משימה שכונתיות, כ-700 משתתפים', s: '2007–2016 · נתוני העמותה' },
+  { v: '3.4', l: 'מיליון ש"ח – תקציב תוכנית "עושים שכונה" עם הרשות לפיתוח ירושלים', s: '2014–2015' },
+  { v: '×5', l: 'גידול בתקציב הצעירים של עיריית ירושלים', s: '2008–2014 · מסמכי העמותה' },
+] : [
+  { v: '2,000+', l: 'Interns Project graduates; 65% stayed in Jerusalem, vs. about 38% of all students', s: '2003–2014 · New Spirit data' },
+  { v: '~50', l: 'neighborhood communities and task groups, about 700 participants', s: '2007–2016 · New Spirit data' },
+  { v: '3.4', l: 'million NIS – budget of the “Osim Shchuna” program with the Jerusalem Development Authority', s: '2014–2015' },
+  { v: '×5', l: 'growth in the Jerusalem Municipality’s youth budget', s: '2008–2014 · New Spirit records' },
+];
+
 const c = he ? {
-  title: 'השפעה',
-  lead: 'התוצאות שלנו נמדדות לא רק במספר המשתתפים – אלא בשינויים שנשארו בעיר אחרינו.',
-  desc: 'ההשפעה של רוח חדשה: נתונים, שינויי מדיניות, צמיחה ושותפים – הישגים שניתן לתרגם לפעולה בערים נוספות.',
-  numbers: 'במספרים',
-  more: [
-    { v: '3,000+', l: 'צעירים וסטודנטים שהשתלבו בקהילות וברשתות של העמותה בעשור הראשון' },
-    { v: '200+', l: 'אמנים צעירים שעברו בתוכניות לבניית יכולות ופרנסה' },
-    { v: '75%', l: 'מהצעירים מחוץ לירושלים חשו שיפור ניכר בסצנת האמנות הצעירה בעיר (סקר העמותה)' },
-    { v: '1.4 → 7', l: 'מיליון ש"ח – צמיחת התקציב השנתי בין 2007 ל-2014' },
-    { v: '~80', l: 'אירועי אמנות ותרבות בשנה במתחם עוגן אחד' },
-    { v: '2012', l: 'השנה שבה נבלמה לראשונה מגמת ההגירה השלילית של צעירים מירושלים' },
-  ],
-  policy: 'שינינו את סדר היום',
-  policyLead: 'חזון שנכתב ב-2003 הוטמע במערכת העירונית ובשורה של גופים שותפים:',
-  transfer: 'מה מזה רלוונטי לעיר שלכם',
-  transferItems: [
-    'קהילות צעירים בשכונות מייצרות הגירה חיובית ושיפור בדימוי השכונה',
-    'תוכנית תעסוקה ממוקדת משאירה בוגרים בעיר – כמעט פי 2 מהממוצע',
-    'מבנה נטוש יכול להפוך תוך חודשים לבית של 100+ יוצרים',
-    'מודלים מוכחים עוברים לשותפים ממשלתיים, עירוניים ופילנתרופיים – וממשיכים לפעול',
-  ],
-  funders: 'שותפים ותומכים לאורך השנים',
+  title: 'דאטה ושינוי מדיניות',
+  lead: 'האימפקט של רוח חדשה נמדד בנתונים מהשטח – ובשינויים שהוטמעו במערכת העירונית והלאומית והמשיכו לפעול גם אחרי שהעמותה העבירה את המקל.',
+  desc: 'דאטה ושינוי מדיניות: רשות הצעירים בירושלים, תקציב צעירים פי 5, "שכונה צעירה", תוכנית תעסוקה ארצית, ונתוני השמשת נכסים 2015–2026.',
+  policyLabel: 'שינינו את סדר היום',
+  policyTitle: 'הישגי שינוי מדיניות מערכתיים',
+  policyLead: 'מודלים שהעמותה הקימה והפעילה בשטח הפכו למוסדות, לתקציבים ולתוכניות קבע:',
+  recentLabel: 'השמשת נכסים וכלכלה יצירתית',
+  recentTitle: 'נתונים 2015–2026',
+  earlyLabel: 'תשתיות צעירים ודמוגרפיה',
+  earlyTitle: 'נתונים 2003–2016',
+  note: 'נתוני העמותה מבוססים על מעקב שיטתי אחר משתתפים ותוכניות. לפי נתוני העמותה, בשנת 2012 נבלמה לראשונה מגמת ההגירה השלילית של צעירים מירושלים – נתון שתואם את התקופה שבה הורחבו קהילות הצעירים ותוכניות התעסוקה.',
+  partners: 'שותפים אסטרטגיים',
 } : {
-  title: 'Impact',
-  lead: 'Our results are measured not only by participants – but by the changes that stayed in the city after us.',
-  desc: 'New Spirit’s impact: data, policy change, growth and partners – achievements that can be translated into action in other cities.',
-  numbers: 'By the numbers',
-  more: [
-    { v: '3,000+', l: 'young people and students engaged in New Spirit communities and networks in the first decade' },
-    { v: '200+', l: 'young artists who took part in capacity-building and livelihood programs' },
-    { v: '75%', l: 'of young people outside Jerusalem felt a marked improvement in the city’s young art scene (NS survey)' },
-    { v: '1.4 → 7', l: 'million NIS – annual budget growth between 2007 and 2014' },
-    { v: '~80', l: 'arts and culture events a year in a single anchor hub' },
-    { v: '2012', l: 'the year negative migration of young people from Jerusalem slowed for the first time' },
-  ],
-  policy: 'We changed the agenda',
-  policyLead: 'A vision written in 2003 was embedded in the municipal system and a range of partner bodies:',
-  transfer: 'What’s relevant for your city',
-  transferItems: [
-    'Young communities in neighborhoods create positive migration and an improved image',
-    'A focused employment program keeps graduates in the city – nearly twice the average rate',
-    'An abandoned building can become home to 100+ creators within months',
-    'Proven models pass to government, municipal and philanthropic partners – and keep operating',
-  ],
-  funders: 'Partners and supporters over the years',
+  title: 'Data & Policy Change',
+  lead: 'New Spirit’s impact is measured in data from the field – and in changes embedded in the municipal and national system that kept operating after New Spirit handed over the baton.',
+  desc: 'Data and policy change: Jerusalem’s Youth Authority, a fivefold youth budget, “Young Neighborhood”, a national employment program, and property activation data 2015–2026.',
+  policyLabel: 'We changed the agenda',
+  policyTitle: 'Systemic policy achievements',
+  policyLead: 'Models New Spirit built and ran on the ground became institutions, budgets and permanent programs:',
+  recentLabel: 'Property activation & creative economy',
+  recentTitle: 'Data 2015–2026',
+  earlyLabel: 'Youth infrastructure & demography',
+  earlyTitle: 'Data 2003–2016',
+  note: 'New Spirit data is based on systematic tracking of participants and programs. According to New Spirit data, in 2012 the negative migration of young people from Jerusalem slowed for the first time – coinciding with the period in which young communities and employment programs expanded.',
+  partners: 'Strategic partners',
 };
-const all = [...stats.map((s) => ({ v: s.value, l: s.label[lang] })), ...c.more];
 ---
 <BaseLayout lang={lang} title={c.title} description={c.desc}>
   <PageHero lang={lang} title={c.title} lead={c.lead} image="opening-crowd" imageAlt="" />
-  <section class="section section--ink" aria-labelledby="num-title">
+
+  <section class="section" aria-labelledby="pol-title">
     <div class="wrap">
-      <h2 id="num-title" class="label">{c.numbers}</h2>
-      <ul class="stats impact-stats" role="list">
-        {all.map((s) => (<li class="stat reveal"><span class="stat__value">{s.v}</span><span class="stat__label">{s.l}</span></li>))}
+      <span class="label">{c.policyLabel}</span>
+      <h2 id="pol-title">{c.policyTitle}</h2>
+      <p class="lead">{c.policyLead}</p>
+      <ul class="wins" role="list">
+        {policyWins.map((p) => (
+          <li class="win reveal"><h3>{p.title[lang]}</h3><p>{p.text[lang]}</p></li>
+        ))}
       </ul>
     </div>
   </section>
-  <section class="section" aria-labelledby="pol-title">
-    <div class="wrap grid grid-2" style="align-items:start">
-      <div>
-        <span class="label">{c.policy}</span>
-        <h2 id="pol-title" class="visually-hidden">{c.policy}</h2>
-        <p class="lead">{c.policyLead}</p>
-        <ul class="checks">{policyWins.map((p) => <li>{p[lang]}</li>)}</ul>
-      </div>
-      <div class="transfer reveal">
-        <h2>{c.transfer}</h2>
-        <ul class="checks">{c.transferItems.map((x) => <li>{x}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-  <Partners lang={lang} />
 
-  <section class="section section--sand" aria-labelledby="fund-title">
+  {[{ id: 'recent', label: c.recentLabel, title: c.recentTitle, items: recent }, { id: 'early', label: c.earlyLabel, title: c.earlyTitle, items: early }].map((g, i) => (
+    <section class:list={['section', i === 0 ? 'section--ink' : 'section--sand']} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <span class="label">{g.label}</span>
+        <h2 id={`${g.id}-title`}>{g.title}</h2>
+        <ul class="stats impact-stats" role="list">
+          {g.items.map((s) => (
+            <li class="stat reveal">
+              <span class="stat__value">{s.v}</span>
+              <span class="stat__label">{s.l}</span>
+              <span class="stat__source">{s.s}</span>
+            </li>
+          ))}
+        </ul>
+        {i === 1 && <p class="note">{c.note}</p>}
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="partners-title">
     <div class="wrap">
-      <h2 id="fund-title" class="label">{c.funders}</h2>
-      <ul class="funders" role="list">{funders.map((f) => <li>{f[lang]}</li>)}</ul>
+      <h2 id="partners-title" class="label">{c.partners}</h2>
+      <PartnerLogos lang={lang} />
     </div>
   </section>
-  <CtaBand lang={lang} />
 </BaseLayout>
 <style>
-  .impact-stats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0; }
+  .wins { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .win { background: var(--teal-100); border-radius: var(--radius-lg); padding: 1.5rem 1.6rem; }
+  .win h3 { font-size: var(--fs-1); color: var(--teal-700); margin-bottom: 0.35rem; }
+  .win p { margin: 0; }
+  .impact-stats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0; margin-top: 2rem; }
   .impact-stats .stat { border-inline-start: 0; border-top: 1px solid rgb(255 255 255 / 0.2); }
-  .transfer { background: var(--teal-100); border-radius: var(--radius-lg); padding: 2rem; }
-  .transfer h2 { font-size: var(--fs-2); color: var(--teal-700); }
-  .funders { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.7rem; }
-  .funders li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 1.1rem; font-weight: 700; }
+  .section--sand .impact-stats .stat { border-top-color: var(--line); }
+  .section--sand .stat__label { color: var(--ink); }
+  .note { margin-top: 2rem; max-width: 80ch; color: var(--ink-soft); font-size: 0.95rem; }
 </style>

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { press } from '../data/content';
 import { t, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
@@ -12,14 +11,14 @@ const s = t(lang);
 const c = he ? {
   title: 'כתבו עלינו',
   lead: 'רוח חדשה והמתחמים שלה בתקשורת הישראלית.',
-  desc: 'כתבות על עמותת רוח חדשה, בית אליאנס, פרויקט המתמחים וקהילות הצעירים – מהארץ, כלכליסט, TheMarker, ynet, מעריב ועוד.',
+  desc: 'כתבות על עמותת רוח חדשה, בית אליאנס, פרויקט המתמחים וקהילות הצעירים – כלכליסט, TheMarker, וואלה, ynet ועוד.',
   read: 'לכתבה',
   media: 'לפניות תקשורת:',
   note: '',
 } : {
   title: 'Press',
   lead: 'New Spirit and its hubs in the Israeli media.',
-  desc: 'Articles about New Spirit, Beit Alliance, the Interns Project and young communities – Haaretz, Calcalist, TheMarker, ynet, Maariv and more.',
+  desc: 'Articles about New Spirit, Beit Alliance, the Interns Project and young communities – Calcalist, TheMarker, Walla, ynet and more.',
   read: 'Read article',
   media: 'Media inquiries:',
   note: 'Articles are in Hebrew.',
@@ -41,7 +40,6 @@ const c = he ? {
       <p style="margin-top:3rem">{c.media} <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
   </section>
-  <CtaBand lang={lang} />
 </BaseLayout>
 <style>
   .press-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }

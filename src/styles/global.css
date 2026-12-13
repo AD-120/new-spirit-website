@@ -180,12 +180,14 @@ figcaption { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.6rem; }
 .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.2em 0.7em; border-radius: 999px; background: var(--teal-100); color: var(--teal-700); }
 
 /* ---------- stats ---------- */
-.stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0; }
+.stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0; }
 .stat { padding: 1.5rem 1.25rem; border-inline-start: 1px solid rgb(255 255 255 / 0.25); }
 .stat:first-child { border-inline-start: 0; }
 .stat__value { display: block; font-size: var(--fs-4); font-weight: 900; line-height: 1; color: var(--sun); margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 [dir='rtl'] .stat__value { text-align: right; }
-.stat__label { font-size: 0.95rem; line-height: 1.45; }
+.stat__label { display: block; font-size: 0.95rem; line-height: 1.45; }
+.stat__source { display: block; margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.85; }
+.section--sand .stat__value, .section--paper .stat__value { color: var(--ink); }
 @media (max-width: 700px) {
   .stat { border-inline-start: 0; border-top: 1px solid rgb(255 255 255 / 0.2); }
   .stat:first-child { border-top: 0; }

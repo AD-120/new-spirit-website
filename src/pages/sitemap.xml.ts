@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { projects } from '../data/projects';
 import { href } from '../i18n/ui';
 
-const paths = ['/', '/about/', '/model/', '/network/', '/projects/', '/impact/', '/press/', '/partner/', '/accessibility/', '/privacy/',
+const paths = ['/', '/about/', '/model/', '/projects/', '/impact/', '/press/', '/accessibility/', '/privacy/',
   ...projects.map((p) => `/projects/${p.slug}/`)];
 
 export const GET: APIRoute = ({ site }) => {

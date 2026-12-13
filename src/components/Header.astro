@@ -29,7 +29,6 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
       </ul>
       <div class="site-nav__actions">
         <a class="lang-switch" href={href(other, current)} lang={other} hreflang={other}>{s.switchLang}<span class="visually-hidden"> – {s.switchLangLabel}</span></a>
-        <a class="btn btn--primary site-nav__cta" href={href(lang, '/partner/')} aria-current={isCurrent('/partner/') ? 'page' : undefined}>{s.partnerCta}</a>
       </div>
     </nav>
   </div>
@@ -64,7 +63,6 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
     display: inline-flex; align-items: center; border: 2px solid var(--ink); border-radius: 999px;
   }
   .lang-switch:hover { background: var(--ink); color: var(--white); }
-  .site-nav__cta { min-height: 44px; padding-block: 0.5em; }
 
   .menu-toggle {
     display: none; margin-inline-start: auto; align-items: center; gap: 0.6rem; min-height: 48px; min-width: 48px;
@@ -91,7 +89,6 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
     .site-nav__list a { font-size: var(--fs-2); font-weight: 800; padding: 0.9rem 0.25rem; }
     .site-nav__list a[aria-current='page']::after { inset-inline: 0.25rem auto; width: 2.5rem; bottom: 0.4rem; }
     .site-nav__actions { flex-wrap: wrap; }
-    .site-nav__cta { flex: 1; }
   }
 </style>
 

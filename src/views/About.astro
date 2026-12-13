@@ -2,116 +2,118 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { timeline } from '../data/content';
-import type { Lang } from '../i18n/ui';
+import { timeline, stages, press } from '../data/content';
+import { management, board, type Person } from '../data/team';
+import { site } from '../data/site';
+import { href, t, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const he = lang === 'he';
+const s = t(lang);
+const featuredPress = press.filter((p) => p.featured);
+const initials = (p: Person) => p.name[lang].split(' ').map((w) => w[0]).slice(0, 2).join('');
+const tel = (n: string) => n.replace(/[^\d+]/g, '');
+const gov = [
+  site.registrationNumber && { k: he ? 'מספר עמותה (ע"ר)' : 'Registered non-profit No.', v: site.registrationNumber },
+  site.governance.properManagement[lang] && { k: he ? 'ניהול תקין' : 'Proper management', v: site.governance.properManagement[lang] },
+  site.governance.section46[lang] && { k: he ? 'סעיף 46' : 'Section 46', v: site.governance.section46[lang] },
+].filter(Boolean) as { k: string; v: string }[];
 
 const c = he ? {
-  title: 'הסיפור שלנו',
-  lead: 'מקבוצת סטודנטים שסירבה לוותר על ירושלים – לארגון שמכשיר ערים ברחבי הארץ לבנות תרבות מקומית.',
-  desc: 'הסיפור של עמותת רוח חדשה: מ-2003 ועד היום – קהילות צעירים, מתחמי עוגן תרבותיים, השפעה על מדיניות והיוזמה הלאומית.',
-  storyLabel: 'איך הכול התחיל',
-  story: [
-    'בשנת 2003 ירושלים הייתה עיר בהלם. שורת פיגועים בשלהי האינתיפאדה השנייה הפכה את מרכז העיר – בתי הקפה, הברים והרחובות ההומים – לשומם. סטודנטים וצעירים הסתגרו בדירות, ברחו מהעיר בכל סוף שבוע ועזבו אותה סופית בתום הלימודים. האווירה הייתה של "האחרון שעוזב יכבה את האור".',
-    'על הרקע הזה קבוצת סטודנטים אידיאליסטים, שהגיעו מכל רחבי הארץ ללמוד באוניברסיטה העברית, החליטה לפעול. הם גייסו לצידם אנשי עסקים ירושלמים שהסכימו לשמש "מבוגרים אחראים" – ובראשם ניר ברקת, שכיהן כיו"ר העמותה מיומה הראשון ועד בחירתו לראשות העיר ב-2008 – והקימו את רוח חדשה: נקודת אור לעתיד העיר.',
-    'בתוך שנה וחצי הצטרפו לעמותה כ-1,000 סטודנטים. מאז עברו דרכה עשרות אלפי צעירים וצעירות, ומאות פרויקטים ותוכניות שהיא יזמה אומצו בהדרגה על ידי המגזר הציבורי והפרטי.',
+  title: 'אודות, הנהלה וצור קשר',
+  label: 'רוח חדשה · מאז 2003',
+  lead: 'מעבדה לפעולה עירונית, כלכלה יצירתית וצמיחה דמוגרפית – ארגון א-פוליטי ללא מטרות רווח, שפועל בשותפות רשויות, ממשלה, יזמים ופילנתרופיה.',
+  desc: 'אודות רוח חדשה: ציר ההתפתחות 2003–2026, הנהלה וועד מנהל, ממשל תאגידי ופרטי קשר.',
+  originLabel: 'רקע',
+  originTitle: 'מגוף מתנדבים לגוף פיתוח וביצוע עירוני',
+  origin: [
+    'רוח חדשה הוקמה ב-2003 על רקע משבר מרכז ירושלים בשלהי האינתיפאדה השנייה, כשהעיר איבדה פעילות כלכלית וצעירים.',
+    'במשך יותר משני עשורים העמותה פיתחה יכולת מוכחת לבנות מנועי צמיחה עירוניים: לזהות כשל מרחבי או דמוגרפי, להרכיב קואליציה של עירייה, ממשלה, יזמי נדל"ן ופילנתרופיה, להקים ולהפעיל מודל חי בשטח – ולהעביר אותו להפעלת קבע או למדיניות.',
   ],
-  quote: 'שינוי אמיתי לא עושים לבד. לשם כך דרושה קהילה.',
-  quoteBy: 'מתוך תיאוריית השינוי של רוח חדשה',
-  wayLabel: 'דרך העבודה שלנו',
-  wayTitle: 'מזהים צורך, מוכיחים הצלחה – ומעבירים הלאה',
-  way: 'רוח חדשה היא ארגון א-פוליטי ללא מטרות רווח. אנחנו מפתחים מענים לצרכים שעולים מהשטח, מוכיחים שהם עובדים, ואז רותמים שותפים – עירייה, ממשלה, קרנות וארגונים – שימשיכו להפעיל אותם לאורך זמן. כך פרויקט המתמחים הפך לתוכנית ארצית, קהילות הצעירים הפכו למדיניות עירונית, ומתחמי העוגן שלנו ממשיכים לפעול בידי שותפים.',
-  timelineLabel: 'ציר הזמן',
-  timelineTitle: 'יותר משני עשורים של עשייה',
-  visionLabel: 'החזון',
-  vision: 'אנחנו מאמינים שתרבות היא כוח חיוני לבניית חוסן, חיבור ושינוי חברתי. החזון שלנו הוא רשת ארצית של מרכזי תרבות נגישים ותוססים – מקומות של יצירה, חיבור וקהילה לדורות הבאים – שבהם קהילות שונות חיות יחד על בסיס יצירה משותפת.',
-  leadLabel: 'הנהגה',
-  leaders: [
-    { role: 'יו"ר העמותה', name: 'עמיר בירם' },
-    { role: 'מנכ"ל', name: 'נטע מייזלס' },
-  ],
-  founders: 'בין מייסדי העמותה: יקיר שגב, רועי פולקמן וניר ברקת.',
-  histAlt1: 'צילום היסטורי בשחור-לבן: בניית בית החולים שערי צדק ברחוב יפו',
-  histAlt2: 'צילום היסטורי: מחלקה בבית החולים שערי צדק',
-  histCap: 'המבנה ההיסטורי של שערי צדק ברחוב יפו – שהפך ב-2021 לבית רוח חדשה.',
+  stagesLabel: 'ציר התפתחות ארגוני',
+  stagesTitle: '2003–2026: שלושה שלבים',
+  timelineTitle: 'אבני דרך',
+  teamLabel: 'הנהלה ומוסדות',
+  mgmt: 'הנהלה',
+  board: 'ועד מנהל',
+  founders: 'בין מייסדי העמותה: ניר ברקת (יו"ר ראשון, 2003–2008), יקיר שגב ורועי פולקמן.',
+  contactLabel: 'צור קשר',
+  contactTitle: 'פרטי קשר וממשל תאגידי',
+  address: 'כתובת', email: 'דוא"ל', phone: 'טלפון', direct: 'פנייה ישירה להנהלה',
+  govTitle: 'ממשל תאגידי',
+  pressLabel: 'בתקשורת',
+  pressTitle: 'כתבות נבחרות',
+  pressAll: 'לכל הכתבות',
+  histAlt: 'צילום היסטורי בשחור-לבן: בניית בית החולים שערי צדק ברחוב יפו',
+  histCap: 'המבנה ההיסטורי של שערי צדק ברחוב יפו – שהושמש ב-2021 כבית רוח חדשה.',
 } : {
-  title: 'Our Story',
-  lead: 'From a group of students who refused to give up on Jerusalem – to an organization that equips cities across Israel to build local culture.',
-  desc: 'The story of New Spirit: from 2003 to today – young communities, cultural anchor hubs, policy impact and the national initiative.',
-  storyLabel: 'How it all began',
-  story: [
-    'In 2003 Jerusalem was a city in shock. A wave of attacks at the end of the Second Intifada had emptied downtown – the cafés, bars and busy streets. Students and young people shut themselves in their apartments, fled the city every weekend and left for good after graduating. The mood was: “the last one to leave, turn off the lights.”',
-    'Against this backdrop, a group of idealistic students who had come from all over Israel to study at the Hebrew University decided to act. They recruited Jerusalem businesspeople willing to be the “responsible adults” – led by Nir Barkat, who chaired the organization from its first day until he was elected mayor in 2008 – and founded New Spirit: a point of light for the city’s future.',
-    'Within 18 months, about 1,000 students had joined. Since then tens of thousands of young people have taken part, and hundreds of projects and programs New Spirit initiated have gradually been adopted by the public and private sectors.',
+  title: 'About, Leadership & Contact',
+  label: 'New Spirit · since 2003',
+  lead: 'A lab for urban action, creative economy and demographic growth – a non-partisan, non-profit organization working with local authorities, government, developers and philanthropy.',
+  desc: 'About New Spirit: organizational development 2003–2026, management and board, corporate governance and contact details.',
+  originLabel: 'Background',
+  originTitle: 'From a volunteer body to an urban development and delivery organization',
+  origin: [
+    'New Spirit was founded in 2003 against the backdrop of the crisis in downtown Jerusalem at the end of the Second Intifada, when the city was losing economic activity and young people.',
+    'Over more than two decades it has built a proven ability to create urban growth engines: identifying a spatial or demographic failure, assembling a coalition of municipality, government, real-estate developers and philanthropy, building and operating a live model on the ground – and handing it over to permanent operation or policy.',
   ],
-  quote: 'Real change can’t be made alone. It takes a community.',
-  quoteBy: 'From New Spirit’s theory of change',
-  wayLabel: 'How we work',
-  wayTitle: 'Identify a need, prove success – then hand it on',
-  way: 'New Spirit is a non-partisan, non-profit organization. We develop responses to needs that arise on the ground, prove that they work, and then enlist partners – the municipality, government, foundations and organizations – to keep running them for the long term. That is how the Interns Project became a national program, young communities became municipal policy, and our anchor hubs continue to operate in partners’ hands.',
-  timelineLabel: 'Timeline',
-  timelineTitle: 'Over two decades of action',
-  visionLabel: 'Vision',
-  vision: 'We believe culture is a vital force for building resilience, fostering connection and driving social change. Our vision is a national network of accessible, vibrant cultural spaces – places of creativity, connection and community for generations to come – where diverse communities live together through shared creation.',
-  leadLabel: 'Leadership',
-  leaders: [
-    { role: 'Chair', name: 'Amir Biram' },
-    { role: 'CEO', name: 'Neta Meisels' },
-  ],
-  founders: 'Founders include Yakir Segev, Roy Folkman and Nir Barkat.',
-  histAlt1: 'Historic black-and-white photo: construction of the Shaarei Tzedek hospital on Jaffa Street',
-  histAlt2: 'Historic photo: a ward in the Shaarei Tzedek hospital',
-  histCap: 'The historic Shaarei Tzedek building on Jaffa Street – which became Beit Ruach Hadasha in 2021.',
+  stagesLabel: 'Organizational development',
+  stagesTitle: '2003–2026: three stages',
+  timelineTitle: 'Milestones',
+  teamLabel: 'Leadership & governance',
+  mgmt: 'Management',
+  board: 'Board of Directors',
+  founders: 'Founders include Nir Barkat (first chair, 2003–2008), Yakir Segev and Roy Folkman.',
+  contactLabel: 'Contact',
+  contactTitle: 'Contact details & corporate governance',
+  address: 'Address', email: 'Email', phone: 'Phone', direct: 'Direct contact with management',
+  govTitle: 'Corporate governance',
+  pressLabel: 'In the media',
+  pressTitle: 'Selected articles',
+  pressAll: 'All articles',
+  histAlt: 'Historic black-and-white photo: construction of the Shaarei Tzedek hospital on Jaffa Street',
+  histCap: 'The historic Shaarei Tzedek building on Jaffa Street – activated in 2021 as Beit Ruach Hadasha.',
 };
 ---
 <BaseLayout lang={lang} title={c.title} description={c.desc}>
-  <PageHero lang={lang} title={c.title} lead={c.lead} image="guided-tour" imageAlt="" />
+  <PageHero lang={lang} title={c.title} lead={c.lead} label={c.label} image="guided-tour" imageAlt="" />
 
-  <section class="section" aria-labelledby="story-title">
+  <section class="section" aria-labelledby="origin-title">
     <div class="wrap grid grid-2 story">
       <div class="prose">
-        <span class="label" id="story-title">{c.storyLabel}</span>
-        {c.story.map((p) => <p>{p}</p>)}
+        <span class="label">{c.originLabel}</span>
+        <h2 id="origin-title">{c.originTitle}</h2>
+        {c.origin.map((p) => <p>{p}</p>)}
       </div>
       <figure class="story__media reveal">
-        <div class="photo"><Photo name="history-construction" alt={c.histAlt1} sizes="(max-width: 860px) 100vw, 520px" /></div>
-        <div class="photo"><Photo name="history-ward" alt={c.histAlt2} sizes="(max-width: 860px) 100vw, 520px" /></div>
+        <div class="photo"><Photo name="history-construction" alt={c.histAlt} sizes="(max-width: 860px) 100vw, 520px" /></div>
         <figcaption>{c.histCap}</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section section--ink">
+  <section class="section section--sand" aria-labelledby="stages-title">
     <div class="wrap">
-      <figure>
-        <blockquote class="quote"><p>{c.quote}</p></blockquote>
-        <figcaption style="color:inherit;opacity:.85">— {c.quoteBy}</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="way-title">
-    <div class="wrap prose">
-      <span class="label">{c.wayLabel}</span>
-      <h2 id="way-title">{c.wayTitle}</h2>
-      <p>{c.way}</p>
-    </div>
-  </section>
-
-  <section class="section section--sand" aria-labelledby="tl-title">
-    <div class="wrap">
-      <span class="label">{c.timelineLabel}</span>
-      <h2 id="tl-title">{c.timelineTitle}</h2>
+      <span class="label">{c.stagesLabel}</span>
+      <h2 id="stages-title">{c.stagesTitle}</h2>
+      <ol class="stages" role="list">
+        {stages.map((st, i) => (
+          <li class="stage reveal">
+            <span class="stage__years">{st.years}</span>
+            <h3>{st.title[lang]}</h3>
+            <p>{st.text[lang]}</p>
+            {i < stages.length - 1 && <span class="stage__arrow" aria-hidden="true">←</span>}
+          </li>
+        ))}
+      </ol>
+      <h3 class="tl-title">{c.timelineTitle}</h3>
       <ol class="timeline" role="list">
         {timeline.map((item) => (
-          <li class="reveal">
+          <li>
             <span class="timeline__year">{item.years}</span>
             <div>
-              <h3>{item.title[lang]}</h3>
+              <h4>{item.title[lang]}</h4>
               <p>{item.text[lang]}</p>
             </div>
           </li>
@@ -120,37 +122,132 @@ const c = he ? {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="vision-title">
-    <div class="wrap grid grid-2">
-      <div>
-        <span class="label" id="vision-title">{c.visionLabel}</span>
-        <p class="lead" style="font-size:var(--fs-2);color:var(--ink)">{c.vision}</p>
-      </div>
-      <div>
-        <h2 class="label" style="font-size:.95rem">{c.leadLabel}</h2>
-        <dl class="leaders">
-          {c.leaders.map((l) => (<div><dt>{l.role}</dt><dd>{l.name}</dd></div>))}
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap">
+      <span class="label">{c.teamLabel}</span>
+      <h2 id="team-title" class="visually-hidden">{c.teamLabel}</h2>
+      {[{ t: c.mgmt, list: management }, { t: c.board, list: board }].map((g) => (
+        <div class="team-group">
+          <h3>{g.t}</h3>
+          <ul class="people" role="list">
+            {g.list.map((p) => (
+              <li class="person">
+                <div class="person__photo">
+                  {p.photo
+                    ? <Photo name={p.photo} alt="" sizes="96px" widths={[192]} />
+                    : <span aria-hidden="true">{initials(p)}</span>}
+                </div>
+                <div>
+                  <p class="person__name">{p.name[lang]}</p>
+                  <p class="person__role">{p.role[lang]}</p>
+                  {p.bio && <p class="person__bio">{p.bio[lang]}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="founders">{c.founders}</p>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="contact-title" id="contact">
+    <div class="wrap">
+      <span class="label">{c.contactLabel}</span>
+      <h2 id="contact-title">{c.contactTitle}</h2>
+      <div class="contact-grid">
+        <dl class="contact-list">
+          <div><dt>{c.address}</dt><dd>{site.address[lang]}</dd></div>
+          <div><dt>{c.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          {site.phone && <div><dt>{c.phone}</dt><dd><a href={`tel:${tel(site.phone)}`} dir="ltr">{site.phone}</a></dd></div>}
         </dl>
-        <p>{c.founders}</p>
+        {site.management.some((m) => m.email || m.phone) && (
+          <div>
+            <h3>{c.direct}</h3>
+            <dl class="contact-list">
+              {site.management.filter((m) => m.email || m.phone).map((m) => (
+                <div>
+                  <dt>{m.role[lang]} · {m.name[lang]}</dt>
+                  <dd>
+                    {m.email && <a href={`mailto:${m.email}`}>{m.email}</a>}
+                    {m.phone && <> <a href={`tel:${tel(m.phone)}`} dir="ltr">{m.phone}</a></>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {gov.length > 0 && (
+          <div>
+            <h3>{c.govTitle}</h3>
+            <dl class="contact-list">{gov.map((g) => <div><dt>{g.k}</dt><dd>{g.v}</dd></div>)}</dl>
+          </div>
+        )}
       </div>
     </div>
   </section>
 
-  <CtaBand lang={lang} />
+  <section class="section" aria-labelledby="press-title">
+    <div class="wrap">
+      <span class="label">{c.pressLabel}</span>
+      <h2 id="press-title">{c.pressTitle}</h2>
+      <ul class="press-mini" role="list">
+        {featuredPress.map((p) => (
+          <li>
+            <span class="press-mini__meta"><strong>{p.outlet[lang]}</strong> {p.date[lang]}</span>
+            <a href={p.url} target="_blank" rel="noopener" lang={p.lang}>{p.title}<span class="visually-hidden"> {s.opensNewTab}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p><a class="btn btn--ghost" href={href(lang, '/press/')}>{c.pressAll} <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .story { align-items: start; }
-  .story__media { display: grid; gap: 1rem; }
   .story__media .photo { aspect-ratio: 16 / 10; }
-  .timeline { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0; position: relative; }
-  .timeline li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; padding-block: 1.6rem; border-top: 1px solid var(--line); }
-  .timeline__year { font-weight: 900; font-size: var(--fs-2); color: var(--teal-700); direction: ltr; unicode-bidi: isolate; text-align: start; }
-  .timeline h3 { font-size: var(--fs-1); margin-bottom: 0.3rem; }
-  .timeline p { margin: 0; color: var(--ink-soft); max-width: 70ch; }
+
+  .stages { list-style: none; padding: 0; margin: 2rem 0 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .stages { grid-template-columns: 1fr; } }
+  .stage { position: relative; background: var(--white); border-radius: var(--radius-lg); padding: 1.6rem; border: 1px solid var(--line); }
+  .stage__years { display: block; font-weight: 900; font-size: var(--fs-2); color: var(--teal-700); direction: ltr; unicode-bidi: isolate; text-align: start; }
+  .stage h3 { font-size: var(--fs-1); margin: 0.4rem 0; }
+  .stage p { margin: 0; color: var(--ink-soft); }
+  .stage__arrow { position: absolute; inset-inline-end: -0.85rem; top: 50%; transform: translateY(-50%); background: var(--ink); color: var(--white); width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.85rem; z-index: 1; }
+  :global([dir='ltr']) .stage__arrow { transform: translateY(-50%) scaleX(-1); }
+  @media (max-width: 860px) { .stage__arrow { display: none !important; } }
+
+  .tl-title { font-size: var(--fs-1); margin-bottom: 0; }
+  .timeline { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; }
+  .timeline li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; padding-block: 1.3rem; border-top: 1px solid var(--line); }
+  .timeline__year { font-weight: 900; color: var(--teal-700); direction: ltr; unicode-bidi: isolate; text-align: start; }
+  .timeline h4 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+  .timeline p { margin: 0; color: var(--ink-soft); max-width: 75ch; }
   @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 0.3rem; } }
-  .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1rem; }
-  .leaders div { background: var(--sand); border-radius: var(--radius); padding: 1rem 1.2rem; }
-  .leaders dt { font-size: 0.9rem; color: var(--ink-soft); }
-  .leaders dd { margin: 0; font-weight: 800; font-size: var(--fs-1); }
+
+  .team-group { margin-top: 1.5rem; }
+  .team-group h3 { font-size: var(--fs-1); margin-bottom: 1rem; }
+  .people { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .person { display: flex; gap: 1rem; align-items: center; background: var(--sand); border-radius: var(--radius-lg); padding: 1rem 1.2rem; }
+  .person__photo { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: var(--ink); color: var(--white); display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; }
+  .person__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .person p { margin: 0; }
+  .person__name { font-weight: 800; font-size: var(--fs-1); }
+  .person__role { color: var(--ink-soft); }
+  .person__bio { margin-top: 0.4rem !important; font-size: 0.95rem; }
+  .founders { margin-top: 1.5rem; color: var(--ink-soft); }
+
+  .contact-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 1.5rem; }
+  .contact-grid h3 { font-size: 1rem; color: var(--sun); margin-bottom: 0.8rem; }
+  .contact-list { margin: 0; display: grid; gap: 1rem; }
+  .contact-list dt { font-size: 0.875rem; opacity: 0.85; }
+  .contact-list dd { margin: 0; font-weight: 700; font-size: var(--fs-1); }
+
+  .press-mini { list-style: none; padding: 0; margin: 1.5rem 0 2rem; border-top: 2px solid var(--ink); }
+  .press-mini li { display: grid; grid-template-columns: 14rem 1fr; gap: 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  @media (max-width: 700px) { .press-mini li { grid-template-columns: 1fr; gap: 0.2rem; } }
+  .press-mini__meta { color: var(--ink-soft); }
+  .press-mini__meta strong { color: var(--teal-700); }
+  .press-mini a { font-weight: 800; color: var(--ink); }
 </style>

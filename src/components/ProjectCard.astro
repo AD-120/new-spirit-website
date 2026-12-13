@@ -5,14 +5,22 @@ import type { Project } from '../data/projects';
 interface Props { lang: Lang; project: Project; headingLevel?: 'h2' | 'h3' }
 const { lang, project: p, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
+const he = lang === 'he';
 ---
 <article class="card reveal">
   <div class="card__media">
     <Photo name={p.image} alt="" sizes="(max-width: 700px) 100vw, 380px" widths={[480, 800]} />
   </div>
   <div class="card__body">
-    <span class="card__meta">{p.years[lang]} · {p.status[lang]}</span>
+    <span class="card__meta">{p.years[lang]}</span>
     <H><a href={href(lang, `/projects/${p.slug}/`)}>{p.name[lang]}</a></H>
     <p>{p.summary[lang]}</p>
+    {p.adoptedBy && (
+      <p class="card__adopted"><span>{he ? 'מנגנון הטמעה:' : 'Embedded as:'}</span> {p.adoptedBy[lang]}</p>
+    )}
   </div>
 </article>
+<style>
+  .card__adopted { margin-top: auto !important; padding-top: 0.9rem; border-top: 1px solid var(--line); font-weight: 700; color: var(--ink) !important; font-size: 0.95rem; }
+  .card__adopted span { color: var(--teal-700); }
+</style>

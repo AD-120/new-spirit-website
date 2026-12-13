@@ -10,6 +10,15 @@ export const site = {
   phone: '', // TODO: מספר טלפון, למשל '02-0000000'. ריק = לא מוצג
   address: { he: 'ירושלים', en: 'Jerusalem, Israel' }, // TODO: כתובת למשלוח דואר
   registrationNumber: '', // TODO: מספר עמותה (ע"ר). ריק = לא מוצג
+  /** ממשל תאגידי – TODO: למלא. כל שדה ריק לא מוצג */
+  governance: {
+    properManagement: { he: '', en: '' }, // אישור ניהול תקין, למשל 'אישור ניהול תקין לשנת 2026'
+    section46: { he: '', en: '' }, // אישור סעיף 46 לפקודת מס הכנסה, למשל 'תרומות מוכרות לפי סעיף 46'
+  },
+  /** פרטי קשר ישירים להנהלה – TODO: למלא */
+  management: [
+    { role: { he: 'מנכ"לית', en: 'CEO' }, name: { he: 'נטע מייזלס', en: 'Neta Meisels' }, email: '', phone: '' },
+  ],
   accessibilityCoordinator: {
     name: { he: '', en: '' }, // TODO: שם רכז/ת הנגישות (חובה לפי תקנות הנגישות)
     email: 'info@new-spirit.org.il',

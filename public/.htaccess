@@ -14,3 +14,9 @@ AddDefaultCharset utf-8
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/xml image/svg+xml
 </IfModule>
+
+# Removed pages (Dec 2026 restructure)
+Redirect 301 /network/ /model/
+Redirect 301 /en/network/ /en/model/
+Redirect 301 /partner/ /about/
+Redirect 301 /en/partner/ /en/about/

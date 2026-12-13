@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { projects, type Project } from '../data/projects';
 import { href, nav, t, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; project: Project }
@@ -11,7 +10,10 @@ const { lang, project: p } = Astro.props;
 const he = lang === 'he';
 const s = t(lang);
 const crumb = nav.find((n) => n.path === '/projects/')!;
-const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
+const others = projects.filter((x) => x.slug !== p.slug && x.kind === p.kind).concat(projects.filter((x) => x.slug !== p.slug && x.kind !== p.kind)).slice(0, 3);
+const csLabels = he
+  ? { failure: 'הכשל העירוני', partners: 'השותפים והיזמים', scale: 'היקף הפעילות', outcome: 'התוצאה ומנגנון ההטמעה' }
+  : { failure: 'The urban failure', partners: 'Partners & developers', scale: 'Scale of activity', outcome: 'Outcome & embedding mechanism' };
 ---
 <BaseLayout lang={lang} title={p.name[lang]} description={p.summary[lang]}>
   <PageHero lang={lang} title={p.name[lang]} lead={p.summary[lang]} label={p.years[lang]} crumbs={[{ label: crumb[lang], path: crumb.path }]} />
@@ -23,6 +25,16 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
           <div class="photo project__photo"><Photo name={p.image} alt={p.imageAlt[lang]} sizes="(max-width: 960px) 100vw, 760px" priority /></div>
           {p.credit && <figcaption>{p.credit[lang]}</figcaption>}
         </figure>
+        {p.caseStudy && (
+          <section class="case" aria-labelledby="case-title">
+            <h2 id="case-title" class="visually-hidden">{he ? 'מקרה בוחן' : 'Case study'}</h2>
+            <dl class="case__grid">
+              {(['failure', 'partners', 'scale', 'outcome'] as const).map((k) => (
+                <div class={`case__item case__item--${k}`}><dt>{csLabels[k]}</dt><dd>{p.caseStudy![k][lang]}</dd></div>
+              ))}
+            </dl>
+          </section>
+        )}
         <div class="prose">{p.body[lang].map((para) => <p>{para}</p>)}</div>
         {p.secondImage && (
           <figure class="project__figure">
@@ -42,7 +54,7 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
           <p class="project__site"><a class="btn btn--primary" href={p.website} target="_blank" rel="noopener">{he ? `לאתר ${p.name.he}` : `Visit ${p.name.en}`}<span class="visually-hidden"> {s.opensNewTab}</span> <span class="arrow" aria-hidden="true">→</span></a></p>
         )}
         <div class="lesson">
-          <h3>{he ? 'מה אפשר ללמוד מכאן' : 'The transferable lesson'}</h3>
+          <h3>{he ? 'עיקר המודל' : 'The model in brief'}</h3>
           <p>{p.lesson[lang]}</p>
         </div>
       </aside>
@@ -51,12 +63,11 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
 
   <section class="section section--sand" aria-labelledby="more-title">
     <div class="wrap">
-      <h2 id="more-title">{he ? 'עוד מתחמים ופרויקטים' : 'More hubs & projects'}</h2>
+      <h2 id="more-title">{he ? 'מקרי בוחן נוספים' : 'More case studies'}</h2>
       <div class="grid grid-3">{others.map((o) => <ProjectCard lang={lang} project={o} />)}</div>
       <p style="margin-top:2rem"><a class="btn btn--ghost" href={href(lang, '/projects/')}>{s.backToProjects}</a></p>
     </div>
   </section>
-  <CtaBand lang={lang} />
 </BaseLayout>
 <style>
   .project { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
@@ -71,4 +82,13 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
   .lesson { margin-top: 1.8rem; background: var(--teal-100); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
   .lesson h3 { font-size: 1rem; color: var(--teal-700); margin-bottom: 0.3rem; }
   .lesson p { margin: 0; font-weight: 700; }
+  .case { margin-bottom: 2.5rem; }
+  .case__grid { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) { .case__grid { grid-template-columns: 1fr; } }
+  .case__item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; border-top: 5px solid var(--teal); }
+  .case__item--partners { border-top-color: var(--sun); }
+  .case__item--scale { border-top-color: var(--blue); }
+  .case__item--outcome { border-top-color: var(--red); }
+  .case__item dt { font-size: 0.875rem; font-weight: 800; color: var(--teal-700); margin-bottom: 0.35rem; }
+  .case__item dd { margin: 0; }
 </style>
