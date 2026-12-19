@@ -10,16 +10,12 @@ const he = lang === 'he';
 
 const c = he ? {
   title: 'מודל רוח חדשה',
-  label: 'איך אנחנו עובדים',
-  lead: 'אנחנו עובדים עם רשויות מקומיות ושותפים על פיתוח מרכזי ערים, תעסוקה וקהילה. בעמוד הזה מפורטים ארבעת תחומי הפעילות שלנו ותהליך העבודה המשותף עם הרשות.',
+  lead: 'מפיתוח נכסים ועד פיתוח קהילתי – אלו תחומי הפעילות והאתגרים שאנחנו פותרים.',
   desc: 'ארבעת תחומי הפעילות של רוח חדשה ותהליך העבודה עם רשות מקומית ושותפים: אבחון ותכנון, חיבור שותפים ומשאבים, הקמה והפעלה, וביסוס והעברה להפעלה קבועה.',
-  axesLabel: 'ארבעה תחומי פעילות',
   axesTitle: 'תחומי הפעילות שלנו',
-  axesLead: 'כל תחום מבוסס על פרויקטים שהקמנו והפעלנו. אין פתרון אחד שמתאים לכל עיר: בכל מקום אנחנו בודקים יחד עם הרשות מה נדרש, ולעיתים משלבים כמה תחומים – למשל הפעלת מבנה ריק לצד פעילות ברחוב המסחרי שסביבו ותוכנית תעסוקה לצעירים.',
   challengeT: 'האתגר', workT: 'מה אנחנו עושים', partnersT: 'שותפים אפשריים',
   modelsTitle: 'דוגמאות מהפרויקטים שלנו',
   caseLink: 'לפרויקט',
-  flowLabel: 'תהליך העבודה',
   flowTitle: 'תהליך העבודה עם רשות מקומית ושותפים',
   flowLead: 'העבודה נעשית יחד עם הרשות, בארבעה שלבים. בשלב האחרון הפעילות עוברת לגוף שימשיך להפעיל אותה לאורך זמן – גישה המכונה BOT (הקמה, הפעלה והעברה).',
   coalitionTitle: 'השותפים בתהליך',
@@ -28,16 +24,12 @@ const c = he ? {
   arenasText: 'לצד פיתוח מיזמים בירושלים, רוח חדשה עובדת עם רשויות וגופים מקומיים בגליל העליון ובנגב המערבי על פיתוח מיזמים לחיזוק מרכזי ערים.',
 } : {
   title: 'The New Spirit Model',
-  label: 'How we work',
-  lead: 'We work with local authorities and partners on city center development, employment and community. This page sets out our four areas of work and the joint process with the authority.',
+  lead: 'From property development to community development – these are our areas of work and the challenges we solve.',
   desc: 'New Spirit’s four areas of work and its process with local authorities and partners: assessment and planning, bringing partners and resources together, setup and operation, and consolidation and handover to permanent operation.',
-  axesLabel: 'Four areas of work',
   axesTitle: 'Our areas of work',
-  axesLead: 'Each area is based on projects we set up and ran. No single solution fits every city: in each place we work out with the authority what is needed, and sometimes combine several areas – for example running an empty building alongside activity on the commercial street around it and an employment program for young people.',
   challengeT: 'The challenge', workT: 'What we do', partnersT: 'Possible partners',
   modelsTitle: 'Examples from our projects',
   caseLink: 'View project',
-  flowLabel: 'How we work',
   flowTitle: 'Working with a local authority and partners',
   flowLead: 'The work is done together with the authority, in four stages. In the last stage the activity passes to a body that will keep running it for the long term – an approach known as BOT (build, operate, transfer).',
   coalitionTitle: 'Partners in the process',
@@ -47,13 +39,11 @@ const c = he ? {
 };
 ---
 <BaseLayout lang={lang} title={c.title} description={c.desc}>
-  <PageHero lang={lang} title={c.title} lead={c.lead} label={c.label} image="opening-crowd" imageAlt="" />
+  <PageHero lang={lang} title={c.title} lead={c.lead} image="opening-crowd" imageAlt="" />
 
   <section class="section" aria-labelledby="axes-title">
     <div class="wrap">
-      <span class="label">{c.axesLabel}</span>
       <h2 id="axes-title">{c.axesTitle}</h2>
-      <p class="lead">{c.axesLead}</p>
       <div class="axes">
         {axes.map((a, i) => (
           <article class="axis reveal" id={a.id} aria-labelledby={`axis-${a.id}`}>
@@ -86,7 +76,6 @@ const c = he ? {
 
   <section class="section section--sand" aria-labelledby="flow-title">
     <div class="wrap">
-      <span class="label">{c.flowLabel}</span>
       <h2 id="flow-title">{c.flowTitle}</h2>
       <p class="lead">{c.flowLead}</p>
       <ol class="flow" role="list">
