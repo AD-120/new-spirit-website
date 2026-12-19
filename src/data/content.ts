@@ -184,7 +184,6 @@ export interface PartnerOrg { name: L; url?: string; logo?: string; logoEn?: str
 export const partners: PartnerOrg[] = [
   { name: { he: 'עיריית ירושלים', en: 'Jerusalem Municipality' }, logo: 'jerusalem-municipality.png', featured: true },
   { name: { he: 'הרשות לפיתוח ירושלים', en: 'Jerusalem Development Authority' }, logo: 'jda.png', featured: true },
-  { name: { he: 'משרדי ממשלה', en: 'Government Ministries' }, featured: true },
   { name: { he: 'מפעל הפיס', en: 'Mifal HaPais' }, logo: 'mifal-hapais.png', featured: true },
   { name: { he: 'JTLV', en: 'JTLV' }, logo: 'jtlv.png', featured: true },
   { name: { he: 'ישראל קנדה', en: 'Israel Canada' }, logo: 'israel-canada.png', featured: true },
