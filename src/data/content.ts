@@ -180,21 +180,21 @@ export const press: PressItem[] = [
  * featured: מוצג ברצועה שמתחת ל-Hero בדף הבית.
  * TODO: לקבל קובצי לוגו מהשותפים (SVG עדיף) ואישור להציגם.
  */
-export interface PartnerOrg { name: L; url?: string; logo?: string; featured?: boolean }
+export interface PartnerOrg { name: L; url?: string; logo?: string; logoEn?: string; featured?: boolean }
 export const partners: PartnerOrg[] = [
-  { name: { he: 'עיריית ירושלים', en: 'Jerusalem Municipality' }, featured: true },
-  { name: { he: 'הרשות לפיתוח ירושלים', en: 'Jerusalem Development Authority' }, featured: true },
+  { name: { he: 'עיריית ירושלים', en: 'Jerusalem Municipality' }, logo: 'jerusalem-municipality.png', featured: true },
+  { name: { he: 'הרשות לפיתוח ירושלים', en: 'Jerusalem Development Authority' }, logo: 'jda.png', featured: true },
   { name: { he: 'משרדי ממשלה', en: 'Government Ministries' }, featured: true },
-  { name: { he: 'מפעל הפיס', en: 'Mifal HaPais' }, featured: true },
-  { name: { he: 'JTLV', en: 'JTLV' }, featured: true },
-  { name: { he: 'ישראל קנדה', en: 'Israel Canada' }, featured: true },
-  { name: { he: 'קרן רוטשילד-קיסריה', en: 'Rothschild Caesarea Foundation' }, featured: true },
-  { name: { he: 'קרן שוסטרמן', en: 'Schusterman Foundation' }, featured: true },
-  { name: { he: 'קרן ליכטאג', en: 'Leichtag Foundation' }, featured: true },
-  { name: { he: 'הפדרציות היהודיות בצפון אמריקה', en: 'Jewish Federations of North America' }, featured: true },
+  { name: { he: 'מפעל הפיס', en: 'Mifal HaPais' }, logo: 'mifal-hapais.png', featured: true },
+  { name: { he: 'JTLV', en: 'JTLV' }, logo: 'jtlv.png', featured: true },
+  { name: { he: 'ישראל קנדה', en: 'Israel Canada' }, logo: 'israel-canada.png', featured: true },
+  { name: { he: 'קרן אדמונד דה רוטשילד (רוטשילד-קיסריה)', en: 'Edmond de Rothschild Foundation (Rothschild Caesarea)' }, logo: 'edrf-he.png', logoEn: 'edrf-en.png', featured: true },
+  { name: { he: 'קרן שוסטרמן', en: 'Schusterman Foundation' }, logo: 'schusterman.png', featured: true },
+  { name: { he: 'קרן ליכטאג', en: 'Leichtag Foundation' }, logo: 'leichtag.png', featured: true },
+  { name: { he: 'הפדרציות היהודיות בצפון אמריקה', en: 'Jewish Federations of North America' }, logo: 'jfna.png', featured: true },
   { name: { he: 'קרן משפחת ג׳ייקובסון', en: 'Jacobson Family Foundation' } },
-  { name: { he: 'קרן ראסל ברי', en: 'Russell Berrie Foundation' } },
-  { name: { he: 'המרחב החברתי', en: 'Social Space' } },
-  { name: { he: 'יוזמת סמדר', en: 'Yozmat Smadar' }, url: 'https://www.yozmatsmadar.com/' },
+  { name: { he: 'קרן ראסל ברי', en: 'Russell Berrie Foundation' }, logo: 'russell-berrie.png' },
+  { name: { he: 'המרחב החברתי', en: 'Social Space' }, logo: 'social-space.png' },
+  { name: { he: 'יוזמת סמדר', en: 'Yozmat Smadar' }, logo: 'yozmat-smadar.png', url: 'https://www.yozmatsmadar.com/' },
   { name: { he: 'קואליציית הארגונים הירושלמית', en: 'Jerusalem Organizations Coalition' } },
 ];

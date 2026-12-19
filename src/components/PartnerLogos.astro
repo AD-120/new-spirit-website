@@ -16,8 +16,9 @@ const s = t(lang);
   {title && <H class="logos__title">{title}</H>}
   <ul class="logos__list" role="list">
     {list.map((p) => {
-      const inner = p.logo
-        ? <img src={`${base}/partners/${p.logo}`} alt={p.name[lang]} loading="lazy" />
+      const file = (lang === 'en' && p.logoEn) || p.logo;
+      const inner = file
+        ? <img src={`${base}/partners/${file}`} alt={p.name[lang]} loading="lazy" decoding="async" />
         : <span>{p.name[lang]}</span>;
       return (
         <li class="logos__item">
@@ -29,10 +30,10 @@ const s = t(lang);
 </div>
 <style>
   .logos__title { font-size: 0.95rem; font-weight: 800; color: var(--ink-soft); margin: 0 0 1rem; letter-spacing: 0.02em; }
-  .logos__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 0.75rem; }
-  .logos__item { min-height: 84px; display: grid; place-items: center; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; }
+  .logos__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 0.75rem; }
+  .logos__item { min-height: 96px; display: grid; place-items: center; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; }
   .logos__item span { font-weight: 800; font-size: 0.95rem; line-height: 1.3; color: var(--ink); }
-  .logos__item img { max-height: 48px; width: auto; filter: grayscale(1); opacity: 0.85; }
+  .logos__item img { max-height: 56px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
   .logos__item a { color: inherit; text-decoration: none; display: grid; place-items: center; }
   .logos__item a:hover span { text-decoration: underline; }
 </style>
