@@ -17,7 +17,7 @@ export const site = {
   },
   /** פרטי קשר ישירים להנהלה – TODO: למלא */
   management: [
-    { role: { he: 'מנכ"לית', en: 'CEO' }, name: { he: 'נטע מייזלס', en: 'Neta Meisels' }, email: '', phone: '' },
+    { role: { he: 'מנכ"ל', en: 'CEO' }, name: { he: 'נטע מייזלס', en: 'Neta Meisels' }, email: '', phone: '' },
   ],
   accessibilityCoordinator: {
     name: { he: '', en: '' }, // TODO: שם רכז/ת הנגישות (חובה לפי תקנות הנגישות)

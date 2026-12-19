@@ -32,7 +32,7 @@ export const stats: Stat[] = [
     value: '×5',
     label: { he: 'גידול בתקציב הצעירים של עיריית ירושלים', en: 'growth in the Jerusalem Municipality’s budget for young adults' },
     period: { he: '2008–2014', en: '2008–2014' },
-    source: { he: 'מסמכי העמותה', en: 'New Spirit records' },
+    source: { he: 'נתוני העמותה', en: 'New Spirit data' },
   },
   {
     value: '~50',
@@ -146,7 +146,7 @@ export const policyWins: { title: L; period: L; change: L; role: L; todo?: strin
     title: { he: 'מרכז הצעירים העירוני למשפחות', en: 'The municipal Youth Center for young families' },
     period: { he: '2008–2014', en: '2008–2014' },
     change: { he: 'נפתח מרכז עירוני שמטפל בתחום המשפחות הצעירות.', en: 'A municipal center for young families was opened.' },
-    role: { he: 'לפי מסמכי העמותה, המרכז החל לפעול בשכונות בעקבות פעילות העמותה בהן. את המרכז ניהל מנכ"ל לשעבר של רוח חדשה.', en: 'According to New Spirit’s records, the center began operating in neighborhoods following New Spirit’s work there. It was run by a former New Spirit CEO.' },
+    role: { he: 'המרכז החל לפעול בשכונות בעקבות פעילות העמותה בהן. את המרכז ניהל מנכ"ל לשעבר של רוח חדשה.', en: 'The center began operating in neighborhoods following New Spirit’s work there. It was run by a former New Spirit CEO.' },
     todo: 'נדרש לאמת: שנת פתיחת מרכז הצעירים',
   },
   {
@@ -172,7 +172,7 @@ export const policyWins: { title: L; period: L; change: L; role: L; todo?: strin
     title: { he: 'סבסוד מנויי סטודנטים לתרבות', en: 'Subsidized student culture subscriptions' },
     period: { he: '', en: '' },
     change: { he: 'העירייה סבסדה מנויים לסטודנטים במוסדות התרבות בעיר.', en: 'The municipality subsidized student subscriptions at the city’s cultural institutions.' },
-    role: { he: 'לפי מסמכי העמותה, הסבסוד התבסס על מודל שרוח חדשה הקימה והפעילה במשך כמה שנים.', en: 'According to New Spirit’s records, the subsidy was based on a model New Spirit set up and ran for several years.' },
+    role: { he: 'הסבסוד התבסס על מודל שרוח חדשה הקימה והפעילה במשך כמה שנים.', en: 'The subsidy was based on a model New Spirit set up and ran for several years.' },
     todo: 'נדרש להשלים: שנים ומקור לסבסוד מנויי הסטודנטים',
   },
 ];

@@ -241,12 +241,12 @@ export const projects: Project[] = [
     summary: { he: 'שיבוץ סטודנטים בשנה האחרונה לתואר בהתמחויות אצל מעסיקים בירושלים. יותר מ-2,000 בוגרים; התוכנית הורחבה לתוכנית ארצית של קרן רוטשילד-קיסריה.', en: 'Placing final-year students in internships with Jerusalem employers. Over 2,000 graduates; the program was expanded into a national Rothschild Caesarea Foundation program.' },
     body: {
       he: [
-        'פרויקט המתמחים שיבץ סטודנטים בשנה האחרונה לתואר בהתמחויות אצל מעסיקים בירושלים, במגוון תחומים: ביו-מד, דיפלומטיה וממשל, כלכלה וניהול, הייטק, עיצוב, תקשורת ועוד. לפי מסמכי העמותה, זו הייתה התוכנית הראשונה מסוגה בישראל.',
+        'פרויקט המתמחים שיבץ סטודנטים בשנה האחרונה לתואר בהתמחויות אצל מעסיקים בירושלים, במגוון תחומים: ביו-מד, דיפלומטיה וממשל, כלכלה וניהול, הייטק, עיצוב, תקשורת ועוד.',
         'יותר מ-2,000 בוגרים השתבצו בהתמחויות. לפי נתוני העמותה, 65% מהם נשארו לגור בירושלים לפחות שנה אחרי סיום התואר, לעומת כ-38% מכלל הסטודנטים בעיר. כמה מהבוגרים הקימו עסקים בעיר.',
         'בעקבות התוצאות, ביוזמת קרן רוטשילד-קיסריה ושותפים נוספים, הורחב הפרויקט לתוכנית ארצית במספר מוקדים. ההפעלה הועברה בהדרגה לקרן, שמפעילה את התוכנית בשם "הדבר הבא".',
       ],
       en: [
-        'The Interns Project placed final-year students in internships with Jerusalem employers across fields: biomed, diplomacy and government, economics and management, high-tech, design, communications and more. According to New Spirit’s records, it was the first program of its kind in Israel.',
+        'The Interns Project placed final-year students in internships with Jerusalem employers across fields: biomed, diplomacy and government, economics and management, high-tech, design, communications and more.',
         'Over 2,000 graduates were placed. According to New Spirit data, 65% of them were still living in Jerusalem at least a year after graduating, compared with about 38% of all students in the city. Several graduates founded businesses in the city.',
         'Following these results, on the initiative of the Rothschild Caesarea Foundation and other partners, the project was expanded into a national program with several sites. Operation was gradually transferred to the foundation, which runs the program as “HaDavar HaBa”.',
       ],
