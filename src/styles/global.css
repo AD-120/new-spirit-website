@@ -267,8 +267,10 @@ figcaption { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.6rem; }
   --teal-700: #003f45; --teal-100: #fff; --blue: #002a5c; --red: #8a0000;
 }
 .a11y-contrast body { background: #fff; }
-.a11y-contrast .section--ink, .a11y-contrast .section--teal, .a11y-contrast .site-footer { background: #000 !important; color: #fff !important; }
-.a11y-contrast .section--ink *, .a11y-contrast .section--teal *, .a11y-contrast .site-footer * { color: #fff !important; }
+.a11y-contrast .section--ink, .a11y-contrast .section--teal { background: #000 !important; color: #fff !important; }
+.a11y-contrast .site-footer { background: #fff !important; color: #000 !important; border-top: 2px solid #000; }
+.a11y-contrast .site-footer * { color: #000 !important; }
+.a11y-contrast .section--ink *, .a11y-contrast .section--teal * { color: #fff !important; }
 .a11y-contrast .hero__overlay { background: rgb(0 0 0 / 0.82) !important; }
 .a11y-contrast .card, .a11y-contrast .steps li { border: 2px solid #000; }
 .a11y-contrast .btn--sun, .a11y-contrast .site-footer .btn--sun, .a11y-contrast .section--ink .btn--sun,
