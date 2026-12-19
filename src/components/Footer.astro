@@ -16,7 +16,7 @@ const gov = [
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
     <div class="site-footer__about">
-      <img src={`${base}/logo-dark.png`} alt={he ? 'רוח חדשה ירושלים' : 'New Spirit Jerusalem'} width="547" height="213" loading="lazy" />
+      <img src={`${base}/logo-white.png`} alt={he ? 'רוח חדשה ירושלים' : 'New Spirit Jerusalem'} width="547" height="213" loading="lazy" />
       <p>{s.footerAbout}</p>
     </div>
 
@@ -69,19 +69,18 @@ const gov = [
 </footer>
 
 <style>
-  /* פוטר בגווני אבן: רקע בטון בהיר, טקסט פחם, הדגשה אחת עמוקה */
-  .site-footer { --f-bg: #eae6df; --f-text: #1a1a1a; --f-accent: #a84a35; /* לבנה מעומעמת, 4.7:1 על הרקע. חלופה: ירוק מרווה #2d5a43 */ background: var(--f-bg); color: var(--f-text); padding-block: 4rem 1.5rem; border-top: 1px solid #d6d0c5; }
-  .site-footer a { color: var(--f-text); text-decoration: none; }
-  .site-footer a:hover { color: var(--f-accent); text-decoration: underline; text-decoration-color: var(--f-accent); }
+  .site-footer { background: var(--ink); color: #e9e6df; padding-block: 4rem 1.5rem; }
+  .site-footer a { color: #fff; text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
   .site-footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.6fr 1fr 1fr 1fr; }
   @media (max-width: 960px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } .site-footer__about { grid-column: 1 / -1; } }
   @media (max-width: 520px) { .site-footer__grid { grid-template-columns: 1fr; } }
   .site-footer__about img { height: 64px; width: auto; margin-bottom: 1.2rem; }
-  .site-footer__about p { max-width: 46ch; color: #3a3a3a; }
-  .site-footer__title { font-size: 1rem; font-weight: 800; color: var(--f-accent); margin: 0 0 0.8rem; letter-spacing: 0.02em; }
+  .site-footer__about p { max-width: 46ch; }
+  .site-footer__title { font-size: 1rem; font-weight: 800; color: var(--sun); margin: 0 0 0.8rem; letter-spacing: 0.02em; }
   .site-footer ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.45rem; }
   .site-footer address { font-style: normal; }
   .site-footer__social { display: flex !important; flex-wrap: wrap; gap: 0.5rem 1rem !important; }
-  .site-footer__bottom { border-top: 1px solid rgb(26 26 26 / 0.15); margin-top: 2rem; padding-top: 1.2rem; font-size: 0.875rem; color: #3a3a3a; }
+  .site-footer__bottom { border-top: 1px solid rgb(255 255 255 / 0.18); margin-top: 2rem; padding-top: 1.2rem; font-size: 0.875rem; }
   .site-footer__bottom p { margin: 0; }
 </style>
