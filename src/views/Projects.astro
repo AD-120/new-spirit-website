@@ -8,14 +8,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const he = lang === 'he';
 const c = he ? {
-  title: 'מקרי בוחן ופרויקטים',
-  lead: 'הפרויקטים שהקמנו והפעלנו. בכל פרויקט מפורטים הצורך, מה נעשה, השותפים ותפקידם, היקף הפעילות ומה קרה לפעילות בהמשך.',
-  desc: 'מקרי הבוחן של רוח חדשה: בית אליאנס, בית רוח חדשה (יפו 161), המפעל, ריסטריט, פרויקט המתמחים וקהילות צעירים / "שכונה צעירה".',
+  title: 'פרויקטים',
+  lead: 'מיזמים שהקמנו והפעלנו בשטח יחד עם עיריית ירושלים, יזמים וקרנות.',
+  desc: 'הפרויקטים של רוח חדשה: בית אליאנס, בית רוח חדשה (יפו 161), המפעל, ריסטריט, פרויקט המתמחים וקהילות צעירים / "שכונה צעירה".',
   anchor: 'מתחמי פעילות ונכסים', urban: 'כלכלה עירונית, תעסוקה וקהילה', program: 'תוכניות נוספות',
 } : {
-  title: 'Case Studies & Projects',
-  lead: 'The projects we set up and ran. Each one sets out the need, what was done, the partners and their roles, the scale of activity and what happened to it afterwards.',
-  desc: 'New Spirit case studies: Beit Alliance, Beit Ruach Hadasha (161 Jaffa), HaMiffal, RE:STREET, the Interns Project and young communities / “Young Neighborhood”.',
+  title: 'Projects',
+  lead: 'Projects we set up and ran on the ground together with the Jerusalem Municipality, developers and foundations.',
+  desc: 'New Spirit projects: Beit Alliance, Beit Ruach Hadasha (161 Jaffa), HaMiffal, RE:STREET, the Interns Project and young communities / “Young Neighborhood”.',
   anchor: 'Activity hubs & properties', urban: 'Urban economy, employment & community', program: 'Additional programs',
 };
 const order = ['beit-alliance', 'beit-ruach-hadasha', 'hamiffal', 'restreet', 'interns', 'young-communities'];

@@ -28,7 +28,7 @@ const csLabels = he
         </figure>
         {p.caseStudy && (
           <section class="case" aria-labelledby="case-title">
-            <h2 id="case-title" class="visually-hidden">{he ? 'מקרה בוחן' : 'Case study'}</h2>
+            <h2 id="case-title" class="visually-hidden">{he ? 'פרטי הפרויקט' : 'Project details'}</h2>
             <dl class="case__grid">
               {(['need', 'done', 'partners', 'scale', 'outcome'] as const).map((k) => (
                 <div class={`case__item case__item--${k}`}><dt>{csLabels[k]}</dt><dd>{p.caseStudy![k][lang]}</dd></div>
@@ -61,7 +61,7 @@ const csLabels = he
 
   <section class="section section--sand" aria-labelledby="more-title">
     <div class="wrap">
-      <h2 id="more-title">{he ? 'מקרי בוחן נוספים' : 'More case studies'}</h2>
+      <h2 id="more-title">{he ? 'פרויקטים נוספים' : 'More projects'}</h2>
       <div class="grid grid-3">{others.map((o) => <ProjectCard lang={lang} project={o} />)}</div>
       <p style="margin-top:2rem"><a class="btn btn--ghost" href={href(lang, '/projects/')}>{s.backToProjects}</a></p>
     </div>

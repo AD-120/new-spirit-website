@@ -28,7 +28,7 @@ export function neutralPath(pathname: string): string {
 
 export const nav = [
   { path: '/model/', he: 'מודל רוח חדשה', en: 'The New Spirit Model' },
-  { path: '/projects/', he: 'מקרי בוחן ופרויקטים', en: 'Case Studies' },
+  { path: '/projects/', he: 'פרויקטים', en: 'Projects' },
   { path: '/impact/', he: 'השפעה', en: 'Impact' },
   { path: '/about/', he: 'אודות', en: 'About' },
 ] as const;
@@ -45,7 +45,7 @@ export const ui = {
     switchLang: 'English',
     switchLangLabel: 'Switch to English',
     readMore: 'להמשך קריאה',
-    backToProjects: 'חזרה לכל מקרי הבוחן',
+    backToProjects: 'חזרה לכל הפרויקטים',
     footerAbout:
       'רוח חדשה – מעבדה לפיתוח עירוני. עמותה ירושלמית שמאז 2003 מפתחת ומפעילה מיזמים עירוניים עם רשויות, משרדי ממשלה, יזמים וקרנות, בתחומי הנכסים, המסחר, התעסוקה והקהילה.',
     footerNav: 'ניווט',
@@ -57,7 +57,7 @@ export const ui = {
     followUs: 'עקבו אחרינו',
     rights: 'כל הזכויות שמורות לעמותת רוח חדשה',
     opensNewTab: '(נפתח בלשונית חדשה)',
-    status: 'סטטוס',
+    status: 'המשך הפעילות',
     years: 'שנים',
     a11y: {
       open: 'תפריט נגישות',
@@ -84,7 +84,7 @@ export const ui = {
     switchLang: 'עברית',
     switchLangLabel: 'מעבר לעברית',
     readMore: 'Read more',
-    backToProjects: 'Back to all case studies',
+    backToProjects: 'Back to all projects',
     footerAbout:
       'New Spirit – an urban development lab. A Jerusalem non-profit that since 2003 has developed and run urban projects with local authorities, government ministries, developers and foundations, in properties, commerce, employment and community.',
     footerNav: 'Navigate',
@@ -96,7 +96,7 @@ export const ui = {
     followUs: 'Follow us',
     rights: 'All rights reserved to New Spirit',
     opensNewTab: '(opens in a new tab)',
-    status: 'Status',
+    status: 'What happened next',
     years: 'years',
     a11y: {
       open: 'Accessibility menu',
