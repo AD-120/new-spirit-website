@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
+import Todo from '../components/Todo.astro';
 import { policyWins } from '../data/content';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -9,58 +10,73 @@ const { lang } = Astro.props;
 const he = lang === 'he';
 
 /**
- * שכבת הדאטה 2015–2026. TODO (העמותה): להשלים סך מ"ר שהושמש בכלל המתחמים, מספר יוצרים ועסקים
- * פעילים במתחמים ובריסטריט, תנועת מבקרים שנתית ומינוף תקציבי – ולהוסיף כאן פריטים באותו מבנה.
+ * נתונים לפי תקופה. לכל נתון: ערך, הגדרה, תקופה, סוג (שנתי / מצטבר / לפרויקט) ומקור.
+ * נתונים שחסרים מופיעים ב-recentTodo ומוצגים רק בסביבת הפיתוח.
  */
-const recent = he ? [
-  { v: '3', l: 'נכסי עוגן היסטוריים שהושמשו: בית אליאנס, יפו 161 והמפעל', s: '2015–2026' },
-  { v: '2,500', l: 'מ"ר בבית אליאנס, עם 130 יוצרים ועסקים קבועים ו-7 סטודיואים', s: '2016–2023 · נתוני העמותה' },
-  { v: '~80', l: 'אירועי תרבות בשנה בבית אליאנס', s: '2016–2023 · נתוני העמותה' },
-  { v: '3', l: 'מודלים שהועברו להפעלת קבע: יפו 161 (המרחב החברתי), ריסטריט (קרן ליכטאג), המפעל (מוסד קבע)', s: '2023–2026' },
+type Item = { v: string; l: string; period: string; type: string; src: string };
+const recent: Item[] = he ? [
+  { v: '3', l: 'מבנים שהפעלנו בשימוש ביניים או כמרכז קבוע: בית אליאנס, יפו 161 והמפעל', period: '2015–2026', type: 'מצטבר', src: 'נתוני העמותה' },
+  { v: '2,500', l: 'מ"ר בבית אליאנס, עם 7 סטודיואים ו-130 יוצרים ועסקים קבועים', period: '2016–2023', type: 'לפרויקט', src: 'נתוני העמותה' },
+  { v: '~80', l: 'אירועי תרבות בשנה בבית אליאנס', period: '2016–2023', type: 'שנתי, לפרויקט', src: 'נתוני העמותה' },
+  { v: '3', l: 'פרויקטים שהפעלתם נמשכת בידי גוף אחר או כמוסד קבוע: יפו 161 (המרחב החברתי), ריסטריט (קרן ליכטאג), המפעל', period: '2023–2026', type: 'מצטבר', src: 'נתוני העמותה' },
 ] : [
-  { v: '3', l: 'historic anchor properties activated: Beit Alliance, 161 Jaffa and HaMiffal', s: '2015–2026' },
-  { v: '2,500', l: 'm² at Beit Alliance, with 130 resident creators and businesses and 7 studios', s: '2016–2023 · New Spirit data' },
-  { v: '~80', l: 'cultural events a year at Beit Alliance', s: '2016–2023 · New Spirit data' },
-  { v: '3', l: 'models handed over to permanent operation: 161 Jaffa (Social Space), RE:STREET (Leichtag Foundation), HaMiffal (permanent institution)', s: '2023–2026' },
+  { v: '3', l: 'buildings we ran in interim use or as a permanent center: Beit Alliance, 161 Jaffa and HaMiffal', period: '2015–2026', type: 'Cumulative', src: 'New Spirit data' },
+  { v: '2,500', l: 'm² at Beit Alliance, with 7 studios and 130 resident creators and businesses', period: '2016–2023', type: 'Single project', src: 'New Spirit data' },
+  { v: '~80', l: 'cultural events a year at Beit Alliance', period: '2016–2023', type: 'Annual, single project', src: 'New Spirit data' },
+  { v: '3', l: 'projects that continue under another body or as a permanent institution: 161 Jaffa (Social Space), RE:STREET (Leichtag Foundation), HaMiffal', period: '2023–2026', type: 'Cumulative', src: 'New Spirit data' },
 ];
-const early = he ? [
-  { v: '2,000+', l: 'בוגרי פרויקט המתמחים; 65% מהם נשארו בירושלים, לעומת כ-38% מכלל הסטודנטים', s: '2003–2014 · נתוני העמותה' },
-  { v: '~50', l: 'קהילות וקבוצות משימה שכונתיות, כ-700 משתתפים', s: '2007–2016 · נתוני העמותה' },
-  { v: '3.4', l: 'מיליון ש"ח – תקציב תוכנית "עושים שכונה" עם הרשות לפיתוח ירושלים', s: '2014–2015' },
-  { v: '×5', l: 'גידול בתקציב הצעירים של עיריית ירושלים', s: '2008–2014 · מסמכי העמותה' },
+const recentTodo = [
+  'נדרש להשלים: סך השטח במ"ר של כל הנכסים שהושמשו (מצטבר, 2015–2026)',
+  'נדרש להשלים: מספר היוצרים והעסקים הפעילים במתחמים ובריסטריט (לציין אם שנתי או מצטבר)',
+  'נדרש להשלים: מספר המבקרים השנתי (לפי מתחם ושנה)',
+  'נדרש להשלים: היקף התקציבים שהושקעו בפרויקטים (לפי פרויקט ותקופה)',
+  'נדרש להשלים: היקף המשאבים שגויסו מהמגזר הפרטי ומהפילנתרופיה (לפי תקופה)',
+];
+const early: Item[] = he ? [
+  { v: '2,000+', l: 'בוגרים שובצו בהתמחויות בפרויקט המתמחים. 65% מהם נשארו לגור בירושלים לפחות שנה אחרי התואר, לעומת כ-38% מכלל הסטודנטים בעיר', period: 'שנות הפעלת התוכנית בידי העמותה', type: 'מצטבר', src: 'נתוני העמותה (סיכום פעילות, 2015)' },
+  { v: '~50', l: 'קהילות וקבוצות של צעירים בשכונות, עם כ-700 משתתפים', period: '2007–2016', type: 'מצטבר', src: 'נתוני העמותה' },
+  { v: '3.4', l: 'מיליון ש"ח – תקציב מיזם "עושים שכונה", שהעמותה הפעילה במשותף עם הרשות לפיתוח ירושלים', period: 'לפי הסכם ההתקשרות', type: 'לפרויקט', src: 'הסכם הרל"י–רוח חדשה' },
+  { v: '×5', l: 'גידול בתקציב הצעירים של עיריית ירושלים', period: '2008–2014', type: 'שינוי לאורך התקופה', src: 'מסמכי העמותה' },
 ] : [
-  { v: '2,000+', l: 'Interns Project graduates; 65% stayed in Jerusalem, vs. about 38% of all students', s: '2003–2014 · New Spirit data' },
-  { v: '~50', l: 'neighborhood communities and task groups, about 700 participants', s: '2007–2016 · New Spirit data' },
-  { v: '3.4', l: 'million NIS – budget of the “Osim Shchuna” program with the Jerusalem Development Authority', s: '2014–2015' },
-  { v: '×5', l: 'growth in the Jerusalem Municipality’s youth budget', s: '2008–2014 · New Spirit records' },
+  { v: '2,000+', l: 'graduates placed through the Interns Project. 65% of them were still living in Jerusalem at least a year after graduating, vs. about 38% of all students in the city', period: 'Years New Spirit ran the program', type: 'Cumulative', src: 'New Spirit data (activity summary, 2015)' },
+  { v: '~50', l: 'young communities and groups in neighborhoods, with about 700 participants', period: '2007–2016', type: 'Cumulative', src: 'New Spirit data' },
+  { v: '3.4', l: 'million NIS – budget of the “Osim Shchuna” initiative, run jointly with the Jerusalem Development Authority', period: 'Per the partnership agreement', type: 'Single project', src: 'JDA–New Spirit agreement' },
+  { v: '×5', l: 'growth in the Jerusalem Municipality’s budget for young adults', period: '2008–2014', type: 'Change over the period', src: 'New Spirit records' },
+];
+const earlyTodo = [
+  'נדרש לאמת: שנת המדידה ושיטת המדידה של נתון ה-65% ונתון ההשוואה (38%)',
+  'נדרש לאמת: שנות התקציב של הסכם "עושים שכונה"',
+  'נדרש לאמת: נתון תקציב הצעירים פי 5 מול נתוני העירייה',
 ];
 
 const c = he ? {
   title: 'דאטה ושינוי מדיניות',
-  lead: 'האימפקט של רוח חדשה נמדד בנתונים מהשטח – ובשינויים שהוטמעו במערכת העירונית והלאומית והמשיכו לפעול גם אחרי שהעמותה העבירה את המקל.',
-  desc: 'דאטה ושינוי מדיניות: רשות הצעירים בירושלים, תקציב צעירים פי 5, "שכונה צעירה", תוכנית תעסוקה ארצית, ונתוני השמשת נכסים 2015–2026.',
+  lead: 'היקף הפעילות שלנו בנתונים, ושינויי המדיניות שעזרנו לקדם יחד עם עיריית ירושלים וגופים אחרים. לכל נתון מצוינים התקופה והמקור.',
+  desc: 'נתוני הפעילות של רוח חדשה ושינויי מדיניות שהעמותה סייעה לקדם: רשות הצעירים בירושלים, מרכז הצעירים, תקציב הצעירים, "שכונה צעירה" ותוכנית התעסוקה הארצית.',
   policyLabel: 'שינינו את סדר היום',
-  policyTitle: 'הישגי שינוי מדיניות מערכתיים',
-  policyLead: 'מודלים שהעמותה הקימה והפעילה בשטח הפכו למוסדות, לתקציבים ולתוכניות קבע:',
-  recentLabel: 'השמשת נכסים וכלכלה יצירתית',
+  policyTitle: 'שינויי מדיניות שעזרנו לקדם',
+  policyLead: 'השינויים האלה נעשו בידי העירייה וגופים אחרים. לצד כל אחד מפורט מה השתנה ומה היה חלקה של רוח חדשה.',
+  periodT: 'תקופה', changeT: 'מה השתנה', roleT: 'חלקה של רוח חדשה והשותפים',
+  recentLabel: 'מתחמים ונכסים',
   recentTitle: 'נתונים 2015–2026',
-  earlyLabel: 'תשתיות צעירים ודמוגרפיה',
+  earlyLabel: 'צעירים, תעסוקה וקהילה',
   earlyTitle: 'נתונים 2003–2016',
-  note: 'נתוני העמותה מבוססים על מעקב שיטתי אחר משתתפים ותוכניות. לפי נתוני העמותה, בשנת 2012 נבלמה לראשונה מגמת ההגירה השלילית של צעירים מירושלים – נתון שתואם את התקופה שבה הורחבו קהילות הצעירים ותוכניות התעסוקה.',
-  partners: 'שותפים אסטרטגיים',
+  typeT: 'סוג נתון', srcT: 'מקור',
+  partners: 'שותפים',
 } : {
   title: 'Data & Policy Change',
-  lead: 'New Spirit’s impact is measured in data from the field – and in changes embedded in the municipal and national system that kept operating after New Spirit handed over the baton.',
-  desc: 'Data and policy change: Jerusalem’s Youth Authority, a fivefold youth budget, “Young Neighborhood”, a national employment program, and property activation data 2015–2026.',
+  lead: 'The scale of our work in numbers, and the policy changes we helped advance together with the Jerusalem Municipality and other bodies. Each figure shows its period and source.',
+  desc: 'New Spirit’s activity data and the policy changes it helped advance: Jerusalem’s Youth Authority, the Youth Center, the youth budget, “Young Neighborhood” and the national employment program.',
   policyLabel: 'We changed the agenda',
-  policyTitle: 'Systemic policy achievements',
-  policyLead: 'Models New Spirit built and ran on the ground became institutions, budgets and permanent programs:',
-  recentLabel: 'Property activation & creative economy',
+  policyTitle: 'Policy changes we helped advance',
+  policyLead: 'These changes were made by the municipality and other bodies. Each one sets out what changed and what New Spirit’s part was.',
+  periodT: 'Period', changeT: 'What changed', roleT: 'New Spirit’s part and partners',
+  recentLabel: 'Hubs and properties',
   recentTitle: 'Data 2015–2026',
-  earlyLabel: 'Youth infrastructure & demography',
+  earlyLabel: 'Young adults, employment and community',
   earlyTitle: 'Data 2003–2016',
-  note: 'New Spirit data is based on systematic tracking of participants and programs. According to New Spirit data, in 2012 the negative migration of young people from Jerusalem slowed for the first time – coinciding with the period in which young communities and employment programs expanded.',
-  partners: 'Strategic partners',
+  typeT: 'Type', srcT: 'Source',
+  partners: 'Partners',
 };
 ---
 <BaseLayout lang={lang} title={c.title} description={c.desc}>
@@ -73,13 +89,21 @@ const c = he ? {
       <p class="lead">{c.policyLead}</p>
       <ul class="wins" role="list">
         {policyWins.map((p) => (
-          <li class="win reveal"><h3>{p.title[lang]}</h3><p>{p.text[lang]}</p></li>
+          <li class="win reveal">
+            <h3>{p.title[lang]}</h3>
+            <dl>
+              {p.period[lang] && <div><dt>{c.periodT}</dt><dd>{p.period[lang]}</dd></div>}
+              <div><dt>{c.changeT}</dt><dd>{p.change[lang]}</dd></div>
+              <div><dt>{c.roleT}</dt><dd>{p.role[lang]}</dd></div>
+            </dl>
+            <Todo text={p.todo} />
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
-  {[{ id: 'recent', label: c.recentLabel, title: c.recentTitle, items: recent }, { id: 'early', label: c.earlyLabel, title: c.earlyTitle, items: early }].map((g, i) => (
+  {[{ id: 'recent', label: c.recentLabel, title: c.recentTitle, items: recent, todo: recentTodo }, { id: 'early', label: c.earlyLabel, title: c.earlyTitle, items: early, todo: earlyTodo }].map((g, i) => (
     <section class:list={['section', i === 0 ? 'section--ink' : 'section--sand']} aria-labelledby={`${g.id}-title`}>
       <div class="wrap">
         <span class="label">{g.label}</span>
@@ -89,11 +113,11 @@ const c = he ? {
             <li class="stat reveal">
               <span class="stat__value">{s.v}</span>
               <span class="stat__label">{s.l}</span>
-              <span class="stat__source">{s.s}</span>
+              <span class="stat__source">{s.period} · {c.typeT}: {s.type} · {c.srcT}: {s.src}</span>
             </li>
           ))}
         </ul>
-        {i === 1 && <p class="note">{c.note}</p>}
+        <Todo items={g.todo} />
       </div>
     </section>
   ))}
@@ -101,18 +125,19 @@ const c = he ? {
   <section class="section" aria-labelledby="partners-title">
     <div class="wrap">
       <h2 id="partners-title" class="label">{c.partners}</h2>
-      <PartnerLogos lang={lang} />
+      <PartnerLogos lang={lang} grouped />
     </div>
   </section>
 </BaseLayout>
 <style>
-  .wins { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .wins { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   .win { background: var(--teal-100); border-radius: var(--radius-lg); padding: 1.5rem 1.6rem; }
-  .win h3 { font-size: var(--fs-1); color: var(--teal-700); margin-bottom: 0.35rem; }
-  .win p { margin: 0; }
+  .win h3 { font-size: var(--fs-1); color: var(--teal-700); margin-bottom: 0.7rem; }
+  .win dl { margin: 0; display: grid; gap: 0.6rem; }
+  .win dt { font-size: 0.8rem; font-weight: 800; color: var(--ink-soft); }
+  .win dd { margin: 0; }
   .impact-stats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0; margin-top: 2rem; }
   .impact-stats .stat { border-inline-start: 0; border-top: 1px solid rgb(255 255 255 / 0.2); }
   .section--sand .impact-stats .stat { border-top-color: var(--line); }
   .section--sand .stat__label { color: var(--ink); }
-  .note { margin-top: 2rem; max-width: 80ch; color: var(--ink-soft); font-size: 0.95rem; }
 </style>

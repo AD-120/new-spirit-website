@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Todo from '../components/Todo.astro';
 import { projects, type Project } from '../data/projects';
 import { href, nav, t, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; project: Project }
@@ -12,8 +13,8 @@ const s = t(lang);
 const crumb = nav.find((n) => n.path === '/projects/')!;
 const others = projects.filter((x) => x.slug !== p.slug && x.kind === p.kind).concat(projects.filter((x) => x.slug !== p.slug && x.kind !== p.kind)).slice(0, 3);
 const csLabels = he
-  ? { failure: 'הכשל העירוני', partners: 'השותפים והיזמים', scale: 'היקף הפעילות', outcome: 'התוצאה ומנגנון ההטמעה' }
-  : { failure: 'The urban failure', partners: 'Partners & developers', scale: 'Scale of activity', outcome: 'Outcome & embedding mechanism' };
+  ? { need: 'הצורך', done: 'מה נעשה בפועל', partners: 'השותפים ותפקידם', scale: 'היקף הפעילות', outcome: 'תוצאות והמשך' }
+  : { need: 'The need', done: 'What was done', partners: 'Partners and their roles', scale: 'Scale of activity', outcome: 'Results and what happened next' };
 ---
 <BaseLayout lang={lang} title={p.name[lang]} description={p.summary[lang]}>
   <PageHero lang={lang} title={p.name[lang]} lead={p.summary[lang]} label={p.years[lang]} crumbs={[{ label: crumb[lang], path: crumb.path }]} />
@@ -29,12 +30,13 @@ const csLabels = he
           <section class="case" aria-labelledby="case-title">
             <h2 id="case-title" class="visually-hidden">{he ? 'מקרה בוחן' : 'Case study'}</h2>
             <dl class="case__grid">
-              {(['failure', 'partners', 'scale', 'outcome'] as const).map((k) => (
+              {(['need', 'done', 'partners', 'scale', 'outcome'] as const).map((k) => (
                 <div class={`case__item case__item--${k}`}><dt>{csLabels[k]}</dt><dd>{p.caseStudy![k][lang]}</dd></div>
               ))}
             </dl>
           </section>
         )}
+        <Todo items={p.todo} />
         <div class="prose">{p.body[lang].map((para) => <p>{para}</p>)}</div>
         {p.secondImage && (
           <figure class="project__figure">
@@ -53,10 +55,6 @@ const csLabels = he
         {p.website && (
           <p class="project__site"><a class="btn btn--primary" href={p.website} target="_blank" rel="noopener">{he ? `לאתר ${p.name.he}` : `Visit ${p.name.en}`}<span class="visually-hidden"> {s.opensNewTab}</span> <span class="arrow" aria-hidden="true">→</span></a></p>
         )}
-        <div class="lesson">
-          <h3>{he ? 'עיקר המודל' : 'The model in brief'}</h3>
-          <p>{p.lesson[lang]}</p>
-        </div>
       </aside>
     </div>
   </section>
@@ -79,14 +77,12 @@ const csLabels = he
   .project__meta { margin: 0 0 1.5rem; display: grid; gap: 0.8rem; }
   .project__meta dt { font-size: 0.875rem; color: var(--ink-soft); }
   .project__meta dd { margin: 0; font-weight: 800; }
-  .lesson { margin-top: 1.8rem; background: var(--teal-100); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
-  .lesson h3 { font-size: 1rem; color: var(--teal-700); margin-bottom: 0.3rem; }
-  .lesson p { margin: 0; font-weight: 700; }
   .case { margin-bottom: 2.5rem; }
   .case__grid { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   @media (max-width: 640px) { .case__grid { grid-template-columns: 1fr; } }
   .case__item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; border-top: 5px solid var(--teal); }
-  .case__item--partners { border-top-color: var(--sun); }
+  .case__item--done { border-top-color: var(--ink); }
+  .case__item--partners { border-top-color: var(--sun); grid-column: 1 / -1; }
   .case__item--scale { border-top-color: var(--blue); }
   .case__item--outcome { border-top-color: var(--red); }
   .case__item dt { font-size: 0.875rem; font-weight: 800; color: var(--teal-700); margin-bottom: 0.35rem; }

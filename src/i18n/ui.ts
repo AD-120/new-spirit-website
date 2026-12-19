@@ -36,7 +36,7 @@ export const nav = [
 export const ui = {
   he: {
     siteName: 'רוח חדשה',
-    siteTagline: 'מעבדה לפעולה עירונית, כלכלה יצירתית וצמיחה דמוגרפית',
+    siteTagline: 'מעבדה לפיתוח עירוני',
     skip: 'דילוג לתוכן הראשי',
     menu: 'תפריט',
     closeMenu: 'סגירת תפריט',
@@ -47,7 +47,7 @@ export const ui = {
     readMore: 'להמשך קריאה',
     backToProjects: 'חזרה לכל מקרי הבוחן',
     footerAbout:
-      'רוח חדשה – מעבדה לפעולה עירונית, כלכלה יצירתית וצמיחה דמוגרפית. מאז 2003 העמותה מקימה ומפעילה מודלים עירוניים בשותפות רשויות, ממשלה, יזמים ופילנתרופיה, ומעבירה אותם להפעלת קבע ולמדיניות.',
+      'רוח חדשה – מעבדה לפיתוח עירוני. עמותה ירושלמית שמאז 2003 מפתחת ומפעילה מיזמים עירוניים עם רשויות, משרדי ממשלה, יזמים וקרנות, בתחומי הנכסים, המסחר, התעסוקה והקהילה.',
     footerNav: 'ניווט',
     footerLegal: 'מידע ונגישות',
     press: 'כתבו עלינו',
@@ -75,7 +75,7 @@ export const ui = {
   },
   en: {
     siteName: 'New Spirit',
-    siteTagline: 'A lab for urban action, creative economy and demographic growth',
+    siteTagline: 'An urban development lab',
     skip: 'Skip to main content',
     menu: 'Menu',
     closeMenu: 'Close menu',
@@ -86,7 +86,7 @@ export const ui = {
     readMore: 'Read more',
     backToProjects: 'Back to all case studies',
     footerAbout:
-      'New Spirit – a lab for urban action, creative economy and demographic growth. Since 2003 we have built and operated urban models in partnership with local authorities, government, developers and philanthropy, and handed them over to permanent operation and policy.',
+      'New Spirit – an urban development lab. A Jerusalem non-profit that since 2003 has developed and run urban projects with local authorities, government ministries, developers and foundations, in properties, commerce, employment and community.',
     footerNav: 'Navigate',
     footerLegal: 'Information & Accessibility',
     press: 'Press',

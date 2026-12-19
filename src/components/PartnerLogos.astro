@@ -1,34 +1,48 @@
 ---
 /**
- * רצועת / קיר לוגואים של שותפים אסטרטגיים – תצוגה אחידה.
+ * רצועת / קיר לוגואים של שותפים.
+ * featuredOnly – רק השותפים שמסומנים featured (רצועת דף הבית).
+ * grouped – חלוקה לפי תפקיד (גופים ציבוריים, יזמים ובעלי נכסים, קרנות, ארגונים).
  * לוגו מוצג אם הוגדר `logo` (קובץ ב-public/partners/), אחרת מוצג שם השותף.
  */
-import { partners } from '../data/content';
+import { partners, partnerGroups, type PartnerOrg } from '../data/content';
 import { t, type Lang } from '../i18n/ui';
-interface Props { lang: Lang; featuredOnly?: boolean; title?: string; headingLevel?: 'h2' | 'h3' }
-const { lang, featuredOnly = false, title, headingLevel = 'h2' } = Astro.props;
+import Todo from './Todo.astro';
+interface Props { lang: Lang; featuredOnly?: boolean; grouped?: boolean; title?: string; headingLevel?: 'h2' | 'h3' }
+const { lang, featuredOnly = false, grouped = false, title, headingLevel = 'h2' } = Astro.props;
 const H = headingLevel;
 const list = featuredOnly ? partners.filter((p) => p.featured) : partners;
+const groups = grouped
+  ? partnerGroups.map((g) => ({ title: g.title[lang], items: list.filter((p) => p.group === g.id) })).filter((g) => g.items.length)
+  : [{ title: '', items: list }];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const s = t(lang);
+const file = (p: PartnerOrg) => (lang === 'en' && p.logoEn) || p.logo;
 ---
 <div class="logos">
   {title && <H class="logos__title">{title}</H>}
-  <ul class="logos__list" role="list">
-    {list.map((p) => {
-      const file = (lang === 'en' && p.logoEn) || p.logo;
-      const inner = file
-        ? <img src={`${base}/partners/${file}`} alt={p.name[lang]} loading="lazy" decoding="async" />
-        : <span>{p.name[lang]}</span>;
-      return (
-        <li class="logos__item">
-          {p.url ? <a href={p.url} target="_blank" rel="noopener">{inner}<span class="visually-hidden"> {s.opensNewTab}</span></a> : inner}
-        </li>
-      );
-    })}
-  </ul>
+  {groups.map((g) => (
+    <div class="logos__group">
+      {g.title && <h3 class="logos__title">{g.title}</h3>}
+      <ul class="logos__list" role="list">
+        {g.items.map((p) => {
+          const f = file(p);
+          const inner = f
+            ? <img src={`${base}/partners/${f}`} alt={p.name[lang]} loading="lazy" decoding="async" />
+            : <span>{p.name[lang]}</span>;
+          return (
+            <li class="logos__item">
+              {p.url ? <a href={p.url} target="_blank" rel="noopener">{inner}<span class="visually-hidden"> {s.opensNewTab}</span></a> : inner}
+            </li>
+          );
+        })}
+      </ul>
+      <Todo items={g.items.map((p) => p.todo)} />
+    </div>
+  ))}
 </div>
 <style>
+  .logos__group + .logos__group { margin-top: 2rem; }
   .logos__title { font-size: 0.95rem; font-weight: 800; color: var(--ink-soft); margin: 0 0 1rem; letter-spacing: 0.02em; }
   .logos__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 0.75rem; }
   .logos__item { min-height: 96px; display: grid; place-items: center; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; }

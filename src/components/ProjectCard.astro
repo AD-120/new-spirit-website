@@ -16,7 +16,7 @@ const he = lang === 'he';
     <H><a href={href(lang, `/projects/${p.slug}/`)}>{p.name[lang]}</a></H>
     <p>{p.summary[lang]}</p>
     {p.adoptedBy && (
-      <p class="card__adopted"><span>{he ? 'מנגנון הטמעה:' : 'Embedded as:'}</span> {p.adoptedBy[lang]}</p>
+      <p class="card__adopted"><span>{he ? 'המשך הפעילות:' : 'Status:'}</span> {p.adoptedBy[lang]}</p>
     )}
   </div>
 </article>

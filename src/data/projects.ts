@@ -1,5 +1,5 @@
 /**
- * מתחמים ופרויקטים – Hubs & projects.
+ * מקרי בוחן ופרויקטים.
  * כל פרויקט מקבל עמוד משלו בשתי השפות: /projects/<slug>/ ו-/en/projects/<slug>/
  * image = שם קובץ מתוך src/assets/photos (ללא סיומת)
  */
@@ -7,7 +7,7 @@ export type L = { he: string; en: string };
 
 export interface Project {
   slug: string;
-  /** anchor = מתחמי עוגן ונדל"ן · urban = כלכלה עירונית, דמוגרפיה וקהילה · program = תוכניות נוספות */
+  /** anchor = מתחמי פעילות ונכסים · urban = כלכלה עירונית, תעסוקה וקהילה · program = תוכניות נוספות */
   kind: 'anchor' | 'urban' | 'program';
   name: L;
   years: L;
@@ -17,8 +17,6 @@ export interface Project {
   summary: L;
   body: { he: string[]; en: string[] };
   facts: { he: string[]; en: string[] };
-  /** What this project proves – the transferable lesson for partners */
-  lesson: L;
   /** Photo credit (required for Creative Commons photos) */
   credit?: L;
   secondImage?: string;
@@ -26,10 +24,14 @@ export interface Project {
   secondCredit?: L;
   /** Official website of the hub / project */
   website?: string;
-  /** Case study – 4 fixed fields: urban failure | partners | scale | outcome & embedding mechanism */
-  caseStudy?: { failure: L; partners: L; scale: L; outcome: L };
-  /** The institution that adopted / operates the model today (shown on cards) */
+  /**
+   * מקרה בוחן – 5 שדות קבועים: הצורך | מה נעשה | השותפים (ותפקידם) | היקף הפעילות | תוצאות והמשך.
+   */
+  caseStudy?: { need: L; done: L; partners: L; scale: L; outcome: L };
+  /** מי ממשיך את הפעילות היום / מה קרה לה (מוצג בכרטיס) */
   adoptedBy?: L;
+  /** מידע חסר להשלמה ע"י העמותה – מוצג רק בסביבת הפיתוח (npm run dev), לא באתר המפורסם */
+  todo?: string[];
 }
 
 export const projects: Project[] = [
@@ -52,39 +54,34 @@ export const projects: Project[] = [
     },
     secondCredit: { he: 'צילום: אושרה דיין, פיקיויקי (CC BY 2.5)', en: 'Photo: Oshra Dayan, PikiWiki (CC BY 2.5)' },
     website: 'https://hamiffal.com/',
-    summary: {
-      he: 'השמשת בית אבן היסטורי בבעלות עירונית בלב ירושלים למוסד תרבות ואמנות השתתפותי – מודל של שותפות עם העירייה והרל"י.',
-      en: 'Activating a municipally owned historic stone house in the heart of Jerusalem as a participatory arts and culture institution – a model of partnership with the municipality and the Jerusalem Development Authority.',
-    },
+    summary: { he: 'בית אבן מסוף המאה ה-19 בבעלות עיריית ירושלים, שמשמש מאז 2015 מרכז לאמנות ולתרבות: גלריה, בית קפה, סטודיו ומרחבי עבודה.', en: 'A late-19th-century stone house owned by the Jerusalem Municipality, used since 2015 as an arts and culture center: gallery, café, studio and workspaces.' },
     body: {
       he: [
-        'המפעל שוכן בבית סרפין-לורנצו ברחוב המערביים 3, בשכונת מחנה ישראל – מאחורי מלון פאלאס ההיסטורי (כיום וולדורף אסטוריה). את הבית הקימו בשלהי המאה ה-19 האחים אנטון ופסקל סרפין, בני אחת המשפחות הערביות-נוצריות הבולטות בירושלים, ולאורך השנים גרו ופעלו בו אוכלוסיות שונות – מדיירים ערבים ועד מוסדות חינוך יהודיים. הבית ננטש ונשכח.',
-        'ב-2015 נכנסה למבנה קבוצת אמנים ירושלמים בשם "בית ריק", שיפצה אותו והפכה אותו לגלריה, לבר-קפה, לסדנה פעילה, לחללי עבודה משותפים לבוגרי בתי הספר לאמנות בעיר ולרזידנסי לאמנים מחו"ל. מאז, המקום עצמו הוא יצירת אמנות חיה ומתמשכת: קבוצת המייסדים ומאות יוצרים נוספים ממשיכים להוסיף לו שכבות, והציבור מוזמן לקחת חלק בתהליך – למשל במפגשים הקבועים בימי שלישי.',
-        'היום המפעל כולל גלריה עם תערוכות מתחלפות ותערוכת קבע, בר-קפה Room הפתוח לכולם, חנות עיצוב ואמנות, סטודיו שיתופי וקורסים, מרחבי עבודה ציבוריים, מרכז מבקרים ואירוח קבוצות – לצד הפקות תיאטרון, פרפורמנס, מחול ומוזיקה. המקום פועל בעברית, בערבית ובאנגלית ומחבר בין קהילות מגוונות בעיר.',
-        'המבנה בבעלות עיריית ירושלים. המפעל הוקם בעמותת בר-קיימא לתרבות, אמנות, מוסיקה ושלום, ופועל כיום כחלק מעמותת רוח חדשה, בתמיכת עיריית ירושלים ומשרד התרבות והספורט. המפעל מדגים את אחד משלושת המודלים הנדל"ניים של רוח חדשה: השמשת מבנה היסטורי בבעלות ציבורית כמוסד קבע, בשותפות העירייה.',
+        'המפעל שוכן בבית סרפין-לורנצו ברחוב המערביים 3, בשכונת מחנה ישראל, מאחורי מלון פאלאס ההיסטורי (כיום וולדורף אסטוריה). את הבית בנו בסוף המאה ה-19 האחים אנטון ופסקל סרפין, בני משפחה ערבית-נוצרית ירושלמית. לאורך השנים גרו ופעלו בו דיירים ומוסדות שונים, ובסופו של דבר הוא ננטש.',
+        'ב-2015 נכנסה לבית קבוצת אמנים ירושלמים בשם "בית ריק". הקבוצה שיפצה אותו והקימה בו גלריה, בר-קפה, סדנה, חללי עבודה משותפים לבוגרי בתי הספר לאמנות בעיר ותוכנית שהות לאמנים מחו"ל. מאות יוצרים השתתפו מאז בעבודה על המבנה, והציבור מוזמן להצטרף, למשל במפגשים הקבועים בימי שלישי.',
+        'כיום פועלים במקום גלריה עם תערוכות מתחלפות ותערוכת קבע, בר-קפה Room, חנות עיצוב ואמנות, סטודיו שיתופי וקורסים, מרחבי עבודה פתוחים, מרכז מבקרים ואירוח קבוצות, לצד הופעות תיאטרון, מחול ומוזיקה. הפעילות מתקיימת בעברית, בערבית ובאנגלית.',
+        'המבנה בבעלות עיריית ירושלים. המפעל הוקם במסגרת עמותת בר-קיימא לתרבות, אמנות, מוסיקה ושלום, ופועל כיום כחלק מרוח חדשה, בתמיכת עיריית ירושלים ומשרד התרבות והספורט.',
       ],
       en: [
-        'HaMiffal is housed in the Serafin-Lorenzo House at 3 HaMa’aravim Street in the Mahane Israel neighborhood – behind the historic Palace Hotel (today the Waldorf Astoria). The house was built in the late 19th century by brothers Anton and Pascal Serafin, of one of Jerusalem’s prominent Christian-Arab families, and over the years it housed many communities – from Arab residents to Jewish educational institutions. Eventually it was abandoned and forgotten.',
-        'In 2015 a group of Jerusalem artists called “Empty House” (Bayit Reik) entered the building, renovated it and turned it into a gallery, a bar-café, an active workshop, shared workspaces for graduates of the city’s art schools and a residency for artists from abroad. Ever since, the place itself has been a living, evolving artwork: the founding group and hundreds of other creators keep adding layers, and the public is invited to take part – for example at the regular Tuesday sessions.',
-        'Today HaMiffal includes a gallery with changing and permanent exhibitions, the Room bar-café open to all, a design and art shop, a shared studio and courses, public workspaces, a visitor center and group hosting – alongside theater, performance, dance and music. It operates in Hebrew, Arabic and English and connects diverse communities in the city.',
-        'The building is owned by the Jerusalem Municipality. HaMiffal was founded within the Bar-Kayama Association for Culture, Art, Music and Peace, and today operates as part of New Spirit, with the support of the Jerusalem Municipality and the Ministry of Culture and Sport. HaMiffal demonstrates one of New Spirit’s three real-estate models: activating a publicly owned historic building as a permanent institution, in partnership with the municipality.',
+        'HaMiffal is housed in the Serafin-Lorenzo House at 3 HaMa’aravim Street in the Mahane Israel neighborhood, behind the historic Palace Hotel (today the Waldorf Astoria). The house was built in the late 19th century by brothers Anton and Pascal Serafin, of a Jerusalem Christian-Arab family. Over the years it housed various residents and institutions, and eventually it was abandoned.',
+        'In 2015 a group of Jerusalem artists called “Empty House” (Bayit Reik) moved in. The group renovated the house and set up a gallery, a bar-café, a workshop, shared workspaces for graduates of the city’s art schools and a residency for artists from abroad. Hundreds of creators have since worked on the building, and the public can take part, for example at the regular Tuesday sessions.',
+        'Today the house includes a gallery with changing and permanent exhibitions, the Room bar-café, a design and art shop, a shared studio and courses, open workspaces, a visitor center and group hosting, as well as theater, dance and music. Activities take place in Hebrew, Arabic and English.',
+        'The building is owned by the Jerusalem Municipality. HaMiffal was founded within the Bar-Kayama Association for Culture, Art, Music and Peace, and today operates as part of New Spirit, with support from the Jerusalem Municipality and the Ministry of Culture and Sport.',
       ],
     },
     facts: {
-      he: ['רחוב המערביים 3, ירושלים', 'בית היסטורי מהמאה ה-19 בבעלות העירייה', 'גלריה, בר-קפה, חנות, סטודיו ומרחבי עבודה', 'מאות יוצרים שותפים ביצירת המקום', 'פועל בעברית, בערבית ובאנגלית'],
-      en: ['3 HaMa’aravim St., Jerusalem', 'A 19th-century historic house owned by the municipality', 'Gallery, bar-café, shop, studio and workspaces', 'Hundreds of creators share in shaping the place', 'Operates in Hebrew, Arabic and English'],
-    },
-    lesson: {
-      he: 'בית נטוש בבעלות ציבורית יכול להפוך, בידי קהילת יוצרים ובליווי מקצועי, למרכז תרבות חי שכל העיר שותפה בו.',
-      en: 'An abandoned public building can become – in the hands of a creative community, with professional support – a living cultural center the whole city shares in.',
+      he: ['רחוב המערביים 3, ירושלים', 'בית מסוף המאה ה-19 בבעלות העירייה', 'גלריה, בר-קפה, חנות, סטודיו ומרחבי עבודה', 'פעילות בעברית, בערבית ובאנגלית'],
+      en: ['3 HaMa’aravim St., Jerusalem', 'A late-19th-century house owned by the municipality', 'Gallery, bar-café, shop, studio and workspaces', 'Activities in Hebrew, Arabic and English'],
     },
     caseStudy: {
-      failure: { he: 'בית היסטורי מהמאה ה-19 בבעלות העירייה, בלב העיר, שעמד נטוש ומוזנח.', en: 'A municipally owned 19th-century historic house in the city center, abandoned and neglected.' },
-      partners: { he: 'עיריית ירושלים (בעלת הנכס), הרשות לפיתוח ירושלים, משרד התרבות והספורט, עמותת בר-קיימא וקבוצת האמנים "בית ריק".', en: 'The Jerusalem Municipality (owner), the Jerusalem Development Authority, the Ministry of Culture and Sport, the Bar-Kayama Association and the “Empty House” artists’ group.' },
-      scale: { he: 'בית בן שתי קומות: גלריה, בר-קפה, חנות, סטודיו שיתופי, מרחבי עבודה ומרכז מבקרים; מאות יוצרים שותפים בעיצוב המקום.', en: 'A two-story house: gallery, bar-café, shop, shared studio, workspaces and a visitor center; hundreds of creators have shaped the place.' },
-      outcome: { he: 'מוסד תרבות ואמנות קבוע שפועל מאז 2015, כחלק מרוח חדשה ובתמיכה עירונית וממשלתית.', en: 'A permanent arts and culture institution operating since 2015, as part of New Spirit with municipal and government support.' },
+      need: { he: 'בית היסטורי בבעלות העירייה, במרכז העיר, שעמד נטוש.', en: 'A municipally owned historic house in the city center that stood abandoned.' },
+      done: { he: 'שיפוץ הבית בידי קבוצת אמנים והפעלתו כמרכז לאמנות ולתרבות הפתוח לציבור.', en: 'The house was renovated by an artists’ group and is run as an arts and culture center open to the public.' },
+      partners: { he: 'עיריית ירושלים – בעלת הנכס ותומכת בפעילות; משרד התרבות והספורט – תומך; עמותת בר-קיימא – הגוף שבמסגרתו הוקם המקום; קבוצת "בית ריק" – היוזמים והמפעילים בשטח.', en: 'Jerusalem Municipality – property owner and supporter; Ministry of Culture and Sport – supporter; Bar-Kayama Association – the body within which the place was founded; the “Empty House” group – initiators and on-site operators.' },
+      scale: { he: 'בית בן שתי קומות עם גלריה, בר-קפה, חנות, סטודיו שיתופי, מרחבי עבודה ומרכז מבקרים.', en: 'A two-story house with a gallery, bar-café, shop, shared studio, workspaces and a visitor center.' },
+      outcome: { he: 'פועל ברציפות מאז 2015, כיום כחלק מרוח חדשה.', en: 'Operating continuously since 2015, today as part of New Spirit.' },
     },
-    adoptedBy: { he: 'מוסד קבע בתמיכת העירייה ומשרד התרבות', en: 'Permanent institution, backed by the municipality & Ministry of Culture' },
+    adoptedBy: { he: 'פעיל, כחלק מרוח חדשה', en: 'Active, as part of New Spirit' },
+    todo: ['נדרש להשלים: מספר מבקרים בשנה ומספר יוצרים פעילים במפעל', 'נדרש לאמת: שנת הפתיחה – ויקיפדיה מציינת 2016, אתר המפעל 2015'],
   },
   {
     slug: 'beit-ruach-hadasha',
@@ -97,80 +94,70 @@ export const projects: Project[] = [
       he: 'חזית המבנה ההיסטורי של בית החולים שערי צדק ברחוב יפו, מוארת בלילה',
       en: 'The façade of the historic Shaarei Tzedek hospital building on Jaffa Street, lit at night',
     },
-    summary: {
-      he: 'שימוש ביניים ברחוב יפו 161 – בניין בית החולים שערי צדק ההיסטורי ורשות השידור, שהפך לבית של עשרות קולקטיבים, יוצרים וארגונים.',
-      en: 'Interim use at 161 Jaffa Street – the historic Shaarei Tzedek hospital and Broadcasting Authority building, home to dozens of collectives, creators and organizations.',
-    },
+    summary: { he: 'שימוש ביניים במתחם שערי צדק ורשות השידור ברחוב יפו 161, עד לתחילת הפיתוח: מקום עבודה לעשרות קולקטיבים, ארגונים ועסקים.', en: 'Interim use of the Shaarei Tzedek and Broadcasting Authority complex at 161 Jaffa Street until development begins: a workplace for dozens of collectives, organizations and businesses.' },
     body: {
       he: [
-        'בינואר 2021 נפתח בית רוח חדשה במתחם שערי צדק הישן ורשות השידור ברחוב יפו 161 בירושלים. המבנה, שנרכש על ידי חברת ישראל קנדה, נתרם לשימוש העמותה עד לתחילת הפיתוח במתחם.',
-        'בבית פעלו זה לצד זה עשרות קולקטיבים אמנותיים, יוצרים עצמאיים, ארגונים חברתיים וקהילתיים, מאיצי יזמות, סטארטאפים ועסקים יצירתיים – בהם יוצרי קולנוע ואנימציה, גלריה מבית הביאנלה של ירושלים, תזמורת הבארוק ירושלים, סטודיו יוגה, סדנת אופניים שיתופית ואולפני וידאו ופודקאסטים שעשו שימוש בתשתיות רשות השידור.',
-        'צורת הניהול אפשרה לדיירים להיות יצרני התוכן, ברוח ערכי הבית לאורך 120 שנותיו: קהילתיות, קיימות ופעילות משותפת החוצה ארגונים ותחומים. ב-2023 עברה ההפעלה לארגון המרחב החברתי, שממשיך בה עד היום – דוגמה למודל של "הוכחת הצלחה והעברה".',
+        'בינואר 2021 נפתח בית רוח חדשה במתחם שערי צדק הישן ורשות השידור ברחוב יפו 161 בירושלים. חברת ישראל קנדה, שרכשה את המבנה, העמידה אותו לשימוש העמותה עד לתחילת הפיתוח במתחם.',
+        'במבנה פעלו עשרות קולקטיבים של אמנים, יוצרים עצמאיים, ארגונים חברתיים וקהילתיים, מאיצי יזמות, סטארט-אפים ועסקים יצירתיים. בין היתר פעלו בו יוצרי קולנוע ואנימציה, גלריה של הביאנלה של ירושלים, תזמורת הבארוק ירושלים, סטודיו ליוגה, סדנת אופניים שיתופית ואולפני וידאו ופודקאסטים שהשתמשו בתשתיות רשות השידור.',
+        'הדיירים היו שותפים בהפעלת המקום ובתוכנית הציבורית שלו. ב-2023 עברה ההפעלה לארגון המרחב החברתי, שממשיך בה.',
       ],
       en: [
-        'In January 2021 Beit Ruach Hadasha opened in the former Shaarei Tzedek hospital and Broadcasting Authority complex at 161 Jaffa Street, Jerusalem. The building, purchased by Israel Canada, was donated for the organization’s use until development of the site begins.',
-        'Dozens of art collectives, independent creators, social and community organizations, accelerators, start-ups and creative businesses worked side by side – among them film and animation makers, a gallery of the Jerusalem Biennale, the Jerusalem Baroque Orchestra, a yoga studio, a cooperative bike workshop, and video and podcast studios using the Broadcasting Authority’s infrastructure.',
-        'The management model enabled residents to be the producers of content, in the spirit of the house’s 120-year values: community, sustainability and collaboration across organizations and disciplines. In 2023 operation was handed over to Social Space, which continues it to this day – an example of our “prove and hand over” model.',
+        'In January 2021 Beit Ruach Hadasha opened in the former Shaarei Tzedek hospital and Broadcasting Authority complex at 161 Jaffa Street, Jerusalem. Israel Canada, which bought the building, made it available to New Spirit until development of the site begins.',
+        'Dozens of artists’ collectives, independent creators, social and community organizations, accelerators, start-ups and creative businesses worked in the building. Among them were film and animation makers, a Jerusalem Biennale gallery, the Jerusalem Baroque Orchestra, a yoga studio, a cooperative bike workshop, and video and podcast studios using the Broadcasting Authority’s facilities.',
+        'Tenants took part in running the place and its public program. In 2023 operation passed to Social Space, which continues it.',
       ],
     },
     facts: {
-      he: ['מבנה היסטורי בן 120 שנה', 'עשרות קולקטיבים, ארגונים ועסקים יצירתיים', 'שימוש זמני בנכס עד לפיתוחו', 'הועבר בהצלחה להפעלת ארגון שותף'],
-      en: ['A 120-year-old historic building', 'Dozens of collectives, organizations and creative businesses', 'Temporary use of a property pending development', 'Successfully handed over to a partner organization'],
-    },
-    lesson: {
-      he: 'נכס שממתין לפיתוח יכול להפוך, בתוך חודשים, לעוגן תרבותי חי – לטובת העיר, התושבים וגם היזם.',
-      en: 'A property awaiting development can become, within months, a living cultural anchor – benefiting the city, residents and the developer alike.',
+      he: ['מבנה היסטורי ברחוב יפו 161', 'עשרות קולקטיבים, ארגונים ועסקים', 'שימוש זמני עד לתחילת הפיתוח', 'ההפעלה הועברה למרחב החברתי ב-2023'],
+      en: ['A historic building at 161 Jaffa St.', 'Dozens of collectives, organizations and businesses', 'Temporary use until development begins', 'Operation passed to Social Space in 2023'],
     },
     caseStudy: {
-      failure: { he: 'מתחם היסטורי רחב היקף ברחוב יפו (שערי צדק ורשות השידור) שעמד ריק עד לתחילת פיתוח נדל"ני.', en: 'A large historic complex on Jaffa Street (Shaarei Tzedek and the Broadcasting Authority) standing empty until real-estate development begins.' },
-      partners: { he: 'ישראל קנדה (בעלת הנכס), המרחב החברתי, הביאנלה של ירושלים, תזמורת הבארוק ירושלים ועשרות ארגונים וקולקטיבים.', en: 'Israel Canada (owner), Social Space, the Jerusalem Biennale, the Jerusalem Baroque Orchestra and dozens of organizations and collectives.' },
-      scale: { he: 'האב אזרחי לעשרות קולקטיבים, יוצרים, ארגונים חברתיים, מאיצים ועסקים יצירתיים, כולל אולפנים בתשתיות רשות השידור.', en: 'A civic hub for dozens of collectives, creators, social organizations, accelerators and creative businesses, including studios using Broadcasting Authority infrastructure.' },
-      outcome: { he: 'שימוש ביניים 2021–2023, ולאחריו העברה מסודרת להפעלת המרחב החברתי, שממשיך את הפעילות.', en: 'Interim use 2021–2023, followed by an orderly handover to Social Space, which continues the activity.' },
+      need: { he: 'מתחם היסטורי גדול ברחוב יפו שעמד ריק עד לתחילת פיתוח נדל"ני.', en: 'A large historic complex on Jaffa Street standing empty until real-estate development begins.' },
+      done: { he: 'הפעלת המבנה כמקום עבודה ופעילות לארגונים, ליוצרים ולעסקים, וניהול התוכנית הציבורית בו.', en: 'Running the building as a workplace and activity space for organizations, creators and businesses, and managing its public program.' },
+      partners: { he: 'ישראל קנדה – בעלת הנכס, העמידה אותו לשימוש; המרחב החברתי – הגוף שקיבל את ההפעלה ב-2023; הביאנלה של ירושלים, תזמורת הבארוק ירושלים ועשרות ארגונים נוספים – דיירים.', en: 'Israel Canada – property owner, provided the building; Social Space – took over operation in 2023; the Jerusalem Biennale, the Jerusalem Baroque Orchestra and dozens of other organizations – tenants.' },
+      scale: { he: 'עשרות קולקטיבים, ארגונים, מאיצים ועסקים יצירתיים, כולל אולפנים בתשתיות רשות השידור.', en: 'Dozens of collectives, organizations, accelerators and creative businesses, including studios in the Broadcasting Authority facilities.' },
+      outcome: { he: 'פעל בניהול העמותה בשנים 2021–2023; מאז 2023 ההפעלה בידי המרחב החברתי.', en: 'Run by New Spirit in 2021–2023; operated by Social Space since 2023.' },
     },
-    adoptedBy: { he: 'הועבר להפעלת המרחב החברתי', en: 'Handed over to Social Space' },
+    adoptedBy: { he: 'מאז 2023 בהפעלת המרחב החברתי', en: 'Operated by Social Space since 2023' },
+    todo: ['נדרש להשלים: מספר הארגונים והעסקים שפעלו במבנה, שטח במ"ר ומספר אירועים או מבקרים'],
   },
   {
     slug: 'beit-alliance',
     kind: 'anchor',
     name: { he: 'בית אליאנס', en: 'Beit Alliance' },
     years: { he: '2016–2023', en: '2016–2023' },
-    status: { he: 'הושלם', en: 'Completed' },
+    status: { he: 'הסתיים (2023), לקראת שיפוץ המבנה', en: 'Ended (2023) ahead of renovation' },
     image: 'tv-wall',
     imageAlt: {
       he: 'מבקרים בתערוכה מול קיר של מסכי טלוויזיה ישנים',
       en: 'Visitors at an exhibition facing a wall of old television screens',
     },
-    summary: {
-      he: 'מתחם עוגן יוצר של 2,500 מ"ר בלב שוק מחנה יהודה – 130 יוצרים, אקסלרטור וכ-80 אירועי תרבות בשנה.',
-      en: 'A 2,500 m² creative anchor in the heart of Mahane Yehuda market – 130 creators, an accelerator and some 80 cultural events a year.',
-    },
+    summary: { he: '2,500 מ"ר בשלוש קומות בשוק מחנה יהודה, בשימוש ביניים: 130 יוצרים ועסקים, 7 סטודיואים ואקסלרטור, וכ-80 אירועי תרבות בשנה.', en: '2,500 m² over three floors in Mahane Yehuda market, in interim use: 130 creators and businesses, 7 studios, an accelerator and about 80 cultural events a year.' },
     body: {
       he: [
-        'בית אליאנס ההיסטורי עמד נטוש במשך 15 שנה בלב שוק מחנה יהודה. ב-2016 הוא נמסר לרוח חדשה לשימוש זמני על ידי אנשי העסקים עמיר בירם, נחום רוזנברגר וליאו נואי (חברת JTLV, המקימה את מתחם כי"ח).',
-        'העמותה הפכה את שלוש הקומות של המבנה למרכז לאמנות ויצירה וחממה לקהילה יוזמת ומקצועית: 7 סטודיואים לקבוצות יוצרים, חללי עבודה למעצבים, חוקרים ואמנים, גלריות, הופעות, מסיבות ושוק אמנים שבועי – וכן אירוח של אקסלרטור MassChallenge.',
-        'ב-2021 הוסבה קומת הכניסה, במיזם משותף עם המרחב החברתי, לקניון פופ-אפ של יוצרים ירושלמים שעסקיהם נפגעו בקורונה. ב-2023 הסתיימה הפעילות והחל שיפוץ המבנה. בית אליאנס נבחר על ידי Xnet לאחד "הבניינים הטובים של 2016 בישראל".',
+        'בית אליאנס ההיסטורי, בלב שוק מחנה יהודה, עמד ריק במשך 15 שנה. ב-2016 העמידו אותו אנשי העסקים עמיר בירם, נחום רוזנברגר וליאו נואי (JTLV, יזמי מתחם כי"ח) לשימוש זמני של רוח חדשה.',
+        'העמותה הפעילה את שלוש קומות המבנה: 7 סטודיואים לקבוצות יוצרים, חללי עבודה למעצבים, לחוקרים ולאמנים, גלריות, הופעות ושוק אמנים שבועי. במבנה פעל גם אקסלרטור MassChallenge.',
+        'ב-2021, במיזם משותף עם המרחב החברתי, הוסבה קומת הכניסה לחנות זמנית של יוצרים ירושלמים שעסקיהם נפגעו בתקופת הקורונה. ב-2023 הסתיימה הפעילות והחל שיפוץ המבנה. Xnet בחר בבית אליאנס כאחד "הבניינים הטובים של 2016 בישראל".',
       ],
       en: [
-        'The historic Alliance building stood abandoned for 15 years in the heart of the Mahane Yehuda market. In 2016 it was given to New Spirit for temporary use by businessmen Amir Biram, Nahum Rosenberger and Leo Noé (JTLV, developers of the Kiach complex).',
-        'New Spirit turned its three floors into an arts and creation center and an incubator for an entrepreneurial, professional community: 7 studios for artist groups, workspaces for designers, researchers and artists, galleries, performances, parties and a weekly artists’ market – and it hosted the MassChallenge accelerator.',
-        'In 2021, in a joint venture with Social Space, the ground floor became a pop-up mall for Jerusalem makers whose businesses were hit by COVID-19. Activity ended in 2023 when renovation began. Xnet named Beit Alliance one of “the best buildings of 2016 in Israel”.',
+        'The historic Alliance building, in the heart of the Mahane Yehuda market, stood empty for 15 years. In 2016 businessmen Amir Biram, Nahum Rosenberger and Leo Noé (JTLV, developers of the Kiach complex) made it available to New Spirit for temporary use.',
+        'New Spirit ran all three floors: 7 studios for artists’ groups, workspaces for designers, researchers and artists, galleries, performances and a weekly artists’ market. The MassChallenge accelerator also operated in the building.',
+        'In 2021, in a joint venture with Social Space, the ground floor became a temporary store for Jerusalem makers whose businesses were hit during COVID-19. Activity ended in 2023 when renovation began. Xnet named Beit Alliance one of “the best buildings of 2016 in Israel”.',
       ],
     },
     facts: {
-      he: ['2,500 מ"ר בשלוש קומות', '130 יוצרים וסטארטאפיסטים קבועים', 'כ-80 אירועי אמנות ותרבות בשנה', 'אירוח אקסלרטור MassChallenge'],
-      en: ['2,500 m² over three floors', '130 resident creators and start-up founders', 'About 80 arts and culture events a year', 'Home to the MassChallenge accelerator'],
-    },
-    lesson: {
-      he: 'שימוש ביניים בנכס נטוש מחייה שכונה שלמה – ומייצר ערך מוכח עוד לפני שהבנייה מתחילה.',
-      en: 'Interim use of an abandoned property revives a whole neighborhood – creating proven value before construction even begins.',
+      he: ['2,500 מ"ר בשלוש קומות', '130 יוצרים ויזמים קבועים', 'כ-80 אירועי אמנות ותרבות בשנה', 'אקסלרטור MassChallenge'],
+      en: ['2,500 m² over three floors', '130 resident creators and entrepreneurs', 'About 80 arts and culture events a year', 'MassChallenge accelerator'],
     },
     caseStudy: {
-      failure: { he: 'מבנה היסטורי בן שלוש קומות בלב שוק מחנה יהודה שעמד נטוש 15 שנה לפני פיתוחו.', en: 'A three-story historic building in the heart of Mahane Yehuda market, abandoned for 15 years before its development.' },
-      partners: { he: 'קרן הנדל"ן JTLV (עמיר בירם, נחום רוזנברגר, ליאו נואי), אקסלרטור MassChallenge, המרחב החברתי (2021).', en: 'The JTLV real-estate fund (Amir Biram, Nahum Rosenberger, Leo Noé), the MassChallenge accelerator, Social Space (2021).' },
-      scale: { he: '2,500 מ"ר, 7 סטודיואים, 130 יוצרים ועסקים קבועים, כ-80 אירועי תרבות בשנה וקניון פופ-אפ ליוצרים.', en: '2,500 m², 7 studios, 130 resident creators and businesses, about 80 cultural events a year and a makers’ pop-up mall.' },
-      outcome: { he: 'אשכול כלכלה יצירתית פעיל 2016–2023 שהחזיר פעילות לנכס עד תחילת השיפוץ; נבחר לאחד הבניינים הטובים של 2016 (Xnet).', en: 'An active creative-economy cluster 2016–2023 that brought the property back to life until renovation began; named one of the best buildings of 2016 (Xnet).' },
+      need: { he: 'מבנה היסטורי בן שלוש קומות בשוק מחנה יהודה שעמד ריק 15 שנה, עד לפיתוחו.', en: 'A three-story historic building in Mahane Yehuda market that stood empty for 15 years, pending development.' },
+      done: { he: 'הפעלת המבנה כמתחם עבודה ותרבות ליוצרים, לעסקים ולסטארט-אפים, עם תוכנית אירועים פתוחה לציבור.', en: 'Running the building as a work and culture hub for creators, businesses and start-ups, with a public events program.' },
+      partners: { he: 'JTLV (עמיר בירם, נחום רוזנברגר, ליאו נואי) – בעלי הנכס, העמידו אותו לשימוש; MassChallenge – אקסלרטור שפעל במבנה; המרחב החברתי – שותף בחנות היוצרים הזמנית (2021).', en: 'JTLV (Amir Biram, Nahum Rosenberger, Leo Noé) – property owners, provided the building; MassChallenge – accelerator based in the building; Social Space – partner in the temporary makers’ store (2021).' },
+      scale: { he: '2,500 מ"ר, 7 סטודיואים, 130 יוצרים ועסקים קבועים וכ-80 אירועי תרבות בשנה.', en: '2,500 m², 7 studios, 130 resident creators and businesses and about 80 cultural events a year.' },
+      outcome: { he: 'המבנה פעל בשנים 2016–2023, עד לתחילת השיפוץ. נבחר לאחד הבניינים הטובים של 2016 (Xnet).', en: 'The building was active from 2016 to 2023, until renovation began. Named one of the best buildings of 2016 (Xnet).' },
     },
-    adoptedBy: { he: 'שימוש ביניים עד לפיתוח הנכס', en: 'Interim use until development' },
+    adoptedBy: { he: 'שימוש ביניים עד לשיפוץ המבנה (2016–2023)', en: 'Interim use until renovation (2016–2023)' },
+    todo: ['נדרש להשלים: מספר מבקרים בשנה ומספר העסקים שהמשיכו לפעול בעיר אחרי 2023'],
   },
   {
     slug: 'restreet',
@@ -183,37 +170,32 @@ export const projects: Project[] = [
       he: 'יוצר יושב מול עמדת עבודה עם מסכי מחשב בחלל עבודה משותף',
       en: 'A creator sitting at a workstation with computer screens in a shared workspace',
     },
-    summary: {
-      he: 'חלל עבודה משותף לעצמאים ועסקים יצירתיים ברחוב שלומציון המלכה – להזרים רוח צעירה למרכז העיר.',
-      en: 'A coworking space for freelancers and creative businesses on Shlomtzion HaMalka Street – bringing young energy back to the city center.',
-    },
+    summary: { he: 'חלל עבודה ואירועים לעצמאים, לעסקים יצירתיים ולארגונים ברחוב שלומציון המלכה במרכז ירושלים. מאז 2023 בניהול קרן ליכטאג.', en: 'A workspace and event venue for freelancers, creative businesses and organizations on Shlomtzion HaMalka Street in central Jerusalem. Managed by the Leichtag Foundation since 2023.' },
     body: {
       he: [
-        'ריסטריט הוקם ב-2018 מתוך צורך של קהילת העצמאים בירושלים במרחב עבודה במיקום מרכזי, בשיתוף עם המודל הירושלמי.',
-        'בחלל עבדו אדריכלים, קבוצות ועמותות ירושלמיות ופרילנסרים, והתקיימו בו אירועים לרשת המקצועית של הדיירים, שעודדו שיתופי פעולה בין העסקים היצירתיים בעיר.',
-        'מאז 2023 המקום מנוהל על ידי קרן ליכטאג – עוד פרויקט שהוקם, הוכיח את עצמו והועבר לשותף להמשך פעילות.',
+        'ריסטריט הוקם ב-2018, בשיתוף המודל הירושלמי, כדי לתת לעצמאים ולעסקים יצירתיים בירושלים מקום עבודה במרכז העיר.',
+        'בחלל עבדו אדריכלים, פרילנסרים, קבוצות ועמותות ירושלמיות. התקיימו בו גם אירועים לרשת המקצועית של הדיירים.',
+        'ב-2023 עבר ריסטריט לניהול קרן ליכטאג, שממשיכה להפעיל אותו.',
       ],
       en: [
-        'RE:STREET was founded in 2018 in response to Jerusalem freelancers’ need for a central workspace, in partnership with the Jerusalem Model.',
-        'Architects, Jerusalem groups and NGOs and freelancers worked in the space, which hosted events for its professional network and encouraged collaboration among the city’s creative businesses.',
-        'Since 2023 it has been managed by the Leichtag Foundation – another project that was established, proved itself and was handed over to a partner.',
+        'RE:STREET was founded in 2018, together with the Jerusalem Model, to give Jerusalem freelancers and creative businesses a place to work in the city center.',
+        'Architects, freelancers, Jerusalem groups and NGOs worked in the space. It also hosted events for the tenants’ professional network.',
+        'In 2023 RE:STREET passed to the Leichtag Foundation, which continues to run it.',
       ],
     },
     facts: {
-      he: ['חלל עבודה במרכז העיר', 'רשת מקצועית של עסקים יצירתיים', 'הועבר לניהול קרן ליכטאג'],
-      en: ['A workspace in the city center', 'A professional network of creative businesses', 'Handed over to the Leichtag Foundation'],
-    },
-    lesson: {
-      he: 'עסקים יצירתיים קטנים צריכים קהילה וכתובת – וכשהם מקבלים אותן, הם מחזירים חיים למרכז העיר.',
-      en: 'Small creative businesses need a community and an address – and when they have them, they bring life back to the city center.',
+      he: ['רחוב שלומציון המלכה, מרכז העיר', 'חלל עבודה ואירועים', 'מאז 2023 בניהול קרן ליכטאג'],
+      en: ['Shlomtzion HaMalka St., city center', 'Workspace and event venue', 'Managed by the Leichtag Foundation since 2023'],
     },
     caseStudy: {
-      failure: { he: 'ירידה בפעילות הכלכלית ובתנועת המבקרים במרכז העיר, וחוסר במרחבי עבודה לעצמאים ולעסקים יצירתיים.', en: 'Declining economic activity and footfall downtown, and a shortage of workspace for freelancers and creative businesses.' },
-      partners: { he: 'המודל הירושלמי, קרן ליכטאג, עסקים יצירתיים וארגונים ירושלמיים.', en: 'The Jerusalem Model, the Leichtag Foundation, creative businesses and Jerusalem organizations.' },
-      scale: { he: 'חלל עבודה ואירועים ברחוב שלומציון המלכה לאדריכלים, פרילנסרים, קבוצות ועמותות.', en: 'A workspace and event venue on Shlomtzion HaMalka Street for architects, freelancers, groups and NGOs.' },
-      outcome: { he: 'הוקם ב-2018 והועבר ב-2023 לניהול קבע של קרן ליכטאג.', en: 'Founded in 2018 and handed over in 2023 to permanent management by the Leichtag Foundation.' },
+      need: { he: 'מחסור במקומות עבודה במרכז העיר לעצמאים ולעסקים יצירתיים קטנים.', en: 'A shortage of workspace in the city center for freelancers and small creative businesses.' },
+      done: { he: 'הקמה והפעלה של חלל עבודה ואירועים ברחוב שלומציון המלכה.', en: 'Setting up and running a workspace and event venue on Shlomtzion HaMalka Street.' },
+      partners: { he: 'המודל הירושלמי – שותף בהקמה; קרן ליכטאג – מנהלת את המקום מאז 2023; עסקים וארגונים ירושלמיים – דיירים.', en: 'The Jerusalem Model – founding partner; Leichtag Foundation – has managed the space since 2023; Jerusalem businesses and organizations – tenants.' },
+      scale: { he: 'חלל עבודה ואירועים לאדריכלים, לפרילנסרים, לקבוצות ולעמותות.', en: 'A workspace and event venue for architects, freelancers, groups and NGOs.' },
+      outcome: { he: 'הוקם ב-2018; מאז 2023 בניהול קרן ליכטאג.', en: 'Founded in 2018; managed by the Leichtag Foundation since 2023.' },
     },
-    adoptedBy: { he: 'בניהול קרן ליכטאג', en: 'Managed by the Leichtag Foundation' },
+    adoptedBy: { he: 'מאז 2023 בניהול קרן ליכטאג', en: 'Managed by the Leichtag Foundation since 2023' },
+    todo: ['נדרש להשלים: מספר העסקים והעצמאים שעבדו בריסטריט, שטח במ"ר, ואילו רחובות או חזיתות מסחריות נכללו בפעילות (אם הייתה פעילות מעבר לחלל העבודה)'],
   },
   {
     slug: 'toolbox',
@@ -226,116 +208,100 @@ export const projects: Project[] = [
       he: 'אמן עומד בסטודיו ליד כן ציור ועבודות תלויות על הקיר',
       en: 'An artist standing in a studio beside an easel with works hanging on the wall',
     },
-    summary: {
-      he: 'תוכנית האצה עסקית למעצבים, מאיירים ואנשי מדיה – "שנה ד׳" שמלמדת את מה שלא מלמדים באקדמיה.',
-      en: 'A business accelerator for designers, illustrators and media creators – a “fourth year” teaching what art school doesn’t.',
-    },
+    summary: { he: 'תוכנית האצה עסקית לבוגרי בתי ספר לאמנות ולעיצוב בירושלים: מלגה, ליווי אישי וסדנאות.', en: 'A business accelerator for graduates of Jerusalem art and design schools: stipend, personal mentoring and workshops.' },
     body: {
       he: [
-        'ToolBox נפתחה ב-2012 כתוכנית להכשרה עסקית-אמנותית של אמנים צעירים, ובמשך השנים הפכה לאקסלרטור למקצועות העצמאיים: עיצוב גרפי, UX/UI, עיצוב תעשייתי ואיור. התוכנית פועלת בשיתוף הרשות לפיתוח ירושלים.',
-        'בכל מחזור נבחרים 10–15 בוגרי בתי ספר לאמנות ולעיצוב בעיר, שמקבלים מלגה, ליווי אישי, סדנאות וחשיפה ללקוחות ולמשקיעים. התוכנית מסתיימת באירוע תוצרים ובהצטרפות לקהילת הבוגרים.',
-        'מאז קיץ 2020 פועלת גם ToolBox Express – תוכנית קצרה וממוקדת לצעירים המעוניינים לפתוח עסק עצמאי קטן לצד עבודה שכירה.',
+        'ToolBox נפתחה ב-2012 כתוכנית להכשרה עסקית של אמנים צעירים. עם השנים היא התמקדה במקצועות העצמאיים: עיצוב גרפי, UX/UI, עיצוב תעשייתי ואיור. התוכנית פועלת בשיתוף הרשות לפיתוח ירושלים.',
+        'בכל מחזור משתתפים 10–15 בוגרי בתי ספר לאמנות ולעיצוב בעיר. הם מקבלים מלגה, ליווי אישי וסדנאות, ונפגשים עם לקוחות ומשקיעים. המחזור מסתיים באירוע שבו מוצגות העבודות.',
+        'מאז קיץ 2020 פועלת גם ToolBox Express – תוכנית קצרה לצעירים שרוצים לפתוח עסק עצמאי קטן לצד עבודה שכירה.',
       ],
       en: [
-        'ToolBox opened in 2012 as a business-and-arts training program for young artists and has since become an accelerator for freelance professions: graphic design, UX/UI, industrial design and illustration. It runs in partnership with the Jerusalem Development Authority.',
-        'Each cohort selects 10–15 graduates of the city’s art and design schools, who receive a stipend, personal mentoring, workshops and exposure to clients and investors. The program ends with a showcase and entry into the alumni community.',
-        'Since summer 2020, ToolBox Express offers a short, focused track for young people who want to open a small freelance business alongside salaried work.',
+        'ToolBox opened in 2012 as a business training program for young artists. Over the years it has focused on freelance professions: graphic design, UX/UI, industrial design and illustration. It runs in partnership with the Jerusalem Development Authority.',
+        'Each cohort includes 10–15 graduates of the city’s art and design schools. They receive a stipend, personal mentoring and workshops, and meet clients and investors. The cohort ends with a showcase of their work.',
+        'Since summer 2020, ToolBox Express offers a short track for young people who want to open a small freelance business alongside salaried work.',
       ],
     },
     facts: {
-      he: ['10–15 משתתפים בכל מחזור', 'מלגה, מנטורינג וסדנאות', 'בשיתוף הרשות לפיתוח ירושלים'],
+      he: ['10–15 משתתפים בכל מחזור', 'מלגה, ליווי אישי וסדנאות', 'בשיתוף הרשות לפיתוח ירושלים'],
       en: ['10–15 participants per cohort', 'Stipend, mentoring and workshops', 'In partnership with the Jerusalem Development Authority'],
     },
-    lesson: {
-      he: 'כדי שיוצרים יישארו בעיר, הם צריכים פרנסה. הכשרה עסקית ממוקדת הופכת כישרון לעסק מקומי.',
-      en: 'For creators to stay, they need a livelihood. Focused business training turns talent into a local business.',
-    },
+    todo: ['נדרש להשלים: מספר מחזורים ובוגרים, ומספר הבוגרים שפתחו עסק בירושלים'],
   },
   {
     slug: 'interns',
     kind: 'urban',
     name: { he: 'פרויקט המתמחים', en: 'The Interns Project' },
     years: { he: '2003–2008', en: '2003–2008' },
-    status: { he: 'הפך לתוכנית ארצית ("הדבר הבא")', en: 'Became a national program (“HaDavar HaBa”)' },
+    status: { he: 'הועבר לקרן רוטשילד-קיסריה ("הדבר הבא")', en: 'Transferred to the Rothschild Caesarea Foundation (“HaDavar HaBa”)' },
     image: 'courtyard-conference',
     imageAlt: {
       he: 'קהל צעירים יושב בחצר ומקשיב לכנס',
       en: 'An audience of young people sitting in a courtyard listening to a conference',
     },
-    summary: {
-      he: 'התוכנית הראשונה בישראל ששידכה סטודנטים לתעסוקה בעירם – 65% מהבוגרים נשארו בירושלים.',
-      en: 'Israel’s first program matching students with jobs in their city – 65% of graduates stayed in Jerusalem.',
-    },
+    summary: { he: 'שיבוץ סטודנטים בשנה האחרונה לתואר בהתמחויות אצל מעסיקים בירושלים. יותר מ-2,000 בוגרים; התוכנית הורחבה לתוכנית ארצית של קרן רוטשילד-קיסריה.', en: 'Placing final-year students in internships with Jerusalem employers. Over 2,000 graduates; the program was expanded into a national Rothschild Caesarea Foundation program.' },
     body: {
       he: [
-        'פרויקט המתמחים הירושלמי היה הראשון מסוגו בישראל: שידוך בין סטודנטים בשנה האחרונה לתואר לבין מעסיקים ירושלמים ממגוון סקטורים – ביו-מד, דיפלומטיה וממשל, כלכלה וניהול, הייטק, עיצוב, תקשורת ועוד.',
-        'יותר מ-2,000 בוגרים הושמו בהתמחויות. 65% מהם נשארו לגור בירושלים לפחות שנה לאחר התואר – לעומת כ-38% בקרב כלל הסטודנטים. חלקם הקימו עסקים יצירתיים חדשים בעיר.',
-        'בעקבות ההצלחה, ולבקשת השותפים, הובילה העמותה את הפיכת הפרויקט לתוכנית ארצית במספר מוקדים – ולאחר מכן ביצעה "אקזיט" הדרגתי לקרן רוטשילד-קיסריה, שמפעילה אותו כתוכנית "הדבר הבא".',
+        'פרויקט המתמחים שיבץ סטודנטים בשנה האחרונה לתואר בהתמחויות אצל מעסיקים בירושלים, במגוון תחומים: ביו-מד, דיפלומטיה וממשל, כלכלה וניהול, הייטק, עיצוב, תקשורת ועוד. לפי מסמכי העמותה, זו הייתה התוכנית הראשונה מסוגה בישראל.',
+        'יותר מ-2,000 בוגרים השתבצו בהתמחויות. לפי נתוני העמותה, 65% מהם נשארו לגור בירושלים לפחות שנה אחרי סיום התואר, לעומת כ-38% מכלל הסטודנטים בעיר. כמה מהבוגרים הקימו עסקים בעיר.',
+        'בעקבות התוצאות, ביוזמת קרן רוטשילד-קיסריה ושותפים נוספים, הורחב הפרויקט לתוכנית ארצית במספר מוקדים. ההפעלה הועברה בהדרגה לקרן, שמפעילה את התוכנית בשם "הדבר הבא".',
       ],
       en: [
-        'The Jerusalem Interns Project was the first of its kind in Israel: matching final-year students with Jerusalem employers across sectors – biomed, diplomacy and government, economics and management, high-tech, design, communications and more.',
-        'Over 2,000 graduates were placed in internships. 65% of them stayed in Jerusalem at least a year after graduating – compared to about 38% of students overall. Some went on to found new creative businesses in the city.',
-        'Following its success, and at partners’ request, New Spirit led its expansion into a national program with several hubs – then completed a gradual “exit” to the Rothschild Caesarea Foundation, which runs it as “HaDavar HaBa” (The Next Thing).',
+        'The Interns Project placed final-year students in internships with Jerusalem employers across fields: biomed, diplomacy and government, economics and management, high-tech, design, communications and more. According to New Spirit’s records, it was the first program of its kind in Israel.',
+        'Over 2,000 graduates were placed. According to New Spirit data, 65% of them were still living in Jerusalem at least a year after graduating, compared with about 38% of all students in the city. Several graduates founded businesses in the city.',
+        'Following these results, on the initiative of the Rothschild Caesarea Foundation and other partners, the project was expanded into a national program with several sites. Operation was gradually transferred to the foundation, which runs the program as “HaDavar HaBa”.',
       ],
     },
     facts: {
-      he: ['2,000+ בוגרים הושמו', '65% נשארו בעיר (לעומת 38%)', 'הורחב לתוכנית ארצית', 'הועבר לקרן רוטשילד-קיסריה'],
-      en: ['2,000+ graduates placed', '65% stayed in the city (vs. 38%)', 'Scaled into a national program', 'Handed over to the Rothschild Caesarea Foundation'],
-    },
-    lesson: {
-      he: 'מודל מקומי שמוכיח את עצמו יכול לגדול לתוכנית ארצית – ולעבור לידיים של שותף גדול ממנו.',
-      en: 'A local model that proves itself can grow into a national program – and pass into the hands of a larger partner.',
+      he: ['2,000+ בוגרים שובצו', '65% נשארו בעיר לפחות שנה (לעומת כ-38%)', 'הורחב לתוכנית ארצית', 'מופעל כיום בידי קרן רוטשילד-קיסריה'],
+      en: ['2,000+ graduates placed', '65% stayed in the city at least a year (vs. about 38%)', 'Expanded into a national program', 'Now run by the Rothschild Caesarea Foundation'],
     },
     caseStudy: {
-      failure: { he: 'בריחת בוגרי אקדמיה מירושלים בתום הלימודים – בשנת 2011 לבדה עזבו את העיר 5,101 צעירים.', en: 'Graduates leaving Jerusalem after their studies – in 2011 alone, 5,101 young adults left the city.' },
-      partners: { he: 'מעסיקים ירושלמים ממגוון סקטורים, הרשות לפיתוח ירושלים וקרן רוטשילד-קיסריה.', en: 'Jerusalem employers across sectors, the Jerusalem Development Authority and the Rothschild Caesarea Foundation.' },
-      scale: { he: 'יותר מ-2,000 בוגרים הושמו; כ-500 מתמחים בשנה בשמונה מסלולים מקצועיים.', en: 'Over 2,000 graduates placed; about 500 interns a year across eight professional tracks.' },
-      outcome: { he: '65% מהבוגרים נשארו בעיר (לעומת כ-38%). הפרויקט הורחב לתוכנית ארצית והועבר לקרן רוטשילד-קיסריה ("הדבר הבא").', en: '65% of graduates stayed in the city (vs. about 38%). The project scaled nationally and was handed over to the Rothschild Caesarea Foundation (“HaDavar HaBa”).' },
+      need: { he: 'בוגרי אוניברסיטאות ומכללות עזבו את ירושלים בתום הלימודים, בין היתר בגלל מחסור בהזדמנויות תעסוקה.', en: 'University and college graduates were leaving Jerusalem after their studies, partly for lack of job opportunities.' },
+      done: { he: 'שיבוץ סטודנטים בהתמחויות אצל מעסיקים בעיר, וליווי שלהם לאורך ההתמחות.', en: 'Placing students in internships with city employers and supporting them through the internship.' },
+      partners: { he: 'מעסיקים ירושלמים ממגוון תחומים – קלטו מתמחים; הרשות לפיתוח ירושלים – תקצבה את הרחבת הפרויקט; קרן רוטשילד-קיסריה – הובילה את ההרחבה הארצית ומפעילה כיום את התוכנית.', en: 'Jerusalem employers across fields – hosted interns; Jerusalem Development Authority – funded the project’s expansion; Rothschild Caesarea Foundation – led the national expansion and now runs the program.' },
+      scale: { he: 'יותר מ-2,000 בוגרים שובצו בהתמחויות.', en: 'Over 2,000 graduates placed in internships.' },
+      outcome: { he: 'לפי נתוני העמותה, 65% מהבוגרים נשארו לגור בירושלים לפחות שנה אחרי התואר, לעומת כ-38% מכלל הסטודנטים בעיר. התוכנית מופעלת היום בידי קרן רוטשילד-קיסריה ברמה ארצית.', en: 'According to New Spirit data, 65% of graduates were still living in Jerusalem at least a year after graduating, compared with about 38% of all students in the city. The program is now run nationally by the Rothschild Caesarea Foundation.' },
     },
-    adoptedBy: { he: 'תוכנית ארצית של קרן רוטשילד-קיסריה', en: 'A national Rothschild Caesarea program' },
+    adoptedBy: { he: 'מופעל בידי קרן רוטשילד-קיסריה ("הדבר הבא")', en: 'Run by the Rothschild Caesarea Foundation (“HaDavar HaBa”)' },
+    todo: ['נדרש לאמת: שנת המדידה, שיטת המדידה והמקור של נתון ה-65% ושל נתון ההשוואה (38%)', 'נדרש לאמת: מועד העברת התוכנית לקרן רוטשילד-קיסריה'],
   },
   {
     slug: 'young-communities',
     kind: 'urban',
     name: { he: 'קהילות צעירים ו"עושים שכונה"', en: 'Young Communities & “Osim Shchuna”' },
     years: { he: '2007–2016', en: '2007–2016' },
-    status: { he: 'הוטמע במדיניות העירונית', en: 'Embedded in municipal policy' },
+    status: { he: 'מוסד בפרויקט העירוני "שכונה צעירה"', en: 'Institutionalized in the municipal “Young Neighborhood” project' },
     image: 'kids-mural',
     imageAlt: {
       he: 'ילדים ומבוגרים מציירים יחד על קיר במסדרון',
       en: 'Children and adults painting together on a corridor wall',
     },
-    summary: {
-      he: 'כ-50 קהילות וקבוצות משימה – כ-700 צעירים, סטודנטים ואמנים – שהתיישבו בשכונות והובילו בהן פרויקטים במרחב הציבורי.',
-      en: 'About 50 communities and task groups – some 700 young people, students and artists – who settled in neighborhoods and led public-space projects.',
-    },
+    summary: { he: 'קהילות של צעירים שגרו בשכונות בירושלים ופעלו בהן. כ-50 קהילות וקבוצות, כ-700 משתתפים; העירייה מיסדה את הגישה בפרויקט "שכונה צעירה".', en: 'Communities of young people who lived and worked in Jerusalem neighborhoods. About 50 communities and groups, some 700 participants; the municipality institutionalized the approach in the “Young Neighborhood” project.' },
     body: {
       he: [
-        'במקום מבצעי התנדבות חד-פעמיים, החלה העמותה ב-2007 לבסס קהילות קטנות ואורגניות של צעירים שבחרו לגור בשכונות שבהן נדרש חיזוק – קריית היובל, הקטמונים, הגבעה הצרפתית, גילה, מוסררה, נחלאות ועוד – ולעסוק בהן בעשייה משותפת.',
-        'במיזם "עושים שכונה", שהופעל במשותף עם הרשות לפיתוח ירושלים, קמו עשרות פרויקטים פיזיים וחברתיים במרחב הציבורי: מועדוני נוער, גינות קהילתיות, מכינה קדם-צבאית, ספריות רחוב, "המירוץ למפלצת" ועוד. כל חבר קבוצה התחייב ל-200 שעות עשייה בשנה.',
-        'בשכונות שבהן פעלו הקהילות נרשמה הגירה חיובית של צעירים ושיפור בדימוי השכונה. המודל הוטמע במדיניות העירונית כ"שכונה צעירה", ובשנת 2010 זכתה קבוצת רוכשים צעירים בהובלת העמותה במכרז לבניית 80 דירות בעיר.',
+        'ב-2007 התחילה העמותה להקים קהילות קטנות של צעירים שבחרו לגור בשכונות כמו קריית היובל, הקטמונים, הגבעה הצרפתית, גילה, מוסררה ונחלאות, ולפעול בהן יחד.',
+        'במיזם "עושים שכונה", שהפעילו במשותף העמותה והרשות לפיתוח ירושלים, הקימו הקבוצות עשרות פרויקטים במרחב הציבורי: מועדוני נוער, גינות קהילתיות, מכינה קדם-צבאית, ספריות רחוב ועוד. כל חבר קבוצה התחייב ל-200 שעות פעילות בשנה, והמשתתפים קיבלו מלגות.',
+        'לפי הערכת העמותה, בשכונות שבהן פעלו הקהילות ניכרה הגירה חיובית של צעירים ושיפור בדימוי השכונה. עיריית ירושלים הקימה את פרויקט "שכונה צעירה", שבמסגרתו השכונות האלה קיבלו השקעה עירונית בתחום הצעירים, והרשות לפיתוח ירושלים כללה את תקצוב הקהילות הצעירות בתקציביה.',
       ],
       en: [
-        'Instead of one-off volunteering drives, in 2007 New Spirit began building small, organic communities of young people who chose to live in neighborhoods that needed strengthening – Kiryat HaYovel, the Katamonim, French Hill, Gilo, Musrara, Nachlaot and more – and to work there together.',
-        'In “Osim Shchuna” (Making a Neighborhood), run jointly with the Jerusalem Development Authority, dozens of physical and social projects were created in public space: youth clubs, community gardens, a pre-military academy, street libraries, “The Monster Race” and more. Each group member committed to 200 hours of action a year.',
-        'Neighborhoods where the communities worked saw positive migration of young people and an improved image. The model was adopted into municipal policy as “Young Neighborhood”, and in 2010 a young buyers’ group led by New Spirit won a tender to build 80 apartments in the city.',
+        'In 2007 New Spirit began building small communities of young people who chose to live in neighborhoods such as Kiryat HaYovel, the Katamonim, French Hill, Gilo, Musrara and Nachlaot, and to work there together.',
+        'In “Osim Shchuna” (Making a Neighborhood), run jointly by New Spirit and the Jerusalem Development Authority, the groups created dozens of public-space projects: youth clubs, community gardens, a pre-military academy, street libraries and more. Each group member committed to 200 hours of activity a year, and participants received scholarships.',
+        'According to New Spirit’s assessment, neighborhoods where the communities worked saw positive migration of young people and an improved image. The Jerusalem Municipality set up the “Young Neighborhood” project, through which these neighborhoods received municipal investment for young adults, and the Jerusalem Development Authority included funding for young communities in its budgets.',
       ],
     },
     facts: {
-      he: ['כ-50 קהילות וקבוצות משימה', 'כ-700 משתתפים', 'עשרות פרויקטים במרחב הציבורי', 'אומץ כמדיניות "שכונה צעירה"'],
-      en: ['About 50 communities and task groups', 'About 700 participants', 'Dozens of public-space projects', 'Adopted as “Young Neighborhood” policy'],
-    },
-    lesson: {
-      he: 'קהילה היא הכלי האפקטיבי ביותר להשאיר צעירים בעיר – ושכונה שבה יש קהילה צעירה פעילה הופכת למוקד משיכה.',
-      en: 'Community is the most effective tool for keeping young people in a city – and a neighborhood with an active young community becomes a magnet.',
+      he: ['כ-50 קהילות וקבוצות', 'כ-700 משתתפים', 'עשרות פרויקטים במרחב הציבורי', 'מוסד בפרויקט העירוני "שכונה צעירה"'],
+      en: ['About 50 communities and groups', 'About 700 participants', 'Dozens of public-space projects', 'Institutionalized in the municipal “Young Neighborhood” project'],
     },
     caseStudy: {
-      failure: { he: 'הגירה שלילית של צעירים ושכונות שאיבדו אוכלוסייה צעירה ופעילה.', en: 'Negative migration of young people, and neighborhoods losing their young, active population.' },
-      partners: { he: 'הרשות לפיתוח ירושלים ("עיר אקדמיה"), עיריית ירושלים, מפעל הפיס (מלגות) ועשרות קבוצות צעירים.', en: 'The Jerusalem Development Authority (“City of Academia”), the Jerusalem Municipality, Mifal HaPais (scholarships) and dozens of young groups.' },
-      scale: { he: 'כ-50 קהילות וקבוצות משימה, כ-700 משתתפים; תקציב "עושים שכונה" 3.4 מיליון ש"ח (2014–2015), 200 שעות עשייה למשתתף בשנה.', en: 'About 50 communities and task groups, some 700 participants; “Osim Shchuna” budget of NIS 3.4 million (2014–2015), 200 hours of action per participant per year.' },
-      outcome: { he: 'הגירה חיובית של צעירים לשכונות; המודל הוטמע כמדיניות העירונית המתוקצבת "שכונה צעירה".', en: 'Positive migration of young people into the neighborhoods; the model was embedded as the funded municipal policy “Young Neighborhood”.' },
+      need: { he: 'עזיבה של צעירים את העיר, ושכונות שבהן הלך ופחת מספר הצעירים הפעילים.', en: 'Young people leaving the city, and neighborhoods with a declining number of active young residents.' },
+      done: { he: 'הקמה וליווי של קהילות צעירים שגרו בשכונות והפעילו בהן פרויקטים במרחב הציבורי.', en: 'Setting up and supporting young communities that lived in neighborhoods and ran public-space projects there.' },
+      partners: { he: 'הרשות לפיתוח ירושלים (מיזם "עיר אקדמיה") – שותפה ב"עושים שכונה" ומממנת; עיריית ירושלים – הקימה את פרויקט "שכונה צעירה"; מפעל הפיס – מלגות למשתתפים; מינהלים קהילתיים בשכונות.', en: 'Jerusalem Development Authority (“City of Academia” initiative) – partner and funder of “Osim Shchuna”; Jerusalem Municipality – set up the “Young Neighborhood” project; Mifal HaPais – participant scholarships; neighborhood community councils.' },
+      scale: { he: 'כ-50 קהילות וקבוצות, כ-700 משתתפים; 200 שעות פעילות למשתתף בשנה. תקציב "עושים שכונה" לפי ההסכם עם הרל"י: 3.4 מיליון ש"ח.', en: 'About 50 communities and groups, some 700 participants; 200 activity hours per participant a year. “Osim Shchuna” budget under the agreement with the Jerusalem Development Authority: NIS 3.4 million.' },
+      outcome: { he: 'העירייה הקימה את פרויקט "שכונה צעירה", והרל"י תקצבה קהילות צעירות במסגרת תקציביה.', en: 'The municipality set up the “Young Neighborhood” project, and the Jerusalem Development Authority funded young communities within its budgets.' },
     },
-    adoptedBy: { he: 'מדיניות עירונית: "שכונה צעירה"', en: 'Municipal policy: “Young Neighborhood”' },
+    adoptedBy: { he: 'מוסד בפרויקט העירוני "שכונה צעירה"', en: 'Institutionalized in the municipal “Young Neighborhood” project' },
+    todo: ['נדרש לאמת: שנות התקציב של הסכם "עושים שכונה" (3.4 מיליון ש"ח)', 'נדרש להשלים: נתוני הגירה לשכונות (מקור ושנים) – כרגע מוצג כהערכת העמותה'],
   },
   {
     slug: 'professional-networks',
@@ -348,30 +314,24 @@ export const projects: Project[] = [
       he: 'קהל רב עומד ומקשיב לנאום בערב פתיחה',
       en: 'A large crowd standing and listening to a speech at an opening evening',
     },
-    summary: {
-      he: 'רשתות של עובדי ממשל צעירים, משפטנים, חוקרים, רופאים ואמנים – יישום תיאוריית "המעמד היצירתי" בירושלים.',
-      en: 'Networks of young civil servants, lawyers, researchers, doctors and artists – applying “creative class” theory in Jerusalem.',
-    },
+    summary: { he: 'רשתות מקצועיות לעובדי ממשלה צעירים, משפטנים, חוקרים, רופאים ואמנים בירושלים.', en: 'Professional networks for young civil servants, lawyers, researchers, doctors and artists in Jerusalem.' },
     body: {
       he: [
-        'בהשראת תיאוריית "המעמד היצירתי" של פרופ׳ ריצ׳רד פלורידה, התמקדה העמותה ב"מחוללי שינוי" – כ-5% מהצעירים, שבכוחם להשפיע על הסביבה כולה – בארבעה אשכולות: אמנויות ומדעי הרוח, כלכלה יצירתית, ממשל ושינוי חברתי, וחדשנות באורח חיים.',
-        'הוקמו רשתות ייעודיות לעובדי מדינה צעירים, משפטנים, חוקרים ודוקטורנטים, רופאים ואמנים, לצד אירועי תוכן ומיתוג כמו "מנכ"לים על הבר", "משפטנים על הבר", ועידות ממשל שנתיות, פופ-אפ בר בקריית הממשלה ותוכנית הרדיו "מקדמיה".',
-        'הרשתות קידמו גם פתרונות מעשיים לצעירים – קבוצות רכישה לדיור ומעונות יום מותאמים – במטרה למתג את ירושלים כ"עיר ממשל" אטרקטיבית.',
+        'בשנים 2015–2017 הקימה העמותה רשתות מקצועיות לצעירים שעובדים בירושלים. העבודה התבססה על גישתו של פרופ׳ ריצ׳רד פלורידה, שלפיה ערים מצליחות למשוך ולהשאיר אנשים העוסקים במקצועות יצירתיים ובידע.',
+        'הוקמו רשתות לעובדי מדינה צעירים, משפטנים, חוקרים ודוקטורנטים, רופאים ואמנים. הרשתות קיימו מפגשים ואירועים כמו "מנכ"לים על הבר" ו"משפטנים על הבר", כנסים שנתיים בנושא ממשל, בר זמני בקריית הממשלה ותוכנית הרדיו "מקדמיה".',
+        'הרשתות קידמו גם פתרונות מעשיים לחברים בהן, כמו קבוצות רכישה לדיור ומעונות יום.',
       ],
       en: [
-        'Inspired by Prof. Richard Florida’s “creative class” theory, New Spirit focused on “change makers” – about 5% of young people, who can influence their whole environment – in four clusters: arts and humanities, the creative economy, governance and social change, and lifestyle innovation.',
-        'Dedicated networks were built for young civil servants, lawyers, researchers and PhD candidates, doctors and artists, alongside content and branding events such as “CEOs at the Bar”, “Lawyers at the Bar”, annual governance conferences, a pop-up bar in the government precinct and the radio show “Makdemia”.',
-        'The networks also advanced practical solutions for young people – housing purchase groups and tailored day-care – aiming to brand Jerusalem as an attractive “capital of governance”.',
+        'In 2015–2017 New Spirit set up professional networks for young people working in Jerusalem. The work drew on Prof. Richard Florida’s approach, according to which successful cities attract and retain people working in creative and knowledge professions.',
+        'Networks were set up for young civil servants, lawyers, researchers and PhD candidates, doctors and artists. They held meetups and events such as “CEOs at the Bar” and “Lawyers at the Bar”, annual governance conferences, a pop-up bar in the government precinct and the radio show “Makdemia”.',
+        'The networks also advanced practical solutions for their members, such as housing purchase groups and day-care.',
       ],
     },
     facts: {
-      he: ['5 רשתות מקצועיות', '4 אשכולות של "המעמד היצירתי"', 'אירועי תוכן, ועידות ותוכנית רדיו'],
-      en: ['5 professional networks', '4 “creative class” clusters', 'Content events, conferences and a radio show'],
+      he: ['5 רשתות מקצועיות', 'מפגשים, כנסים ותוכנית רדיו', 'קבוצות רכישה לדיור ומעונות יום'],
+      en: ['5 professional networks', 'Meetups, conferences and a radio show', 'Housing purchase groups and day-care'],
     },
-    lesson: {
-      he: 'עבודה ממוקדת עם קבוצה קטנה של מובילים משפיעה על קהל רחב בהרבה.',
-      en: 'Focused work with a small group of leaders influences a much wider public.',
-    },
+    todo: ['נדרש להשלים: מספר חברים ברשתות'],
   },
   {
     slug: 'maase-ir',
@@ -384,28 +344,22 @@ export const projects: Project[] = [
       he: 'אמנית מציירת ציור קיר צבעוני',
       en: 'An artist painting a colorful mural',
     },
-    summary: {
-      he: 'סדרת פרויקטים להתחדשות פיזית-יצירתית במרחב הציבורי – פרי שיתוף פעולה בין אמנים לתושבי השכונות.',
-      en: 'A series of creative physical renewal projects in public space – created together by artists and neighborhood residents.',
-    },
+    summary: { he: 'פרויקטים של אמנים ותושבים לשיפור המרחב הציבורי בשכונות שונות בירושלים, בשיתוף חברת עדן.', en: 'Projects by artists and residents to improve public space in various Jerusalem neighborhoods, with the Eden Company.' },
     body: {
       he: [
-        'מעשה עיר הוא סדרת פרויקטים של Placemaking – התחדשות פיזית-יצירתית של המרחב הציבורי, שנעשית במשותף על ידי אמנים ותושבים.',
-        'הפרויקטים פזורים ברחבי ירושלים: בשכונות חרדיות, בצפון, במרכז ובמזרח העיר ובאזורי תעשייה – בשיתוף חברת עדן לפיתוח ירושלים.',
+        'מעשה עיר הוא סדרת פרויקטים לחידוש פיזי ויצירתי של המרחב הציבורי, שאמנים ותושבים מבצעים יחד.',
+        'הפרויקטים התקיימו בשכונות חרדיות, בצפון העיר, במרכזה ובמזרחה ובאזורי תעסוקה, בשיתוף חברת עדן לפיתוח ירושלים.',
       ],
       en: [
-        'Maase Ir is a series of placemaking projects – creative physical renewal of public space, carried out jointly by artists and residents.',
-        'The projects are spread across Jerusalem: in Haredi neighborhoods, in the north, center and east of the city and in industrial zones – in partnership with the Eden Company for the development of Jerusalem.',
+        'Maase Ir is a series of projects for the physical and creative renewal of public space, carried out by artists and residents together.',
+        'Projects took place in Haredi neighborhoods, in the north, center and east of the city and in business districts, in partnership with the Eden Company for the Development of Jerusalem.',
       ],
     },
     facts: {
-      he: ['אמנים ותושבים יוצרים יחד', 'פריסה בכל חלקי העיר', 'בשיתוף חברת עדן'],
-      en: ['Artists and residents create together', 'Across all parts of the city', 'With the Eden Company'],
+      he: ['אמנים ותושבים עובדים יחד', 'פרויקטים בשכונות שונות בעיר', 'בשיתוף חברת עדן'],
+      en: ['Artists and residents work together', 'Projects in various neighborhoods', 'With the Eden Company'],
     },
-    lesson: {
-      he: 'אמנות במרחב הציבורי היא שפה משותפת שמחברת בין קהילות שונות מאוד.',
-      en: 'Art in public space is a shared language that connects very different communities.',
-    },
+    todo: ['נדרש להשלים: שנות הפעילות ומספר הפרויקטים'],
   },
 ];
 

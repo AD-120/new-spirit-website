@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import { timeline, stages, press } from '../data/content';
 import { management, board, type Person } from '../data/team';
+import Todo from '../components/Todo.astro';
 import { site } from '../data/site';
 import { href, t, type Lang } from '../i18n/ui';
 
@@ -23,13 +24,14 @@ const gov = [
 const c = he ? {
   title: 'אודות, הנהלה וצור קשר',
   label: 'רוח חדשה · מאז 2003',
-  lead: 'מעבדה לפעולה עירונית, כלכלה יצירתית וצמיחה דמוגרפית – ארגון א-פוליטי ללא מטרות רווח, שפועל בשותפות רשויות, ממשלה, יזמים ופילנתרופיה.',
+  lead: 'רוח חדשה היא עמותה א-פוליטית ללא מטרות רווח, שפועלת מאז 2003 בירושלים עם רשויות, משרדי ממשלה, יזמים וקרנות.',
   desc: 'אודות רוח חדשה: ציר ההתפתחות 2003–2026, הנהלה וועד מנהל, ממשל תאגידי ופרטי קשר.',
   originLabel: 'רקע',
-  originTitle: 'מגוף מתנדבים לגוף פיתוח וביצוע עירוני',
+  originTitle: 'איך התפתחה העמותה',
   origin: [
     'רוח חדשה הוקמה ב-2003 על רקע משבר מרכז ירושלים בשלהי האינתיפאדה השנייה, כשהעיר איבדה פעילות כלכלית וצעירים.',
-    'במשך יותר משני עשורים העמותה פיתחה יכולת מוכחת לבנות מנועי צמיחה עירוניים: לזהות כשל מרחבי או דמוגרפי, להרכיב קואליציה של עירייה, ממשלה, יזמי נדל"ן ופילנתרופיה, להקים ולהפעיל מודל חי בשטח – ולהעביר אותו להפעלת קבע או למדיניות.',
+    'בשנים הראשונות התמקדה העמותה בצעירים: תעסוקה, קהילות בשכונות ופעילות מול העירייה. מ-2015 היא החלה להפעיל מבנים ריקים כמקומות עבודה ותרבות, בהסכם עם בעלי הנכסים. כיום היא פועלת בארבעה תחומים – נכסים, מסחר, תעסוקה וקהילה – בירושלים ומחוצה לה.',
+    'ברוב הפרויקטים העמותה מקימה ומפעילה את הפעילות, ובהמשך מעבירה אותה לגוף אחר: העירייה, קרן או ארגון שממשיכים להפעיל אותה.',
   ],
   stagesLabel: 'ציר התפתחות ארגוני',
   stagesTitle: '2003–2026: שלושה שלבים',
@@ -39,24 +41,25 @@ const c = he ? {
   board: 'ועד מנהל',
   founders: 'בין מייסדי העמותה: ניר ברקת (יו"ר ראשון, 2003–2008), יקיר שגב ורועי פולקמן.',
   contactLabel: 'צור קשר',
-  contactTitle: 'פרטי קשר וממשל תאגידי',
+  contactTitle: 'פרטי קשר',
   address: 'כתובת', email: 'דוא"ל', phone: 'טלפון', direct: 'פנייה ישירה להנהלה',
   govTitle: 'ממשל תאגידי',
   pressLabel: 'בתקשורת',
   pressTitle: 'כתבות נבחרות',
   pressAll: 'לכל הכתבות',
   histAlt: 'צילום היסטורי בשחור-לבן: בניית בית החולים שערי צדק ברחוב יפו',
-  histCap: 'המבנה ההיסטורי של שערי צדק ברחוב יפו – שהושמש ב-2021 כבית רוח חדשה.',
+  histCap: 'המבנה ההיסטורי של שערי צדק ברחוב יפו, שבו פעל בית רוח חדשה בשנים 2021–2023.',
 } : {
   title: 'About, Leadership & Contact',
   label: 'New Spirit · since 2003',
-  lead: 'A lab for urban action, creative economy and demographic growth – a non-partisan, non-profit organization working with local authorities, government, developers and philanthropy.',
+  lead: 'New Spirit is a non-partisan non-profit that has worked in Jerusalem since 2003 with local authorities, government ministries, developers and foundations.',
   desc: 'About New Spirit: organizational development 2003–2026, management and board, corporate governance and contact details.',
   originLabel: 'Background',
-  originTitle: 'From a volunteer body to an urban development and delivery organization',
+  originTitle: 'How the organization developed',
   origin: [
     'New Spirit was founded in 2003 against the backdrop of the crisis in downtown Jerusalem at the end of the Second Intifada, when the city was losing economic activity and young people.',
-    'Over more than two decades it has built a proven ability to create urban growth engines: identifying a spatial or demographic failure, assembling a coalition of municipality, government, real-estate developers and philanthropy, building and operating a live model on the ground – and handing it over to permanent operation or policy.',
+    'In its early years New Spirit focused on young adults: employment, neighborhood communities and work with the municipality. From 2015 it began running empty buildings as places of work and culture, by agreement with their owners. Today it works in four areas – properties, commerce, employment and community – in Jerusalem and beyond.',
+    'In most projects New Spirit sets up and runs the activity, and later hands it over to another body: the municipality, a foundation or an organization that keeps running it.',
   ],
   stagesLabel: 'Organizational development',
   stagesTitle: '2003–2026: three stages',
@@ -66,14 +69,14 @@ const c = he ? {
   board: 'Board of Directors',
   founders: 'Founders include Nir Barkat (first chair, 2003–2008), Yakir Segev and Roy Folkman.',
   contactLabel: 'Contact',
-  contactTitle: 'Contact details & corporate governance',
+  contactTitle: 'Contact details',
   address: 'Address', email: 'Email', phone: 'Phone', direct: 'Direct contact with management',
   govTitle: 'Corporate governance',
   pressLabel: 'In the media',
   pressTitle: 'Selected articles',
   pressAll: 'All articles',
   histAlt: 'Historic black-and-white photo: construction of the Shaarei Tzedek hospital on Jaffa Street',
-  histCap: 'The historic Shaarei Tzedek building on Jaffa Street – activated in 2021 as Beit Ruach Hadasha.',
+  histCap: 'The historic Shaarei Tzedek building on Jaffa Street, home to Beit Ruach Hadasha in 2021–2023.',
 };
 ---
 <BaseLayout lang={lang} title={c.title} description={c.desc}>
@@ -148,6 +151,11 @@ const c = he ? {
         </div>
       ))}
       <p class="founders">{c.founders}</p>
+      <Todo items={[
+        'נדרש להשלים: שמות ותפקידים של חברי ההנהלה (מעבר למנכ"לית)',
+        'נדרש להשלים: רשימת חברי הוועד המנהל (מעבר ליו"ר)',
+        'נדרש להשלים: תמונות וביוגרפיות קצרות – רק באישור האנשים עצמם',
+      ]} />
     </div>
   </section>
 
@@ -177,6 +185,12 @@ const c = he ? {
             </dl>
           </div>
         )}
+        <Todo items={[
+          !site.phone ? 'נדרש להשלים: טלפון העמותה' : undefined,
+          'נדרש לאמת: כתובת דוא"ל וכתובת משרד',
+          !site.registrationNumber ? 'נדרש להשלים: מספר עמותה' : undefined,
+          gov.length === 0 ? 'נדרש להשלים: אישור ניהול תקין וסעיף 46 (בתוקף)' : undefined,
+        ]} />
         {gov.length > 0 && (
           <div>
             <h3>{c.govTitle}</h3>
