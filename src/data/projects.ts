@@ -25,12 +25,12 @@ export interface Project {
   /** Official website of the hub / project */
   website?: string;
   /**
-   * מקרה בוחן – 5 שדות קבועים: הצורך | מה נעשה | השותפים (ותפקידם) | היקף הפעילות | תוצאות והמשך.
+   * מקרה בוחן - 5 שדות קבועים: הצורך | מה נעשה | השותפים (ותפקידם) | היקף הפעילות | תוצאות והמשך.
    */
   caseStudy?: { need: L; done: L; partners: L; scale: L; outcome: L };
   /** מי ממשיך את הפעילות היום / מה קרה לה (מוצג בכרטיס) */
   adoptedBy?: L;
-  /** מידע חסר להשלמה ע"י העמותה – מוצג רק בסביבת הפיתוח (npm run dev), לא באתר המפורסם */
+  /** מידע חסר להשלמה ע"י העמותה - מוצג רק בסביבת הפיתוח (npm run dev), לא באתר המפורסם */
   todo?: string[];
 }
 
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     kind: 'anchor',
     name: { he: 'המפעל', en: 'HaMiffal' },
     years: { he: 'מאז 2015', en: 'Since 2015' },
-    status: { he: 'מוסד קבע – פעיל', en: 'Permanent institution – active' },
+    status: { he: 'מוסד קבע - פעיל', en: 'Permanent institution - active' },
     image: 'hamiffal-building',
     imageAlt: {
       he: 'בית האבן ההיסטורי של המפעל בשכונת מחנה ישראל, ומאחוריו מלון וולדורף אסטוריה',
@@ -76,18 +76,18 @@ export const projects: Project[] = [
     caseStudy: {
       need: { he: 'בית היסטורי בבעלות העירייה, במרכז העיר, שעמד נטוש.', en: 'A municipally owned historic house in the city center that stood abandoned.' },
       done: { he: 'שיפוץ הבית בידי קבוצת אמנים והפעלתו כמרכז לאמנות ולתרבות הפתוח לציבור.', en: 'The house was renovated by an artists’ group and is run as an arts and culture center open to the public.' },
-      partners: { he: 'עיריית ירושלים – בעלת הנכס ותומכת בפעילות; משרד התרבות והספורט – תומך; עמותת בר-קיימא – הגוף שבמסגרתו הוקם המקום; קבוצת "בית ריק" – היוזמים והמפעילים בשטח.', en: 'Jerusalem Municipality – property owner and supporter; Ministry of Culture and Sport – supporter; Bar-Kayama Association – the body within which the place was founded; the “Empty House” group – initiators and on-site operators.' },
+      partners: { he: 'עיריית ירושלים - בעלת הנכס ותומכת בפעילות; משרד התרבות והספורט - תומך; עמותת בר-קיימא - הגוף שבמסגרתו הוקם המקום; קבוצת "בית ריק" - היוזמים והמפעילים בשטח.', en: 'Jerusalem Municipality - property owner and supporter; Ministry of Culture and Sport - supporter; Bar-Kayama Association - the body within which the place was founded; the “Empty House” group - initiators and on-site operators.' },
       scale: { he: 'בית בן שתי קומות עם גלריה, בר-קפה, חנות, סטודיו שיתופי, מרחבי עבודה ומרכז מבקרים.', en: 'A two-story house with a gallery, bar-café, shop, shared studio, workspaces and a visitor center.' },
       outcome: { he: 'פועל ברציפות מאז 2015, כיום כחלק מרוח חדשה.', en: 'Operating continuously since 2015, today as part of New Spirit.' },
     },
     adoptedBy: { he: 'פעיל, כחלק מרוח חדשה', en: 'Active, as part of New Spirit' },
-    todo: ['נדרש להשלים: מספר מבקרים בשנה ומספר יוצרים פעילים במפעל', 'נדרש לאמת: שנת הפתיחה – ויקיפדיה מציינת 2016, אתר המפעל 2015'],
+    todo: ['נדרש להשלים: מספר מבקרים בשנה ומספר יוצרים פעילים במפעל', 'נדרש לאמת: שנת הפתיחה - ויקיפדיה מציינת 2016, אתר המפעל 2015'],
   },
   {
     slug: 'beit-ruach-hadasha',
     kind: 'anchor',
     name: { he: 'בית רוח חדשה', en: 'Beit Ruach Hadasha' },
-    years: { he: '2021–2023', en: '2021–2023' },
+    years: { he: '2021-2023', en: '2021-2023' },
     status: { he: 'הועבר להפעלת המרחב החברתי', en: 'Handed over to Social Space' },
     image: 'building-night',
     imageAlt: {
@@ -114,9 +114,9 @@ export const projects: Project[] = [
     caseStudy: {
       need: { he: 'מתחם היסטורי גדול ברחוב יפו שעמד ריק עד לתחילת פיתוח נדל"ני.', en: 'A large historic complex on Jaffa Street standing empty until real-estate development begins.' },
       done: { he: 'הפעלת המבנה כמקום עבודה ופעילות לארגונים, ליוצרים ולעסקים, וניהול התוכנית הציבורית בו.', en: 'Running the building as a workplace and activity space for organizations, creators and businesses, and managing its public program.' },
-      partners: { he: 'ישראל קנדה – בעלת הנכס, העמידה אותו לשימוש; המרחב החברתי – הגוף שקיבל את ההפעלה ב-2023; הביאנלה של ירושלים, תזמורת הבארוק ירושלים ועשרות ארגונים נוספים – דיירים.', en: 'Israel Canada – property owner, provided the building; Social Space – took over operation in 2023; the Jerusalem Biennale, the Jerusalem Baroque Orchestra and dozens of other organizations – tenants.' },
+      partners: { he: 'ישראל קנדה - בעלת הנכס, העמידה אותו לשימוש; המרחב החברתי - הגוף שקיבל את ההפעלה ב-2023; הביאנלה של ירושלים, תזמורת הבארוק ירושלים ועשרות ארגונים נוספים - דיירים.', en: 'Israel Canada - property owner, provided the building; Social Space - took over operation in 2023; the Jerusalem Biennale, the Jerusalem Baroque Orchestra and dozens of other organizations - tenants.' },
       scale: { he: 'עשרות קולקטיבים, ארגונים, מאיצים ועסקים יצירתיים, כולל אולפנים בתשתיות רשות השידור.', en: 'Dozens of collectives, organizations, accelerators and creative businesses, including studios in the Broadcasting Authority facilities.' },
-      outcome: { he: 'פעל בניהול העמותה בשנים 2021–2023; מאז 2023 ההפעלה בידי המרחב החברתי.', en: 'Run by New Spirit in 2021–2023; operated by Social Space since 2023.' },
+      outcome: { he: 'פעל בניהול העמותה בשנים 2021-2023; מאז 2023 ההפעלה בידי המרחב החברתי.', en: 'Run by New Spirit in 2021-2023; operated by Social Space since 2023.' },
     },
     adoptedBy: { he: 'מאז 2023 בהפעלת המרחב החברתי', en: 'Operated by Social Space since 2023' },
     todo: ['נדרש להשלים: מספר הארגונים והעסקים שפעלו במבנה, שטח במ"ר ומספר אירועים או מבקרים'],
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     slug: 'beit-alliance',
     kind: 'anchor',
     name: { he: 'בית אליאנס', en: 'Beit Alliance' },
-    years: { he: '2016–2023', en: '2016–2023' },
+    years: { he: '2016-2023', en: '2016-2023' },
     status: { he: 'הסתיים (2023), לקראת שיפוץ המבנה', en: 'Ended (2023) ahead of renovation' },
     image: 'tv-wall',
     imageAlt: {
@@ -152,18 +152,18 @@ export const projects: Project[] = [
     caseStudy: {
       need: { he: 'מבנה היסטורי בן שלוש קומות בשוק מחנה יהודה שעמד ריק 15 שנה, עד לפיתוחו.', en: 'A three-story historic building in Mahane Yehuda market that stood empty for 15 years, pending development.' },
       done: { he: 'הפעלת המבנה כמתחם עבודה ותרבות ליוצרים, לעסקים ולסטארט-אפים, עם תוכנית אירועים פתוחה לציבור.', en: 'Running the building as a work and culture hub for creators, businesses and start-ups, with a public events program.' },
-      partners: { he: 'JTLV (עמיר בירם, נחום רוזנברגר, ליאו נואי) – בעלי הנכס, העמידו אותו לשימוש; MassChallenge – אקסלרטור שפעל במבנה; המרחב החברתי – שותף בחנות היוצרים הזמנית (2021).', en: 'JTLV (Amir Biram, Nahum Rosenberger, Leo Noé) – property owners, provided the building; MassChallenge – accelerator based in the building; Social Space – partner in the temporary makers’ store (2021).' },
+      partners: { he: 'JTLV (עמיר בירם, נחום רוזנברגר, ליאו נואי) - בעלי הנכס, העמידו אותו לשימוש; MassChallenge - אקסלרטור שפעל במבנה; המרחב החברתי - שותף בחנות היוצרים הזמנית (2021).', en: 'JTLV (Amir Biram, Nahum Rosenberger, Leo Noé) - property owners, provided the building; MassChallenge - accelerator based in the building; Social Space - partner in the temporary makers’ store (2021).' },
       scale: { he: '2,500 מ"ר, 7 סטודיואים, 130 יוצרים ועסקים קבועים וכ-80 אירועי תרבות בשנה.', en: '2,500 m², 7 studios, 130 resident creators and businesses and about 80 cultural events a year.' },
-      outcome: { he: 'המבנה פעל בשנים 2016–2023, עד לתחילת השיפוץ. נבחר לאחד הבניינים הטובים של 2016 (Xnet).', en: 'The building was active from 2016 to 2023, until renovation began. Named one of the best buildings of 2016 (Xnet).' },
+      outcome: { he: 'המבנה פעל בשנים 2016-2023, עד לתחילת השיפוץ. נבחר לאחד הבניינים הטובים של 2016 (Xnet).', en: 'The building was active from 2016 to 2023, until renovation began. Named one of the best buildings of 2016 (Xnet).' },
     },
-    adoptedBy: { he: 'שימוש ביניים עד לשיפוץ המבנה (2016–2023)', en: 'Interim use until renovation (2016–2023)' },
+    adoptedBy: { he: 'שימוש ביניים עד לשיפוץ המבנה (2016-2023)', en: 'Interim use until renovation (2016-2023)' },
     todo: ['נדרש להשלים: מספר מבקרים בשנה ומספר העסקים שהמשיכו לפעול בעיר אחרי 2023'],
   },
   {
     slug: 'restreet',
     kind: 'urban',
-    name: { he: 'RE:STREET – ריסטריט', en: 'RE:STREET' },
-    years: { he: '2018–2023', en: '2018–2023' },
+    name: { he: 'RE:STREET - ריסטריט', en: 'RE:STREET' },
+    years: { he: '2018-2023', en: '2018-2023' },
     status: { he: 'הועבר לניהול קרן ליכטאג', en: 'Handed over to the Leichtag Foundation' },
     image: 'creator-workstation',
     imageAlt: {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     caseStudy: {
       need: { he: 'מחסור במקומות עבודה במרכז העיר לעצמאים ולעסקים יצירתיים קטנים.', en: 'A shortage of workspace in the city center for freelancers and small creative businesses.' },
       done: { he: 'הקמה והפעלה של חלל עבודה ואירועים ברחוב שלומציון המלכה.', en: 'Setting up and running a workspace and event venue on Shlomtzion HaMalka Street.' },
-      partners: { he: 'המודל הירושלמי – שותף בהקמה; קרן ליכטאג – מנהלת את המקום מאז 2023; עסקים וארגונים ירושלמיים – דיירים.', en: 'The Jerusalem Model – founding partner; Leichtag Foundation – has managed the space since 2023; Jerusalem businesses and organizations – tenants.' },
+      partners: { he: 'המודל הירושלמי - שותף בהקמה; קרן ליכטאג - מנהלת את המקום מאז 2023; עסקים וארגונים ירושלמיים - דיירים.', en: 'The Jerusalem Model - founding partner; Leichtag Foundation - has managed the space since 2023; Jerusalem businesses and organizations - tenants.' },
       scale: { he: 'חלל עבודה ואירועים לאדריכלים, לפרילנסרים, לקבוצות ולעמותות.', en: 'A workspace and event venue for architects, freelancers, groups and NGOs.' },
       outcome: { he: 'הוקם ב-2018; מאז 2023 בניהול קרן ליכטאג.', en: 'Founded in 2018; managed by the Leichtag Foundation since 2023.' },
     },
@@ -200,7 +200,7 @@ export const projects: Project[] = [
   {
     slug: 'toolbox',
     kind: 'program',
-    name: { he: 'ToolBox – תוכנית האצה ליוצרים', en: 'ToolBox Accelerator' },
+    name: { he: 'ToolBox - תוכנית האצה ליוצרים', en: 'ToolBox Accelerator' },
     years: { he: 'מאז 2012', en: 'Since 2012' },
     status: { he: 'תוכנית', en: 'Program' },
     image: 'painter-studio',
@@ -212,18 +212,18 @@ export const projects: Project[] = [
     body: {
       he: [
         'ToolBox נפתחה ב-2012 כתוכנית להכשרה עסקית של אמנים צעירים. עם השנים היא התמקדה במקצועות העצמאיים: עיצוב גרפי, UX/UI, עיצוב תעשייתי ואיור. התוכנית פועלת בשיתוף הרשות לפיתוח ירושלים.',
-        'בכל מחזור משתתפים 10–15 בוגרי בתי ספר לאמנות ולעיצוב בעיר. הם מקבלים מלגה, ליווי אישי וסדנאות, ונפגשים עם לקוחות ומשקיעים. המחזור מסתיים באירוע שבו מוצגות העבודות.',
-        'מאז קיץ 2020 פועלת גם ToolBox Express – תוכנית קצרה לצעירים שרוצים לפתוח עסק עצמאי קטן לצד עבודה שכירה.',
+        'בכל מחזור משתתפים 10-15 בוגרי בתי ספר לאמנות ולעיצוב בעיר. הם מקבלים מלגה, ליווי אישי וסדנאות, ונפגשים עם לקוחות ומשקיעים. המחזור מסתיים באירוע שבו מוצגות העבודות.',
+        'מאז קיץ 2020 פועלת גם ToolBox Express - תוכנית קצרה לצעירים שרוצים לפתוח עסק עצמאי קטן לצד עבודה שכירה.',
       ],
       en: [
         'ToolBox opened in 2012 as a business training program for young artists. Over the years it has focused on freelance professions: graphic design, UX/UI, industrial design and illustration. It runs in partnership with the Jerusalem Development Authority.',
-        'Each cohort includes 10–15 graduates of the city’s art and design schools. They receive a stipend, personal mentoring and workshops, and meet clients and investors. The cohort ends with a showcase of their work.',
+        'Each cohort includes 10-15 graduates of the city’s art and design schools. They receive a stipend, personal mentoring and workshops, and meet clients and investors. The cohort ends with a showcase of their work.',
         'Since summer 2020, ToolBox Express offers a short track for young people who want to open a small freelance business alongside salaried work.',
       ],
     },
     facts: {
-      he: ['10–15 משתתפים בכל מחזור', 'מלגה, ליווי אישי וסדנאות', 'בשיתוף הרשות לפיתוח ירושלים'],
-      en: ['10–15 participants per cohort', 'Stipend, mentoring and workshops', 'In partnership with the Jerusalem Development Authority'],
+      he: ['10-15 משתתפים בכל מחזור', 'מלגה, ליווי אישי וסדנאות', 'בשיתוף הרשות לפיתוח ירושלים'],
+      en: ['10-15 participants per cohort', 'Stipend, mentoring and workshops', 'In partnership with the Jerusalem Development Authority'],
     },
     todo: ['נדרש להשלים: מספר מחזורים ובוגרים, ומספר הבוגרים שפתחו עסק בירושלים'],
   },
@@ -231,7 +231,7 @@ export const projects: Project[] = [
     slug: 'interns',
     kind: 'urban',
     name: { he: 'פרויקט המתמחים', en: 'The Interns Project' },
-    years: { he: '2003–2008', en: '2003–2008' },
+    years: { he: '2003-2008', en: '2003-2008' },
     status: { he: 'הועבר לקרן רוטשילד-קיסריה ("הדבר הבא")', en: 'Transferred to the Rothschild Caesarea Foundation (“HaDavar HaBa”)' },
     image: 'courtyard-conference',
     imageAlt: {
@@ -258,7 +258,7 @@ export const projects: Project[] = [
     caseStudy: {
       need: { he: 'בוגרי אוניברסיטאות ומכללות עזבו את ירושלים בתום הלימודים, בין היתר בגלל מחסור בהזדמנויות תעסוקה.', en: 'University and college graduates were leaving Jerusalem after their studies, partly for lack of job opportunities.' },
       done: { he: 'שיבוץ סטודנטים בהתמחויות אצל מעסיקים בעיר, וליווי שלהם לאורך ההתמחות.', en: 'Placing students in internships with city employers and supporting them through the internship.' },
-      partners: { he: 'מעסיקים ירושלמים ממגוון תחומים – קלטו מתמחים; הרשות לפיתוח ירושלים – תקצבה את הרחבת הפרויקט; קרן רוטשילד-קיסריה – הובילה את ההרחבה הארצית ומפעילה כיום את התוכנית.', en: 'Jerusalem employers across fields – hosted interns; Jerusalem Development Authority – funded the project’s expansion; Rothschild Caesarea Foundation – led the national expansion and now runs the program.' },
+      partners: { he: 'מעסיקים ירושלמים ממגוון תחומים - קלטו מתמחים; הרשות לפיתוח ירושלים - תקצבה את הרחבת הפרויקט; קרן רוטשילד-קיסריה - הובילה את ההרחבה הארצית ומפעילה כיום את התוכנית.', en: 'Jerusalem employers across fields - hosted interns; Jerusalem Development Authority - funded the project’s expansion; Rothschild Caesarea Foundation - led the national expansion and now runs the program.' },
       scale: { he: 'יותר מ-2,000 בוגרים שובצו בהתמחויות.', en: 'Over 2,000 graduates placed in internships.' },
       outcome: { he: 'לפי נתוני העמותה, 65% מהבוגרים נשארו לגור בירושלים לפחות שנה אחרי התואר, לעומת כ-38% מכלל הסטודנטים בעיר. התוכנית מופעלת היום בידי קרן רוטשילד-קיסריה ברמה ארצית.', en: 'According to New Spirit data, 65% of graduates were still living in Jerusalem at least a year after graduating, compared with about 38% of all students in the city. The program is now run nationally by the Rothschild Caesarea Foundation.' },
     },
@@ -269,7 +269,7 @@ export const projects: Project[] = [
     slug: 'young-communities',
     kind: 'urban',
     name: { he: 'קהילות צעירים ו"עושים שכונה"', en: 'Young Communities & “Osim Shchuna”' },
-    years: { he: '2007–2016', en: '2007–2016' },
+    years: { he: '2007-2016', en: '2007-2016' },
     status: { he: 'מוסד בפרויקט העירוני "שכונה צעירה"', en: 'Institutionalized in the municipal “Young Neighborhood” project' },
     image: 'kids-mural',
     imageAlt: {
@@ -296,18 +296,18 @@ export const projects: Project[] = [
     caseStudy: {
       need: { he: 'עזיבה של צעירים את העיר, ושכונות שבהן הלך ופחת מספר הצעירים הפעילים.', en: 'Young people leaving the city, and neighborhoods with a declining number of active young residents.' },
       done: { he: 'הקמה וליווי של קהילות צעירים שגרו בשכונות והפעילו בהן פרויקטים במרחב הציבורי.', en: 'Setting up and supporting young communities that lived in neighborhoods and ran public-space projects there.' },
-      partners: { he: 'הרשות לפיתוח ירושלים (מיזם "עיר אקדמיה") – שותפה ב"עושים שכונה" ומממנת; עיריית ירושלים – הקימה את פרויקט "שכונה צעירה"; מפעל הפיס – מלגות למשתתפים; מינהלים קהילתיים בשכונות.', en: 'Jerusalem Development Authority (“City of Academia” initiative) – partner and funder of “Osim Shchuna”; Jerusalem Municipality – set up the “Young Neighborhood” project; Mifal HaPais – participant scholarships; neighborhood community councils.' },
+      partners: { he: 'הרשות לפיתוח ירושלים (מיזם "עיר אקדמיה") - שותפה ב"עושים שכונה" ומממנת; עיריית ירושלים - הקימה את פרויקט "שכונה צעירה"; מפעל הפיס - מלגות למשתתפים; מינהלים קהילתיים בשכונות.', en: 'Jerusalem Development Authority (“City of Academia” initiative) - partner and funder of “Osim Shchuna”; Jerusalem Municipality - set up the “Young Neighborhood” project; Mifal HaPais - participant scholarships; neighborhood community councils.' },
       scale: { he: 'כ-50 קהילות וקבוצות, כ-700 משתתפים; 200 שעות פעילות למשתתף בשנה. תקציב "עושים שכונה" לפי ההסכם עם הרל"י: 3.4 מיליון ש"ח.', en: 'About 50 communities and groups, some 700 participants; 200 activity hours per participant a year. “Osim Shchuna” budget under the agreement with the Jerusalem Development Authority: NIS 3.4 million.' },
       outcome: { he: 'העירייה הקימה את פרויקט "שכונה צעירה", והרל"י תקצבה קהילות צעירות במסגרת תקציביה.', en: 'The municipality set up the “Young Neighborhood” project, and the Jerusalem Development Authority funded young communities within its budgets.' },
     },
     adoptedBy: { he: 'מוסד בפרויקט העירוני "שכונה צעירה"', en: 'Institutionalized in the municipal “Young Neighborhood” project' },
-    todo: ['נדרש לאמת: שנות התקציב של הסכם "עושים שכונה" (3.4 מיליון ש"ח)', 'נדרש להשלים: נתוני הגירה לשכונות (מקור ושנים) – כרגע מוצג כהערכת העמותה'],
+    todo: ['נדרש לאמת: שנות התקציב של הסכם "עושים שכונה" (3.4 מיליון ש"ח)', 'נדרש להשלים: נתוני הגירה לשכונות (מקור ושנים) - כרגע מוצג כהערכת העמותה'],
   },
   {
     slug: 'professional-networks',
     kind: 'program',
     name: { he: 'רשתות מקצועיות', en: 'Professional Networks' },
-    years: { he: '2015–2017', en: '2015–2017' },
+    years: { he: '2015-2017', en: '2015-2017' },
     status: { he: 'הושלם', en: 'Completed' },
     image: 'opening-crowd',
     imageAlt: {
@@ -317,12 +317,12 @@ export const projects: Project[] = [
     summary: { he: 'רשתות מקצועיות לעובדי ממשלה צעירים, משפטנים, חוקרים, רופאים ואמנים בירושלים.', en: 'Professional networks for young civil servants, lawyers, researchers, doctors and artists in Jerusalem.' },
     body: {
       he: [
-        'בשנים 2015–2017 הקימה העמותה רשתות מקצועיות לצעירים שעובדים בירושלים. העבודה התבססה על גישתו של פרופ׳ ריצ׳רד פלורידה, שלפיה ערים מצליחות למשוך ולהשאיר אנשים העוסקים במקצועות יצירתיים ובידע.',
+        'בשנים 2015-2017 הקימה העמותה רשתות מקצועיות לצעירים שעובדים בירושלים. העבודה התבססה על גישתו של פרופ׳ ריצ׳רד פלורידה, שלפיה ערים מצליחות למשוך ולהשאיר אנשים העוסקים במקצועות יצירתיים ובידע.',
         'הוקמו רשתות לעובדי מדינה צעירים, משפטנים, חוקרים ודוקטורנטים, רופאים ואמנים. הרשתות קיימו מפגשים ואירועים כמו "מנכ"לים על הבר" ו"משפטנים על הבר", כנסים שנתיים בנושא ממשל, בר זמני בקריית הממשלה ותוכנית הרדיו "מקדמיה".',
         'הרשתות קידמו גם פתרונות מעשיים לחברים בהן, כמו קבוצות רכישה לדיור ומעונות יום.',
       ],
       en: [
-        'In 2015–2017 New Spirit set up professional networks for young people working in Jerusalem. The work drew on Prof. Richard Florida’s approach, according to which successful cities attract and retain people working in creative and knowledge professions.',
+        'In 2015-2017 New Spirit set up professional networks for young people working in Jerusalem. The work drew on Prof. Richard Florida’s approach, according to which successful cities attract and retain people working in creative and knowledge professions.',
         'Networks were set up for young civil servants, lawyers, researchers and PhD candidates, doctors and artists. They held meetups and events such as “CEOs at the Bar” and “Lawyers at the Bar”, annual governance conferences, a pop-up bar in the government precinct and the radio show “Makdemia”.',
         'The networks also advanced practical solutions for their members, such as housing purchase groups and day-care.',
       ],
@@ -336,7 +336,7 @@ export const projects: Project[] = [
   {
     slug: 'maase-ir',
     kind: 'program',
-    name: { he: 'מעשה עיר – מרחב ציבורי', en: 'Maase Ir – Placemaking' },
+    name: { he: 'מעשה עיר - מרחב ציבורי', en: 'Maase Ir - Placemaking' },
     years: { he: 'פרויקט רב-שנתי', en: 'Multi-year project' },
     status: { he: 'בשיתוף חברת עדן', en: 'With the Eden Company' },
     image: 'muralist',

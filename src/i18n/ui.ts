@@ -47,7 +47,7 @@ export const ui = {
     readMore: 'להמשך קריאה',
     backToProjects: 'חזרה לכל הפרויקטים',
     footerAbout:
-      'רוח חדשה – מעבדה לפיתוח עירוני. עמותה ירושלמית שמאז 2003 מפתחת ומפעילה מיזמים עירוניים עם רשויות, משרדי ממשלה, יזמים וקרנות, בתחומי הנכסים, המסחר, התעסוקה והקהילה.',
+      'רוח חדשה - מעבדה לפיתוח עירוני. עמותה ירושלמית שמאז 2003 מפתחת ומפעילה מיזמים עירוניים עם רשויות, משרדי ממשלה, יזמים וקרנות, בתחומי הנכסים, המסחר, התעסוקה והקהילה.',
     footerNav: 'ניווט',
     footerLegal: 'מידע ונגישות',
     press: 'כתבו עלינו',
@@ -86,7 +86,7 @@ export const ui = {
     readMore: 'Read more',
     backToProjects: 'Back to all projects',
     footerAbout:
-      'New Spirit – an urban development lab. A Jerusalem non-profit that since 2003 has developed and run urban projects with local authorities, government ministries, developers and foundations, in properties, commerce, employment and community.',
+      'New Spirit - an urban development lab. A Jerusalem non-profit that since 2003 has developed and run urban projects with local authorities, government ministries, developers and foundations, in properties, commerce, employment and community.',
     footerNav: 'Navigate',
     footerLegal: 'Information & Accessibility',
     press: 'Press',

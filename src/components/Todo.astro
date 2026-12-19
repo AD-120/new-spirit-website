@@ -1,6 +1,6 @@
 ---
 /**
- * סימון פנימי להשלמת מידע. מוצג רק בסביבת הפיתוח (npm run dev) – לא נכנס לאתר המפורסם (npm run build).
+ * סימון פנימי להשלמת מידע. מוצג רק בסביבת הפיתוח (npm run dev) - לא נכנס לאתר המפורסם (npm run build).
  */
 interface Props { items?: (string | undefined)[]; text?: string }
 const { items = [], text } = Astro.props;
@@ -9,7 +9,7 @@ const show = import.meta.env.DEV && list.length > 0;
 ---
 {show && (
   <aside lang="he" dir="rtl" style="margin-block:1rem;padding:0.8rem 1rem;border:2px dashed #b13636;background:#fff4f2;color:#5a1a1a;border-radius:8px;font-size:0.9rem;text-align:start">
-    <strong>לצוות בלבד – לא מוצג באתר:</strong>
+    <strong>לצוות בלבד - לא מוצג באתר:</strong>
     <ul style="margin:0.3rem 0 0;padding-inline-start:1.2rem">{list.map((t) => <li>[{t}]</li>)}</ul>
   </aside>
 )}

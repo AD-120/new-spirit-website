@@ -11,7 +11,7 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
 <header class="site-header" data-header>
   <div class="wrap site-header__bar">
     <a href={href(lang, '/')} class="brand">
-      <img src={`${base}/logo-dark.png`} alt={lang === 'he' ? 'רוח חדשה ירושלים – לדף הבית' : 'New Spirit Jerusalem – home'} width="547" height="213" />
+      <img src={`${base}/logo-dark.png`} alt={lang === 'he' ? 'רוח חדשה ירושלים - לדף הבית' : 'New Spirit Jerusalem - home'} width="547" height="213" />
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
@@ -28,7 +28,7 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
         ))}
       </ul>
       <div class="site-nav__actions">
-        <a class="lang-switch" href={href(other, current)} lang={other} hreflang={other}>{s.switchLang}<span class="visually-hidden"> – {s.switchLangLabel}</span></a>
+        <a class="lang-switch" href={href(other, current)} lang={other} hreflang={other}>{s.switchLang}<span class="visually-hidden"> - {s.switchLangLabel}</span></a>
       </div>
     </nav>
   </div>

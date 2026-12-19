@@ -1,5 +1,5 @@
 /* =========================================================
-   New Spirit – design system
+   New Spirit - design system
    Colors from the existing brand (logo teal, blue, red).
    All text/background pairs meet WCAG 2.1 AA (IS 5568).
    Logical CSS properties (inline-start/end) → works for RTL and LTR.
@@ -13,13 +13,13 @@
   --line: #d9d3c7;
   --white: #ffffff;
 
-  --teal: #39a4ad;        /* brand – decorative only */
-  --cobalt: #316BF3;      /* breaker – fills & buttons (white text 4.6:1), large numbers */
+  --teal: #39a4ad;        /* brand - decorative only */
+  --cobalt: #316BF3;      /* breaker - fills & buttons (white text 4.6:1), large numbers */
   --cobalt-700: #1D4ED8;  /* cobalt text & links on light (6.7:1) */
-  --cobalt-100: #E4E9FF;  /* cobalt tint – tags & soft cards */
+  --cobalt-100: #E4E9FF;  /* cobalt tint - tags & soft cards */
   --blue: #185c9e;        /* 6.9:1 on white */
   --red: #b13636;         /* 5.7:1 on white */
-  --sun: #f3b63a;         /* highlight – always with ink text */
+  --sun: #f3b63a;         /* highlight - always with ink text */
   --magenta: #b8236a;
 
   --focus: #f3b63a;
@@ -116,7 +116,7 @@ a:hover { text-decoration-thickness: 2px; }
 .prose { max-width: 68ch; }
 .prose p { font-size: var(--fs-1); line-height: 1.75; }
 
-/* Label heading – bold black tag (inspired by Social Space) */
+/* Label heading - bold black tag (inspired by Social Space) */
 .label {
   display: inline-block; background: var(--ink); color: var(--white);
   font-weight: 900; font-size: 0.95rem; letter-spacing: 0.02em;
@@ -151,7 +151,7 @@ a:hover { text-decoration-thickness: 2px; }
 figure { margin: 0; }
 figcaption { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.6rem; }
 
-/* sticker – rotated circular badge (inspired by Tarbut Movement) */
+/* sticker - rotated circular badge (inspired by Tarbut Movement) */
 .sticker {
   position: absolute; display: grid; place-items: center; text-align: center;
   width: clamp(110px, 14vw, 150px); aspect-ratio: 1; border-radius: 50%;

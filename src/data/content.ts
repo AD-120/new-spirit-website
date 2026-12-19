@@ -3,7 +3,7 @@ import type { L } from './projects';
 
 /**
  * נתון מוצג: ערך, הסבר, תקופה ומקור.
- * todo = נתון שעדיין חסר – מוצג רק בסביבת הפיתוח (npm run dev) כסימון להשלמה, לא באתר המפורסם.
+ * todo = נתון שעדיין חסר - מוצג רק בסביבת הפיתוח (npm run dev) כסימון להשלמה, לא באתר המפורסם.
  */
 export interface Stat { value: string; label: L; period: L; source: L }
 export interface PendingStat { todo: string }
@@ -13,13 +13,13 @@ export const stats: Stat[] = [
   {
     value: '23',
     label: { he: 'שנות פעילות בירושלים', en: 'years of work in Jerusalem' },
-    period: { he: '2003–2026', en: '2003–2026' },
+    period: { he: '2003-2026', en: '2003-2026' },
     source: { he: 'העמותה', en: 'New Spirit' },
   },
   {
     value: '2,500',
     label: { he: 'מ"ר בבית אליאנס, שבהם עבדו 130 יוצרים ועסקים', en: 'm² at Beit Alliance, home to 130 creators and businesses' },
-    period: { he: '2016–2023', en: '2016–2023' },
+    period: { he: '2016-2023', en: '2016-2023' },
     source: { he: 'נתוני העמותה', en: 'New Spirit data' },
   },
   {
@@ -31,18 +31,18 @@ export const stats: Stat[] = [
   {
     value: '×5',
     label: { he: 'גידול בתקציב הצעירים של עיריית ירושלים', en: 'growth in the Jerusalem Municipality’s budget for young adults' },
-    period: { he: '2008–2014', en: '2008–2014' },
+    period: { he: '2008-2014', en: '2008-2014' },
     source: { he: 'נתוני העמותה', en: 'New Spirit data' },
   },
   {
     value: '~50',
     label: { he: 'קהילות וקבוצות של צעירים בשכונות, עם כ-700 משתתפים', en: 'young communities and groups in neighborhoods, with about 700 participants' },
-    period: { he: '2007–2016', en: '2007–2016' },
+    period: { he: '2007-2016', en: '2007-2016' },
     source: { he: 'נתוני העמותה', en: 'New Spirit data' },
   },
 ];
 
-/** נתוני מאקרו שחסרים – מוצגים רק בסביבת הפיתוח */
+/** נתוני מאקרו שחסרים - מוצגים רק בסביבת הפיתוח */
 export const pendingStats: PendingStat[] = [
   { todo: 'נדרש להשלים: סך השטח במ"ר של כל הנכסים שהושמשו (תקופה ומקור)' },
   { todo: 'נדרש להשלים: מספר העסקים והיוצרים שפעלו במתחמים (תקופה ומקור)' },
@@ -51,10 +51,10 @@ export const pendingStats: PendingStat[] = [
   { todo: 'נדרש לאמת: נתון תקציב הצעירים פי 5 מול נתוני העירייה' },
 ];
 
-/** ציר התפתחות – שלושה שלבים */
+/** ציר התפתחות - שלושה שלבים */
 export const stages: { years: string; title: L; text: L }[] = [
   {
-    years: '2003–2014',
+    years: '2003-2014',
     title: { he: 'צעירים, תעסוקה וקהילה', en: 'Young adults, employment and community' },
     text: {
       he: 'פעילות לחיזוק מרכז ירושלים ולהשארת צעירים בעיר: קהילות בשכונות, תוכנית התמחויות לסטודנטים ורשתות מקצועיות. חלק מהתוכניות הועברו לעירייה, לרשות לפיתוח ירושלים ולקרן רוטשילד-קיסריה.',
@@ -62,7 +62,7 @@ export const stages: { years: string; title: L; text: L }[] = [
     },
   },
   {
-    years: '2015–2023',
+    years: '2015-2023',
     title: { he: 'מתחמים, מבנים ורחובות מסחריים', en: 'Hubs, buildings and commercial streets' },
     text: {
       he: 'הפעלת מבנים ריקים בשימוש ביניים, בהסכם עם בעלי הנכסים: בית אליאנס, בית רוח חדשה ביפו 161 והמפעל, וחלל העבודה ריסטריט במרכז העיר.',
@@ -70,7 +70,7 @@ export const stages: { years: string; title: L; text: L }[] = [
     },
   },
   {
-    years: '2024–2026',
+    years: '2024-2026',
     title: { he: 'ארבעה תחומי פעילות', en: 'Four areas of work' },
     text: {
       he: 'פעילות בתחומי הנכסים, המסחר, התעסוקה והקהילה, ועבודה עם רשויות בירושלים ומחוצה לה. המפעל ממשיך לפעול כחלק מהעמותה.',
@@ -89,7 +89,7 @@ export const timeline: { years: string; title: L; text: L }[] = [
     },
   },
   {
-    years: '2003–2008',
+    years: '2003-2008',
     title: { he: 'פרויקט המתמחים', en: 'The Interns Project' },
     text: {
       he: 'שיבוץ סטודנטים בהתמחויות אצל מעסיקים בירושלים. התוכנית הורחבה לתוכנית ארצית, והפעלתה הועברה בהדרגה לקרן רוטשילד-קיסריה ("הדבר הבא").',
@@ -97,7 +97,7 @@ export const timeline: { years: string; title: L; text: L }[] = [
     },
   },
   {
-    years: '2007–2014',
+    years: '2007-2014',
     title: { he: 'קהילות בשכונות ועבודה מול העירייה', en: 'Neighborhood communities and work with the municipality' },
     text: {
       he: 'הקמת קהילות צעירים בשכונות ומיזם "עושים שכונה" עם הרשות לפיתוח ירושלים. באותן שנים הקימה עיריית ירושלים רשות צעירים ומרכז צעירים, הגדילה את תקציב הצעירים והקימה את פרויקט "שכונה צעירה".',
@@ -105,15 +105,15 @@ export const timeline: { years: string; title: L; text: L }[] = [
     },
   },
   {
-    years: '2015–2018',
+    years: '2015-2018',
     title: { he: 'מבנים ומתחמי עבודה', en: 'Buildings and workspaces' },
     text: {
-      he: 'המפעל נפתח בבית היסטורי בבעלות העירייה (2015). בית אליאנס – 2,500 מ"ר בשוק מחנה יהודה, בהסכם עם JTLV (2016). ריסטריט במרכז העיר (2018).',
-      en: 'HaMiffal opens in a municipally owned historic house (2015). Beit Alliance – 2,500 m² in Mahane Yehuda market, by agreement with JTLV (2016). RE:STREET downtown (2018).',
+      he: 'המפעל נפתח בבית היסטורי בבעלות העירייה (2015). בית אליאנס - 2,500 מ"ר בשוק מחנה יהודה, בהסכם עם JTLV (2016). ריסטריט במרכז העיר (2018).',
+      en: 'HaMiffal opens in a municipally owned historic house (2015). Beit Alliance - 2,500 m² in Mahane Yehuda market, by agreement with JTLV (2016). RE:STREET downtown (2018).',
     },
   },
   {
-    years: '2021–2023',
+    years: '2021-2023',
     title: { he: 'יפו 161 והעברת הפעלה', en: '161 Jaffa St. and handovers' },
     text: {
       he: 'בית רוח חדשה נפתח במתחם שערי צדק ההיסטורי, בהסכם עם ישראל קנדה. ב-2023 עברה הפעלת יפו 161 למרחב החברתי, וריסטריט עבר לניהול קרן ליכטאג. הפעילות בבית אליאנס הסתיימה לקראת שיפוץ המבנה.',
@@ -121,7 +121,7 @@ export const timeline: { years: string; title: L; text: L }[] = [
     },
   },
   {
-    years: '2024–2026',
+    years: '2024-2026',
     title: { he: 'ירושלים ומחוצה לה', en: 'Jerusalem and beyond' },
     text: {
       he: 'המפעל פועל כחלק מהעמותה. רוח חדשה מפתחת מיזמים חדשים בירושלים ועובדת עם רשויות וגופים מקומיים בגליל העליון ובנגב המערבי.',
@@ -134,7 +134,7 @@ export const timeline: { years: string; title: L; text: L }[] = [
 export const policyWins: { title: L; text: L; todo?: string }[] = [
   {
     title: { he: 'רשות הצעירים של עיריית ירושלים', en: 'The Jerusalem Municipality’s Youth Authority' },
-    text: { he: 'עיריית ירושלים הקימה רשות שאחראית על תחום הצעירים בעיר. רוח חדשה קידמה את הנושא מול העירייה, ומייסדיה כיהנו באותן שנים בתפקידים בה – ניר ברקת כראש העיר ויקיר שגב כמחזיק תיק הצעירים.', en: 'The Jerusalem Municipality set up an authority responsible for young adults in the city. New Spirit promoted the issue with the municipality, and its founders held municipal roles in those years – Nir Barkat as mayor and Yakir Segev as council member responsible for young adults.' },
+    text: { he: 'עיריית ירושלים הקימה רשות שאחראית על תחום הצעירים בעיר. רוח חדשה קידמה את הנושא מול העירייה, ומייסדיה כיהנו באותן שנים בתפקידים בה - ניר ברקת כראש העיר ויקיר שגב כמחזיק תיק הצעירים.', en: 'The Jerusalem Municipality set up an authority responsible for young adults in the city. New Spirit promoted the issue with the municipality, and its founders held municipal roles in those years - Nir Barkat as mayor and Yakir Segev as council member responsible for young adults.' },
     todo: 'נדרש לאמת: שנת הקמת רשות הצעירים',
   },
   {
@@ -144,7 +144,7 @@ export const policyWins: { title: L; text: L; todo?: string }[] = [
   },
   {
     title: { he: 'תקציב הצעירים העירוני גדל פי 5', en: 'Municipal youth budget grew fivefold' },
-    text: { he: 'תקציב העירייה לתחום הצעירים גדל פי חמישה בשנים 2008–2014. רוח חדשה הייתה אחד הגופים שקידמו את תחום הצעירים בעיר.', en: 'The municipality’s budget for young adults grew fivefold in 2008–2014. New Spirit was one of the bodies that promoted youth issues in the city.' },
+    text: { he: 'תקציב העירייה לתחום הצעירים גדל פי חמישה בשנים 2008-2014. רוח חדשה הייתה אחד הגופים שקידמו את תחום הצעירים בעיר.', en: 'The municipality’s budget for young adults grew fivefold in 2008-2014. New Spirit was one of the bodies that promoted youth issues in the city.' },
   },
   {
     title: { he: 'מיסוד "שכונה צעירה"', en: 'Institutionalizing “Young Neighborhood”' },
@@ -175,25 +175,25 @@ export interface PressItem {
 /**
  * כתבות. TODO: להוסיף כתבות עדכניות (דה-מרקר, כלכליסט, גלובס) על בית אליאנס, יפו 161, ריסטריט, תעסוקה או הגירת צעירים.
  */
-export const pressTodo = 'נדרש להשלים: 3–4 כתבות עדכניות (אחרי 2020) על פיתוח עירוני, תעסוקה, צעירים או המתחמים';
+export const pressTodo = 'נדרש להשלים: 3-4 כתבות עדכניות (אחרי 2020) על פיתוח עירוני, תעסוקה, צעירים או המתחמים';
 
 export const press: PressItem[] = [
   { outlet: { he: 'וואלה', en: 'Walla' }, date: { he: 'ינואר 2017', en: 'January 2017' }, title: '"להפוך את ירושלים לעיר בירה שדומה לוושינגטון"', lang: 'he', url: 'https://finance.walla.co.il/item/3029030', featured: true },
   { outlet: { he: 'Xnet (ynet)', en: 'Xnet (ynet)' }, date: { he: 'דצמבר 2016', en: 'December 2016' }, title: 'הבניינים הטובים של 2016 בישראל: תרבות לפני מזומנים בבית "אליאנס"', lang: 'he', url: 'https://xnet.ynet.co.il/articles/0,7340,L-4895209,00.html', featured: true },
-  { outlet: { he: 'TheMarker', en: 'TheMarker' }, date: { he: 'מרץ 2012', en: 'March 2012' }, title: '"תארגנו לנו מחיר – ונביא אנשים": כך יוצרים לעצמם צעירים דיור בר השגה', lang: 'he', url: 'https://www.themarker.com/1.1660196', featured: true },
+  { outlet: { he: 'TheMarker', en: 'TheMarker' }, date: { he: 'מרץ 2012', en: 'March 2012' }, title: '"תארגנו לנו מחיר - ונביא אנשים": כך יוצרים לעצמם צעירים דיור בר השגה', lang: 'he', url: 'https://www.themarker.com/1.1660196', featured: true },
   { outlet: { he: 'כלכליסט', en: 'Calcalist' }, date: { he: 'ספטמבר 2009', en: 'September 2009' }, title: '"ירושלים היא לא רק דת"', lang: 'he', url: 'https://www.calcalist.co.il/articles/0,7340,L-3360476,00.html' },
   { outlet: { he: 'nrg / מקור ראשון', en: 'nrg / Makor Rishon' }, date: { he: 'מאי 2017', en: 'May 2017' }, title: '"בית החולמים" הפך את הקהילות היוצרות בירושלים למציאות', lang: 'he', url: 'https://www.makorrishon.co.il/nrg/online/1/ART2/879/440.html' },
   { outlet: { he: 'אייס', en: 'ice' }, date: { he: 'מרץ 2016', en: 'March 2016' }, title: 'עד שהתכניות ייצאו לדרך: יזמים תרמו זמנית מתחם בירושלים', lang: 'he', url: 'https://www.ice.co.il/media/news/article/426104', featured: true },
-  { outlet: { he: 'מגזין מוזיאון ישראל', en: 'Israel Museum Magazine' }, date: { he: '', en: '' }, title: 'בית ריק – המפעל: אמנות כמחוללת ציבוריות (נטע מייזלס)', lang: 'he', url: 'https://museum.imj.org.il/magazine/?p=5196' },
+  { outlet: { he: 'מגזין מוזיאון ישראל', en: 'Israel Museum Magazine' }, date: { he: '', en: '' }, title: 'בית ריק - המפעל: אמנות כמחוללת ציבוריות (נטע מייזלס)', lang: 'he', url: 'https://museum.imj.org.il/magazine/?p=5196' },
   { outlet: { he: 'פורטפוליו', en: 'Portfolio' }, date: { he: 'ספטמבר 2017', en: 'September 2017' }, title: 'המפעל: בית ריק מלא בלב ירושלים', lang: 'he', url: 'https://www.prtfl.co.il/archives/97225' },
 ];
 
 /**
- * שותפים – לפי תפקיד.
+ * שותפים - לפי תפקיד.
  * group: public = גופים ציבוריים · owners = יזמים ובעלי נכסים · funders = קרנות ושותפים פילנתרופיים · orgs = ארגונים שותפים ומפעילים
  * logo: קובץ ב-public/partners/. בלי לוגו מוצג שם השותף.
  * featured: מוצג ברצועה בדף הבית.
- * מקור הרשימה: "קורות חיים ועשייה – עמותת רוח חדשה (מעודכן 2026)" (שותפים ותורמים), ומקרי הבוחן באתר.
+ * מקור הרשימה: "קורות חיים ועשייה - עמותת רוח חדשה (מעודכן 2026)" (שותפים ותורמים), ומקרי הבוחן באתר.
  */
 export type PartnerGroup = 'public' | 'owners' | 'funders' | 'orgs';
 export interface PartnerOrg { name: L; group: PartnerGroup; url?: string; logo?: string; logoEn?: string; featured?: boolean; todo?: string }

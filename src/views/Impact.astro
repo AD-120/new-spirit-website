@@ -29,17 +29,17 @@ interface Group { id: string; years: string; title: string; tiles: Tile[]; todo:
 
 const groups: Group[] = he ? [
   {
-    id: 'hubs', years: '2015–2026', title: 'מתחמים ונכסים',
+    id: 'hubs', years: '2015-2026', title: 'מתחמים ונכסים',
     tiles: [
-      { tone: 'yellow', v: '2,500', l: 'מ"ר בבית אליאנס, בשוק מחנה יהודה', meta: '2016–2023 · לפרויקט · נתוני העמותה', wide: true,
+      { tone: 'yellow', v: '2,500', l: 'מ"ר בבית אליאנס, בשוק מחנה יהודה', meta: '2016-2023 · לפרויקט · נתוני העמותה', wide: true,
         minis: [{ v: '130', l: 'יוצרים ועסקים קבועים' }, { v: '7', l: 'סטודיואים' }, { v: '~80', l: 'אירועי תרבות בשנה' }] },
-      { tone: 'light', v: '3', l: 'מבנים שהפעלנו', meta: '2015–2026 · מצטבר · נתוני העמותה',
-        chips: ['בית אליאנס', 'בית רוח חדשה – יפו 161', 'המפעל'] },
-      { tone: 'cobalt', v: '3', l: 'פרויקטים שממשיכים לפעול בידי גוף אחר או כמוסד קבע', meta: '2023–2026 · מצטבר · נתוני העמותה', full: true,
+      { tone: 'light', v: '3', l: 'מבנים שהפעלנו', meta: '2015-2026 · מצטבר · נתוני העמותה',
+        chips: ['בית אליאנס', 'בית רוח חדשה - יפו 161', 'המפעל'] },
+      { tone: 'cobalt', v: '3', l: 'פרויקטים שממשיכים לפעול בידי גוף אחר או כמוסד קבע', meta: '2023-2026 · מצטבר · נתוני העמותה', full: true,
         chips: ['יפו 161 ← המרחב החברתי', 'ריסטריט ← קרן ליכטאג', 'המפעל ← מוסד קבע'] },
     ],
     todo: [
-      'נדרש להשלים: סך השטח במ"ר של כל הנכסים שהושמשו (מצטבר, 2015–2026)',
+      'נדרש להשלים: סך השטח במ"ר של כל הנכסים שהושמשו (מצטבר, 2015-2026)',
       'נדרש להשלים: מספר היוצרים והעסקים הפעילים במתחמים ובריסטריט (לציין אם שנתי או מצטבר)',
       'נדרש להשלים: מספר המבקרים השנתי (לפי מתחם ושנה)',
       'נדרש להשלים: היקף התקציבים שהושקעו בפרויקטים (לפי פרויקט ותקופה)',
@@ -47,16 +47,16 @@ const groups: Group[] = he ? [
     ],
   },
   {
-    id: 'young', years: '2003–2016', title: 'צעירים, תעסוקה וקהילה',
+    id: 'young', years: '2003-2016', title: 'צעירים, תעסוקה וקהילה',
     tiles: [
       { tone: 'light', v: '65%', l: 'מבוגרי פרויקט המתמחים נשארו לגור בירושלים לפחות שנה אחרי התואר', meta: 'שנות הפעלת התוכנית בידי העמותה · נתוני העמותה (סיכום פעילות, 2015)', wide: true,
         bars: [{ label: 'בוגרי פרויקט המתמחים', value: 65, text: '65%' }, { label: 'כלל הסטודנטים בעיר', value: 38, text: 'כ-38%', muted: true }],
         minis: [{ v: '2,000+', l: 'בוגרים שובצו בהתמחויות' }] },
-      { tone: 'dark', v: '×5', l: 'גידול בתקציב הצעירים של עיריית ירושלים', meta: '2008–2014 · שינוי לאורך התקופה · נתוני העמותה',
+      { tone: 'dark', v: '×5', l: 'גידול בתקציב הצעירים של עיריית ירושלים', meta: '2008-2014 · שינוי לאורך התקופה · נתוני העמותה',
         bars: [{ label: '2008', value: 20, text: 'בסיס', muted: true }, { label: '2014', value: 100, text: 'פי 5' }] },
-      { tone: 'cobalt', v: '~50', l: 'קהילות וקבוצות של צעירים בשכונות', meta: '2007–2016 · מצטבר · נתוני העמותה',
+      { tone: 'cobalt', v: '~50', l: 'קהילות וקבוצות של צעירים בשכונות', meta: '2007-2016 · מצטבר · נתוני העמותה',
         minis: [{ v: '~700', l: 'משתתפים' }] },
-      { tone: 'yellow', v: '3.4', l: 'מיליון ש"ח – תקציב מיזם "עושים שכונה", עם הרשות לפיתוח ירושלים', meta: 'לפי הסכם ההתקשרות · לפרויקט · הסכם הרל"י–רוח חדשה', wide: true },
+      { tone: 'yellow', v: '3.4', l: 'מיליון ש"ח - תקציב מיזם "עושים שכונה", עם הרשות לפיתוח ירושלים', meta: 'לפי הסכם ההתקשרות · לפרויקט · הסכם הרל"י-רוח חדשה', wide: true },
     ],
     todo: [
       'נדרש לאמת: שנת המדידה ושיטת המדידה של נתון ה-65% ונתון ההשוואה (38%)',
@@ -66,28 +66,28 @@ const groups: Group[] = he ? [
   },
 ] : [
   {
-    id: 'hubs', years: '2015–2026', title: 'Hubs and properties',
+    id: 'hubs', years: '2015-2026', title: 'Hubs and properties',
     tiles: [
-      { tone: 'yellow', v: '2,500', l: 'm² at Beit Alliance, in Mahane Yehuda market', meta: '2016–2023 · Single project · New Spirit data', wide: true,
+      { tone: 'yellow', v: '2,500', l: 'm² at Beit Alliance, in Mahane Yehuda market', meta: '2016-2023 · Single project · New Spirit data', wide: true,
         minis: [{ v: '130', l: 'resident creators and businesses' }, { v: '7', l: 'studios' }, { v: '~80', l: 'cultural events a year' }] },
-      { tone: 'light', v: '3', l: 'buildings we ran', meta: '2015–2026 · Cumulative · New Spirit data',
-        chips: ['Beit Alliance', 'Beit Ruach Hadasha – 161 Jaffa', 'HaMiffal'] },
-      { tone: 'cobalt', v: '3', l: 'projects that continue under another body or as a permanent institution', meta: '2023–2026 · Cumulative · New Spirit data', full: true,
+      { tone: 'light', v: '3', l: 'buildings we ran', meta: '2015-2026 · Cumulative · New Spirit data',
+        chips: ['Beit Alliance', 'Beit Ruach Hadasha - 161 Jaffa', 'HaMiffal'] },
+      { tone: 'cobalt', v: '3', l: 'projects that continue under another body or as a permanent institution', meta: '2023-2026 · Cumulative · New Spirit data', full: true,
         chips: ['161 Jaffa → Social Space', 'RE:STREET → Leichtag Foundation', 'HaMiffal → permanent'] },
     ],
     todo: [],
   },
   {
-    id: 'young', years: '2003–2016', title: 'Young adults, employment and community',
+    id: 'young', years: '2003-2016', title: 'Young adults, employment and community',
     tiles: [
       { tone: 'light', v: '65%', l: 'of Interns Project graduates were still living in Jerusalem at least a year after graduating', meta: 'Years New Spirit ran the program · New Spirit data (activity summary, 2015)', wide: true,
         bars: [{ label: 'Interns Project graduates', value: 65, text: '65%' }, { label: 'All students in the city', value: 38, text: 'about 38%', muted: true }],
         minis: [{ v: '2,000+', l: 'graduates placed in internships' }] },
-      { tone: 'dark', v: '×5', l: 'growth in the Jerusalem Municipality’s budget for young adults', meta: '2008–2014 · Change over the period · New Spirit data',
+      { tone: 'dark', v: '×5', l: 'growth in the Jerusalem Municipality’s budget for young adults', meta: '2008-2014 · Change over the period · New Spirit data',
         bars: [{ label: '2008', value: 20, text: 'baseline', muted: true }, { label: '2014', value: 100, text: 'fivefold' }] },
-      { tone: 'cobalt', v: '~50', l: 'young communities and groups in neighborhoods', meta: '2007–2016 · Cumulative · New Spirit data',
+      { tone: 'cobalt', v: '~50', l: 'young communities and groups in neighborhoods', meta: '2007-2016 · Cumulative · New Spirit data',
         minis: [{ v: '~700', l: 'participants' }] },
-      { tone: 'yellow', v: '3.4', l: 'million NIS – budget of the “Osim Shchuna” initiative, with the Jerusalem Development Authority', meta: 'Per the agreement · Single project · JDA–New Spirit agreement', wide: true },
+      { tone: 'yellow', v: '3.4', l: 'million NIS - budget of the “Osim Shchuna” initiative, with the Jerusalem Development Authority', meta: 'Per the agreement · Single project · JDA-New Spirit agreement', wide: true },
     ],
     todo: [],
   },
