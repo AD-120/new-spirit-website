@@ -27,10 +27,10 @@ export function neutralPath(pathname: string): string {
 }
 
 export const nav = [
-  { path: '/model/', he: 'מודלים ומתודולוגיה', en: 'Models & Methodology' },
+  { path: '/model/', he: 'מודל רוח חדשה', en: 'The New Spirit Model' },
   { path: '/projects/', he: 'מקרי בוחן ופרויקטים', en: 'Case Studies' },
-  { path: '/impact/', he: 'דאטה ושינוי מדיניות', en: 'Data & Policy Change' },
-  { path: '/about/', he: 'אודות, הנהלה וצור קשר', en: 'About, Leadership & Contact' },
+  { path: '/impact/', he: 'השפעה', en: 'Impact' },
+  { path: '/about/', he: 'אודות', en: 'About' },
 ] as const;
 
 export const ui = {

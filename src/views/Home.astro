@@ -21,56 +21,46 @@ const c = he ? {
   metaDesc: 'רוח חדשה – מעבדה לפיתוח עירוני. מאז 2003 אנחנו מפתחים ומפעילים מיזמים עירוניים עם רשויות, משרדי ממשלה, יזמים וקרנות: השמשת נכסים, החייאת רחובות ומרכזי מסחר, תעסוקה לצעירים ופיתוח קהילתי בשכונות.',
   heroTitle: 'פיתוח מרכזי ערים, כלכלה יצירתית וצמיחה דמוגרפית',
   heroSub: 'רוח חדשה – מעבדה לפיתוח עירוני',
-  heroLead: 'אנחנו עובדים עם רשויות מקומיות ושותפים כדי לפתח ולהפעיל מיזמים עירוניים בתחומי הנכסים, המסחר, התעסוקה והקהילה. בודקים יחד עם הרשות מה המקום צריך, מחברים את השותפים והמשאבים, מקימים ומפעילים את הפעילות – ומעבירים אותה לגוף שימשיך להפעיל אותה לאורך זמן.',
-  toModel: 'למודלים ולמתודולוגיה',
+  toModel: 'למודל רוח חדשה',
   toCases: 'למקרי הבוחן',
   partnersTitle: 'שותפים',
-  aboutLabel: 'מי אנחנו',
   aboutTitle: 'מיזמים עירוניים בירושלים מאז 2003',
   aboutText: [
     'רוח חדשה הוקמה ב-2003 בידי סטודנטים ואנשי עסקים ירושלמים, בתקופה שבה מרכז ירושלים התרוקן וצעירים עזבו את העיר.',
     'מאז פיתחנו והפעלנו מיזמים עם עיריית ירושלים, הרשות לפיתוח ירושלים, יזמי נדל"ן וקרנות: קהילות צעירים בשכונות, תוכנית התמחויות לסטודנטים, מתחמי עבודה ותרבות במבנים ריקים וחלל עבודה במרכז העיר. חלק מהמיזמים פועלים היום בידי העירייה, קרנות וארגונים שקיבלו את הפעלתם.',
   ],
-  aboutLink: 'אודות והנהלה',
+  aboutLink: 'אודות',
   statsTitle: 'נתונים מרכזיים',
-  axesLabel: 'ארבעה תחומי פעילות',
   axesTitle: 'תחומי הפעילות שלנו',
   axesLead: 'בכל מקום אנחנו בוחרים את התחומים המתאימים לצרכים שלו, ולעיתים משלבים כמה מהם.',
   axesLink: 'פירוט תחומי הפעילות ותהליך העבודה',
-  casesLabel: 'מקרי בוחן נבחרים',
   casesTitle: 'פרויקטים שהקמנו והפעלנו',
   casesLink: 'לכל מקרי הבוחן',
-  policyLabel: 'שינוי מדיניות',
   policyTitle: 'תוכניות שהפכו למדיניות עירונית',
   policyText: 'חלק מהתוכניות שהפעלנו אומצו בידי העירייה וגופים אחרים: עיריית ירושלים הקימה רשות צעירים ומרכז צעירים למשפחות, הגדילה את תקציב הצעירים ומיסדה את פרויקט "שכונה צעירה", ופרויקט המתמחים הורחב לתוכנית ארצית של קרן רוטשילד-קיסריה.',
-  policyLink: 'לדאטה ולשינוי המדיניות',
+  policyLink: 'להשפעה שלנו',
 } : {
   metaDesc: 'New Spirit – an urban development lab. Since 2003 we have developed and run urban projects with local authorities, government ministries, developers and foundations: activating properties, reviving streets and commercial centers, employment for young people and community development in neighborhoods.',
   heroTitle: 'City center development, creative economy and demographic growth',
   heroSub: 'New Spirit – an urban development lab',
-  heroLead: 'We work with local authorities and partners to develop and run urban projects in properties, commerce, employment and community. Together with the authority we assess what the place needs, bring partners and resources together, set up and run the activity – and hand it over to a body that will keep running it for the long term.',
-  toModel: 'Models & methodology',
+  toModel: 'The New Spirit Model',
   toCases: 'Case studies',
   partnersTitle: 'Partners',
-  aboutLabel: 'Who we are',
   aboutTitle: 'Urban projects in Jerusalem since 2003',
   aboutText: [
     'New Spirit was founded in 2003 by students and Jerusalem businesspeople, at a time when downtown Jerusalem had emptied and young people were leaving the city.',
     'Since then we have developed and run projects with the Jerusalem Municipality, the Jerusalem Development Authority, real-estate developers and foundations: young communities in neighborhoods, a student internship program, work and culture hubs in empty buildings and a downtown workspace. Some of these projects are now run by the municipality, foundations and organizations that took them over.',
   ],
-  aboutLink: 'About & leadership',
+  aboutLink: 'About',
   statsTitle: 'Key figures',
-  axesLabel: 'Four areas of work',
   axesTitle: 'Our areas of work',
   axesLead: 'In each place we choose the areas that fit its needs, and sometimes combine several of them.',
   axesLink: 'Our areas of work and how we work',
-  casesLabel: 'Selected case studies',
   casesTitle: 'Projects we set up and ran',
   casesLink: 'All case studies',
-  policyLabel: 'Policy change',
   policyTitle: 'Programs that became municipal policy',
   policyText: 'Some of the programs we ran were adopted by the municipality and other bodies: the Jerusalem Municipality set up a Youth Authority and a Youth Center for young families, increased its youth budget and institutionalized the “Young Neighborhood” project, and the Interns Project was expanded into a national Rothschild Caesarea Foundation program.',
-  policyLink: 'Data & policy change',
+  policyLink: 'Our impact',
 };
 ---
 <BaseLayout lang={lang} title={s.siteName} description={c.metaDesc}>
@@ -84,7 +74,6 @@ const c = he ? {
       <img class="hero__logo" src={`${base}/logo-white.png`} alt="" width="547" height="213" />
       <p class="hero__sub">{c.heroSub}</p>
       <h1 id="hero-title">{c.heroTitle}</h1>
-      <p class="hero__lead">{c.heroLead}</p>
       <div class="btn-row">
         <a class="btn btn--light" href={href(lang, '/model/')}>{c.toModel} <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href={href(lang, '/projects/')}>{c.toCases}</a>
@@ -104,7 +93,6 @@ const c = he ? {
   <section class="section" aria-labelledby="about-title">
     <div class="wrap grid grid-2">
       <div class="reveal">
-        <span class="label">{c.aboutLabel}</span>
         <h2 id="about-title">{c.aboutTitle}</h2>
         {c.aboutText.map((p) => <p class="lead">{p}</p>)}
         <a class="btn btn--primary" href={href(lang, '/about/')}>{c.aboutLink} <span class="arrow" aria-hidden="true">→</span></a>
@@ -117,9 +105,9 @@ const c = he ? {
   </section>
 
   <!-- STATS -->
-  <section class="section section--ink" aria-labelledby="stats-title">
+  <section class="section section--blue" aria-labelledby="stats-title">
     <div class="wrap">
-      <h2 id="stats-title" class="label">{c.statsTitle}</h2>
+      <h2 id="stats-title">{c.statsTitle}</h2>
       <ul class="stats" role="list">
         {stats.map((st) => (
           <li class="stat">
@@ -136,7 +124,6 @@ const c = he ? {
   <!-- AXES -->
   <section class="section" aria-labelledby="axes-title">
     <div class="wrap">
-      <span class="label">{c.axesLabel}</span>
       <h2 id="axes-title">{c.axesTitle}</h2>
       <p class="lead">{c.axesLead}</p>
       <ol class="pillars" role="list">
@@ -155,7 +142,6 @@ const c = he ? {
   <!-- CASES -->
   <section class="section section--sand" aria-labelledby="cases-title">
     <div class="wrap">
-      <span class="label">{c.casesLabel}</span>
       <h2 id="cases-title">{c.casesTitle}</h2>
       <div class="grid grid-3">
         {cases.map((p) => <ProjectCard lang={lang} project={p} />)}
@@ -168,7 +154,6 @@ const c = he ? {
   <section class="section" aria-labelledby="policy-title">
     <div class="wrap grid grid-2">
       <div>
-        <span class="label">{c.policyLabel}</span>
         <h2 id="policy-title">{c.policyTitle}</h2>
       </div>
       <div>

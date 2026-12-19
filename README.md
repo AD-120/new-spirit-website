@@ -11,10 +11,10 @@
 | עמוד | עברית | English |
 |---|---|---|
 | דף הבית | `/` | `/en/` |
-| מודלים ומתודולוגיה | `/model/` | `/en/model/` |
+| מודל רוח חדשה | `/model/` | `/en/model/` |
 | מקרי בוחן ופרויקטים (+ עמוד לכל פרויקט) | `/projects/…` | `/en/projects/…` |
-| דאטה ושינוי מדיניות | `/impact/` | `/en/impact/` |
-| אודות, הנהלה וצור קשר | `/about/` | `/en/about/` |
+| השפעה | `/impact/` | `/en/impact/` |
+| אודות | `/about/` | `/en/about/` |
 | כתבו עלינו (ארכיון, מקושר מהפוטר) | `/press/` | `/en/press/` |
 | הצהרת נגישות | `/accessibility/` | `/en/accessibility/` |
 | מדיניות פרטיות | `/privacy/` | `/en/privacy/` |

@@ -130,49 +130,34 @@ export const timeline: { years: string; title: L; text: L }[] = [
   },
 ];
 
-/**
- * שינויי מדיניות שהעמותה סייעה לקדם.
- * period = שנה/תקופה, change = מה השתנה, role = חלקה של רוח חדשה והשותפים.
- */
-export const policyWins: { title: L; period: L; change: L; role: L; todo?: string }[] = [
+/** שינויי מדיניות שהעמותה סייעה לקדם: כותרת ומה נעשה. */
+export const policyWins: { title: L; text: L; todo?: string }[] = [
   {
     title: { he: 'רשות הצעירים של עיריית ירושלים', en: 'The Jerusalem Municipality’s Youth Authority' },
-    period: { he: '2008–2014', en: '2008–2014' },
-    change: { he: 'העירייה הקימה רשות שאחראית על תחום הצעירים בעיר.', en: 'The municipality set up an authority responsible for young adults in the city.' },
-    role: { he: 'ההחלטה וההקמה בידי העירייה. רוח חדשה קידמה את תחום הצעירים מול העירייה, ומייסדיה כיהנו באותן שנים בתפקידים בה – ניר ברקת כראש העיר ויקיר שגב כמחזיק תיק הצעירים.', en: 'The decision and setup were the municipality’s. New Spirit promoted youth issues with the municipality, and its founders held municipal roles in those years – Nir Barkat as mayor and Yakir Segev as council member responsible for young adults.' },
+    text: { he: 'עיריית ירושלים הקימה רשות שאחראית על תחום הצעירים בעיר. רוח חדשה קידמה את הנושא מול העירייה, ומייסדיה כיהנו באותן שנים בתפקידים בה – ניר ברקת כראש העיר ויקיר שגב כמחזיק תיק הצעירים.', en: 'The Jerusalem Municipality set up an authority responsible for young adults in the city. New Spirit promoted the issue with the municipality, and its founders held municipal roles in those years – Nir Barkat as mayor and Yakir Segev as council member responsible for young adults.' },
     todo: 'נדרש לאמת: שנת הקמת רשות הצעירים',
   },
   {
     title: { he: 'מרכז הצעירים העירוני למשפחות', en: 'The municipal Youth Center for young families' },
-    period: { he: '2008–2014', en: '2008–2014' },
-    change: { he: 'נפתח מרכז עירוני שמטפל בתחום המשפחות הצעירות.', en: 'A municipal center for young families was opened.' },
-    role: { he: 'המרכז החל לפעול בשכונות בעקבות פעילות העמותה בהן. את המרכז ניהל מנכ"ל לשעבר של רוח חדשה.', en: 'The center began operating in neighborhoods following New Spirit’s work there. It was run by a former New Spirit CEO.' },
+    text: { he: 'נפתח מרכז עירוני למשפחות צעירות, שהחל לפעול בשכונות בעקבות פעילות העמותה בהן. את המרכז ניהל מנכ"ל לשעבר של רוח חדשה.', en: 'A municipal center for young families was opened, and began operating in neighborhoods following New Spirit’s work there. It was run by a former New Spirit CEO.' },
     todo: 'נדרש לאמת: שנת פתיחת מרכז הצעירים',
   },
   {
     title: { he: 'תקציב הצעירים העירוני גדל פי 5', en: 'Municipal youth budget grew fivefold' },
-    period: { he: '2008–2014', en: '2008–2014' },
-    change: { he: 'תקציב העירייה לתחום הצעירים גדל פי חמישה.', en: 'The municipality’s budget for young adults grew fivefold.' },
-    role: { he: 'ההחלטה התקציבית התקבלה בעירייה. רוח חדשה הייתה אחד הגופים שקידמו את תחום הצעירים בעיר.', en: 'The budget decision was made by the municipality. New Spirit was one of the bodies that promoted youth issues in the city.' },
+    text: { he: 'תקציב העירייה לתחום הצעירים גדל פי חמישה בשנים 2008–2014. רוח חדשה הייתה אחד הגופים שקידמו את תחום הצעירים בעיר.', en: 'The municipality’s budget for young adults grew fivefold in 2008–2014. New Spirit was one of the bodies that promoted youth issues in the city.' },
   },
   {
     title: { he: 'מיסוד "שכונה צעירה"', en: 'Institutionalizing “Young Neighborhood”' },
-    period: { he: '2008–2014', en: '2008–2014' },
-    change: { he: 'העירייה הקימה את פרויקט "שכונה צעירה", והרשות לפיתוח ירושלים כללה תקצוב לקהילות צעירות בתקציביה.', en: 'The municipality set up the “Young Neighborhood” project, and the Jerusalem Development Authority included funding for young communities in its budgets.' },
-    role: { he: 'הפרויקט התבסס על השכונות שבהן פעלו קהילות הצעירים של רוח חדשה. השותפים: עיריית ירושלים והרשות לפיתוח ירושלים.', en: 'The project built on the neighborhoods where New Spirit’s young communities were active. Partners: the Jerusalem Municipality and the Jerusalem Development Authority.' },
+    text: { he: 'העירייה הקימה את פרויקט "שכונה צעירה" בשכונות שבהן פעלו קהילות הצעירים של רוח חדשה, והרשות לפיתוח ירושלים כללה תקצוב לקהילות צעירות בתקציביה.', en: 'The municipality set up the “Young Neighborhood” project in the neighborhoods where New Spirit’s young communities were active, and the Jerusalem Development Authority included funding for young communities in its budgets.' },
   },
   {
     title: { he: 'פרויקט המתמחים הפך לתוכנית ארצית', en: 'The Interns Project became a national program' },
-    period: { he: '2003–2008', en: '2003–2008' },
-    change: { he: 'התוכנית הורחבה למספר מוקדים בארץ ופועלת בשם "הדבר הבא".', en: 'The program was expanded to several sites across Israel and runs as “HaDavar HaBa”.' },
-    role: { he: 'רוח חדשה הקימה והפעילה את הפרויקט בירושלים. ההרחבה הארצית נעשתה ביוזמת קרן רוטשילד-קיסריה ושותפים נוספים, וההפעלה הועברה בהדרגה לקרן.', en: 'New Spirit set up and ran the project in Jerusalem. The national expansion was initiated by the Rothschild Caesarea Foundation and other partners, and operation was gradually transferred to the foundation.' },
+    text: { he: 'פרויקט המתמחים שרוח חדשה הקימה והפעילה בירושלים הורחב לתוכנית ארצית ביוזמת קרן רוטשילד-קיסריה ושותפים נוספים. הקרן מפעילה אותו היום בשם "הדבר הבא".', en: 'The Interns Project, which New Spirit set up and ran in Jerusalem, was expanded into a national program on the initiative of the Rothschild Caesarea Foundation and other partners. The foundation now runs it as “HaDavar HaBa”.' },
     todo: 'נדרש לאמת: מועד העברת התוכנית לקרן',
   },
   {
     title: { he: 'סבסוד מנויי סטודנטים לתרבות', en: 'Subsidized student culture subscriptions' },
-    period: { he: '', en: '' },
-    change: { he: 'העירייה סבסדה מנויים לסטודנטים במוסדות התרבות בעיר.', en: 'The municipality subsidized student subscriptions at the city’s cultural institutions.' },
-    role: { he: 'הסבסוד התבסס על מודל שרוח חדשה הקימה והפעילה במשך כמה שנים.', en: 'The subsidy was based on a model New Spirit set up and ran for several years.' },
+    text: { he: 'העירייה סבסדה מנויי סטודנטים במוסדות התרבות בעיר, על בסיס מודל שרוח חדשה הקימה והפעילה במשך כמה שנים.', en: 'The municipality subsidized student subscriptions at the city’s cultural institutions, based on a model New Spirit set up and ran for several years.' },
     todo: 'נדרש להשלים: שנים ומקור לסבסוד מנויי הסטודנטים',
   },
 ];
